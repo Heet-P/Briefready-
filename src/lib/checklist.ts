@@ -100,10 +100,11 @@ export function slotIdsFor(type: ProjectType): Set<string> {
 /** Rough project-type guess from keywords, used by the rule-based fallback. */
 export function guessProjectType(text: string): ProjectType {
   const t = text.toLowerCase();
-  const score = (words: string[]) => words.reduce((n, w) => n + (t.includes(w) ? 1 : 0), 0);
+  const score = (words: string[]) =>
+    words.reduce((n, w) => n + (new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, "u").test(t) ? 1 : 0), 0);
   const scores: [ProjectType, number][] = [
-    ["mobile_app", score(["mobile app", " app ", "android", "ios", "play store", "app store", "application"])],
-    ["website", score(["website", "web site", "landing page", "webpage", "web page", "site", "wordpress", "shopify", "e-commerce", "ecommerce"])],
+    ["mobile_app", score(["mobile app", "app", "android", "ios", "play store", "app store", "application"])],
+    ["website", score(["website", "web site", "landing page", "webpage", "web page", "site", "wordpress", "shopify", "e-commerce", "ecommerce", "blog", "portfolio site"])],
     ["branding_design", score(["logo", "branding", "brand identity", "business card", "poster", "flyer", "brochure design", "packaging"])],
     ["video", score(["video", "reel", "reels", "youtube", "edit", "editing", "animation", "shorts"])],
   ];
