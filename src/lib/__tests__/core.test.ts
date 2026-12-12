@@ -356,3 +356,24 @@ describe("question text clean-up", () => {
     expect(q.options).toEqual(["This week", "Within 2 weeks"]);
   });
 });
+
+describe("misfiled topics", () => {
+  it("moves a feature answer out of Style and Content", () => {
+    const t = "Customers pay on pickup, so no online payment. Just show 'out for delivery' status, no live map. I'll send photos.";
+    const out: AiReviewT = {
+      projectType: "website",
+      points: [
+        { label: "confirmed", category: "feature", statement: "Status only", quote: "Just show 'out for delivery' status, no live map", slot: "design", reason: "", readings: [] },
+        { label: "confirmed", category: "feature", statement: "Pay on pickup", quote: "Customers pay on pickup, so no online payment", slot: "content", reason: "", readings: [] },
+        { label: "confirmed", category: "responsibility", statement: "Client sends photos", quote: "I'll send photos", slot: "content", reason: "", readings: [] },
+      ],
+      conflicts: [],
+      questions: [],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    const slotOf = (q: string) => r.items.find((i) => i.quote === q)?.slot;
+    expect(slotOf("Just show 'out for delivery' status, no live map")).toBe("features");
+    expect(slotOf("Customers pay on pickup, so no online payment")).toBe("features");
+    expect(slotOf("I'll send photos")).toBe("content");
+  });
+});

@@ -84,6 +84,12 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
       rejectedQuotes++;
       continue;
     }
+    // "Style" and "Content" need evidence that talks about looks or materials; otherwise the
+    // model misfiled a feature ("just show 'out for delivery' status") and it goes back to its category.
+    if (slot && SLOT_EVIDENCE[slot] && !SLOT_EVIDENCE[slot].test(quote)) {
+      const fallback = CATEGORY_SLOT[p.category];
+      slot = fallback && fallback !== slot && validSlots.has(fallback) ? fallback : validSlots.has("features") && /feature|constraint|other/.test(p.category) ? "features" : undefined;
+    }
     // A point only settles "Pages" with a number, the word page, or at least two page names.
     if (slot === "pages" && !PAGES_EVIDENCE.test(quote) && (quote.match(PAGE_NAMES) ?? []).length < 2) {
       slot = validSlots.has("features") ? "features" : undefined;
@@ -373,3 +379,7 @@ function normaliseSlot(raw: string, category: string, valid: Set<string>): strin
   return bycat && valid.has(bycat) ? bycat : undefined;
 }
 const CLOSED_SLOTS = new Set(["deadline", "budget", "hosting", "pages", "platforms", "publishing", "length", "format", "formats", "revisions", "done"]);
+const SLOT_EVIDENCE: Record<string, RegExp> = {
+  design: /\b(?:colou?rs?|fonts?|typography|style|looks?|feel|themes?|dark|light|minimal(?:ist)?|clean|modern|premium|elegant|simple|bold|warm|logo|brand(?:ing)?|design|layout|like|similar|references?|inspired|aesthetic|vibe|photos?|images?|figma|mockups?|black|white|red|blue|green|yellow|pink|purple|orange|gold)\b/i,
+  content: /\b(?:photos?|images?|pictures?|pics?|text|content|copy|write|writing|written|logos?|videos?|footage|assets?|materials?|send|provide|share|give|banners?|descriptions?|details|info)\b/i,
+};

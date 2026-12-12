@@ -82,7 +82,7 @@ Everything runs through [src/lib/review.ts](src/lib/review.ts) (web API and MCP 
 ## Testing
 
 ```bash
-npm test          # 35 unit tests: quote verifier, lexicon, masking, assembler, guards, reply and voice rules
+npm test          # 36 unit tests: quote verifier, lexicon, masking, assembler, guards, reply and voice rules
 npm run eval      # 20 hand-labelled requests (AI mode if SARVAM_API_KEY is set)
 npm run smoke     # full demo loop in a real browser (npm run build && npx next start -p 3123 first)
 node e2e/voice.mjs <url> e2e/fixtures/voice-synthetic.wav out.png   # voice note: upload, transcribe, review, click-to-play
@@ -91,12 +91,12 @@ node e2e/transfer.mjs <url> <outDir>   # phone builds a project, a separate brow
 
 [eval/cases.json](eval/cases.json): websites, apps, logos, videos, Hinglish, a long email, contradictions, a prompt-injection attempt and a message with contact details. Each case lists the vague words that must be flagged and the decisions that must **not** be marked settled.
 
-| Metric (20 requests) | AI mode, 2 runs | Rule mode |
+| Metric (20 requests) | AI mode, 3 runs | Rule mode |
 |---|---|---|
-| Quotes on screen that are real text | 100% (121/121, 125/125) | 100% (107/107) |
+| Quotes on screen that are real text | 100% in every run | 100% (107/107) |
 | Vague words caught | 96.6-100% | 100% (29/29) |
-| Missing decisions caught | 97.2-98.6% | 100% (71/71) |
-| Decisions wrongly marked settled | 1.4-2.8% (1-2 borderline cases per run, varies) | 0% |
+| Missing decisions caught | 97.2-100% | 100% (71/71) |
+| Decisions wrongly marked settled | 0-2.8% (latest run 0%; borderline cases vary by run) | 0% |
 | Conflicts caught | 4/4 | 4/4 |
 | Median time | 1.4-1.7 s | < 0.1 s |
 
