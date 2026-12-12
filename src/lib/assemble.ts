@@ -85,10 +85,10 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     }
     // A style can't be "confirmed" by a vague word or a reference to another site.
     if (label === "confirmed" && (slot === "design" || p.category === "design")) {
-      const vague = findVagueTerms(quote)[0];
-      if (vague) {
+      const vague = findVagueTerms(quote, { includeWeak: true })[0];
+      if (vague || REFERENCE_STYLE.test(quote)) {
         label = "unclear";
-        reason = vague.term.reason;
+        reason = vague ? vague.term.reason : "Points at another site without saying which parts to copy.";
       }
     }
     if (items.some((i) => i.label === label && sameSpan(i.span, span))) continue;
@@ -316,3 +316,4 @@ function sentenceAround(text: string, span: Span): string {
   const m = rest.search(/[.!?\n]/);
   return text.slice(start, m < 0 ? text.length : span.end + m);
 }
+const REFERENCE_STYLE = /\b(?:site|website|app|style|look)\b.*\b(?:like|nice|similar)\b|\blike (?:the )?[A-Z]/;

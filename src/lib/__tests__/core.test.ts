@@ -285,3 +285,26 @@ describe("context guards", () => {
     expect(r.items.find((i) => i.quote === "basic blog for my travel writing")?.slot).toBe("features");
   });
 });
+
+describe("brief clean-up", () => {
+  it("keeps one line per fact and won't confirm a style from a reference", () => {
+    const t = "Live in 2 weeks please, before 20 Dec. Budget is ₹30,000. The Starbucks site would be nice.";
+    const out: AiReviewT = {
+      projectType: "website",
+      points: [
+        { label: "confirmed", category: "deadline", statement: "Live in 2 weeks, before 20 Dec", quote: "Live in 2 weeks please, before 20 Dec", slot: "deadline", reason: "", readings: [] },
+        { label: "confirmed", category: "deadline", statement: "Before 20 Dec", quote: "before 20 Dec", slot: "deadline", reason: "", readings: [] },
+        { label: "confirmed", category: "budget", statement: "Budget is ₹30,000", quote: "Budget is ₹30,000", slot: "budget", reason: "", readings: [] },
+        { label: "confirmed", category: "budget", statement: "Budget is ₹30,000", quote: "₹30,000", slot: "budget", reason: "", readings: [] },
+        { label: "confirmed", category: "design", statement: "Like Starbucks", quote: "The Starbucks site would be nice", slot: "design", reason: "", readings: [] },
+      ],
+      conflicts: [],
+      questions: [],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    const f = Object.fromEntries(r.brief.map((b) => [b.slot, b.value]));
+    expect(f.deadline).toBe("Live in 2 weeks, before 20 Dec");
+    expect(f.budget).toBe("Budget is ₹30,000");
+    expect(f.design).toBeNull();
+  });
+});

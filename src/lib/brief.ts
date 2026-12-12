@@ -9,11 +9,26 @@ export function stripPrefix(s: string): string {
  * Builds the brief from CONFIRMED items only. Used on the server and again in the
  * browser whenever the user relabels something, so the rule always holds.
  */
+/** One line per fact: drop points whose quote overlaps a longer one, and repeated statements. */
+function distinct(hits: ReviewItem[]): ReviewItem[] {
+  const sorted = [...hits].sort((a, b) => (b.span ? b.span.end - b.span.start : 0) - (a.span ? a.span.end - a.span.start : 0));
+  const kept: ReviewItem[] = [];
+  const seen = new Set<string>();
+  for (const h of sorted) {
+    const key = stripPrefix(h.statement).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    if (seen.has(key)) continue;
+    if (h.span && kept.some((k) => k.span && k.span.start < h.span!.end && h.span!.start < k.span.end)) continue;
+    seen.add(key);
+    kept.push(h);
+  }
+  return kept.sort((a, b) => (a.span?.start ?? 1e9) - (b.span?.start ?? 1e9));
+}
+
 export function buildBrief(items: ReviewItem[], type: ProjectType) {
   const slots = slotsFor(type);
   const confirmed = items.filter((i) => i.label === "confirmed");
   const brief: BriefField[] = slots.map((s) => {
-    const hits = confirmed.filter((i) => i.slot === s.id);
+    const hits = distinct(confirmed.filter((i) => i.slot === s.id));
     return {
       slot: s.id,
       label: s.label,

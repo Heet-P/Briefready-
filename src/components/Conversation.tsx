@@ -4,7 +4,7 @@ import { Check, Copy, FileAudio, Loader2, Mail, Mic, Plus, Send, ShieldCheck, Sp
 import { useEffect, useMemo, useRef, useState } from "react";
 import { questionsForEmail, questionsForWhatsApp } from "@/lib/format";
 import { messageOffsets, type Msg, type Project } from "@/lib/project";
-import type { ScopeAsk } from "@/lib/scope";
+import type { ScopeAsk, ScopeResult } from "@/lib/scope";
 import type { Conflict, ReviewItem } from "@/lib/types";
 import { timeAtOffset } from "@/lib/voice";
 import { Btn, KIND, timeAgo, type Kind } from "./ui";
@@ -101,7 +101,6 @@ function ClientBubble({
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const segs = useSegments(msg.text, offset, project.items, project.conflicts, selected);
-  const [replyText, setReplyText] = useState(msg.scope?.reply ?? "");
 
   const clickMark = (id: string, start: number) => {
     onSelect(id);
@@ -183,50 +182,57 @@ function ClientBubble({
       )}
 
       {msg.scope && (
-        <div className="w-full rounded-2xl bg-white p-3 ring-1 ring-ink-200">
-          <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-ink-600">
-            <ShieldCheck className="size-4" /> Scope Shield
-            <span className="font-normal normal-case tracking-normal text-ink-400">· checked against what the client agreed</span>
-          </div>
-          {msg.scope.asks.length === 0 && <p className="text-sm text-ink-600">No new asks found in this message.</p>}
-          <ul className="space-y-2">
-            {msg.scope.asks.map((a, i) => (
-              <li key={i} className="rounded-xl bg-ink-50 p-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${SCOPE_META[a.kind].cls}`}>{SCOPE_META[a.kind].label}</span>
-                  <span className="text-sm font-medium">{a.summary}</span>
-                </div>
-                <p className="mt-1 text-xs text-ink-600">{a.impact}</p>
-                {a.briefQuote && (
-                  <p className="mt-1 text-xs text-ink-500">
-                    Agreed earlier: <span className="font-mono text-ink-700">&ldquo;{a.briefQuote}&rdquo;</span>
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-3 rounded-xl border border-dashed border-ink-300 p-2.5">
-            <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-ink-500">
-              <Sparkles className="size-3.5" /> Suggested reply (edit before sending)
-            </div>
-            <textarea
-              value={replyText}
-              onChange={(e) => setReplyText(e.target.value)}
-              rows={3}
-              className="field-sizing-content w-full resize-none rounded-lg bg-transparent text-sm outline-none"
-              aria-label="Suggested reply"
-            />
-            <div className="mt-2 flex gap-2">
-              <Btn variant="whatsapp" onClick={() => onSendReply(msg.id, replyText, "whatsapp")}>
-                <Send className="size-4" /> Send on WhatsApp
-              </Btn>
-              <Btn onClick={() => onSendReply(msg.id, replyText, "copy")}>
-                <Copy className="size-4" /> Copy
-              </Btn>
-            </div>
-          </div>
-        </div>
+        <ScopeCard key={msg.id} msgId={msg.id} scope={msg.scope} onSendReply={onSendReply} />
       )}
+    </div>
+  );
+}
+
+function ScopeCard({ msgId, scope, onSendReply }: { msgId: string; scope: ScopeResult; onSendReply: ConversationProps["onSendReply"] }) {
+  const [replyText, setReplyText] = useState(scope.reply);
+  return (
+    <div className="w-full rounded-2xl bg-white p-3 ring-1 ring-ink-200">
+      <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-ink-600">
+        <ShieldCheck className="size-4" /> Scope Shield
+        <span className="font-normal normal-case tracking-normal text-ink-400">· checked against what the client agreed</span>
+      </div>
+      {scope.asks.length === 0 && <p className="text-sm text-ink-600">No new asks found in this message.</p>}
+      <ul className="space-y-2">
+        {scope.asks.map((a, i) => (
+          <li key={i} className="rounded-xl bg-ink-50 p-2.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${SCOPE_META[a.kind].cls}`}>{SCOPE_META[a.kind].label}</span>
+              <span className="text-sm font-medium">{a.summary}</span>
+            </div>
+            <p className="mt-1 text-xs text-ink-600">{a.impact}</p>
+            {a.briefQuote && (
+              <p className="mt-1 text-xs text-ink-500">
+                Agreed earlier: <span className="font-mono text-ink-700">&ldquo;{a.briefQuote}&rdquo;</span>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-3 rounded-xl border border-dashed border-ink-300 p-2.5">
+        <div className="mb-1 flex items-center gap-1 text-[11px] font-semibold text-ink-500">
+          <Sparkles className="size-3.5" /> Suggested reply (edit before sending)
+        </div>
+        <textarea
+          value={replyText}
+          onChange={(e) => setReplyText(e.target.value)}
+          rows={3}
+          className="field-sizing-content w-full resize-none rounded-lg bg-transparent text-sm outline-none"
+          aria-label="Suggested reply"
+        />
+        <div className="mt-2 flex gap-2">
+          <Btn variant="whatsapp" onClick={() => onSendReply(msgId, replyText, "whatsapp")}>
+            <Send className="size-4" /> Send on WhatsApp
+          </Btn>
+          <Btn onClick={() => onSendReply(msgId, replyText, "copy")}>
+            <Copy className="size-4" /> Copy
+          </Btn>
+        </div>
+      </div>
     </div>
   );
 }
