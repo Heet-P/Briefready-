@@ -167,7 +167,8 @@ export async function decodeReference(reference: string, context = ""): Promise<
         user,
         800,
       );
-      return { ...base, summary: out.summary, question: out.question, options: out.options.filter(Boolean).slice(0, 4), mode: "ai", model: PROVIDER_LABEL[provider] };
+      const question = out.question.replace(/\s*\(?\s*options?\s*:.*$/i, "").trim() || out.question;
+      return { ...base, summary: out.summary, question, options: out.options.filter(Boolean).slice(0, 4), mode: "ai", model: PROVIDER_LABEL[provider] };
     } catch (e) {
       console.error("[likex] AI failed, using rules:", e instanceof Error ? e.message : e);
     }
