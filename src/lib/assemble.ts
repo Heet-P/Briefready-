@@ -192,8 +192,11 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
   for (const raw of out.questions) {
     // repair a common model slip: question text placed in options, question left empty
     let q = !raw.question.trim() && raw.options.length === 1 ? { ...raw, question: raw.options[0], options: [] } : raw;
-    // and options written into the question text: "When? (Options: This week, Next week)"
-    const inline = q.question.match(/\s*\((?:options?|e\.g\.)\s*:\s*([^)]+)\)\s*$/i);
+    // priority labels and options written into the question text:
+    // "When? (blocking) Options: [This week, Next week]" / "When? (Options: This week, Next week)"
+    q = { ...q, question: q.question.replace(/\s*[([]\s*(?:blocking|cost|polish|priority[^)\]]*)\s*[)\]]/gi, "") };
+    const inline =
+      q.question.match(/\s*\(\s*(?:options?|e\.g\.)\s*:\s*([^)]+)\)\s*$/i) ?? q.question.match(/\s*(?:options?|choices?)\s*:\s*\[?([^\]]+?)\]?\s*$/i);
     if (inline) {
       const opts = inline[1].split(/\s*(?:,|\/|\bor\b)\s*/i).map((o) => o.trim()).filter(Boolean);
       q = { ...q, question: q.question.slice(0, inline.index).trim(), options: q.options.length ? q.options : opts.slice(0, 4) };

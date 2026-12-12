@@ -341,3 +341,18 @@ describe("specific questions survive", () => {
     expect(texts).toContain("Should it turn off automatically, or ask first?");
   });
 });
+
+describe("question text clean-up", () => {
+  it("moves '(blocking) Options: [..]' out of the question text", () => {
+    const t = "Need a website";
+    const out: AiReviewT = {
+      projectType: "website",
+      points: [],
+      conflicts: [],
+      questions: [{ slot: "deadline", question: "When do you need it live? (blocking) Options: [This week, Within 2 weeks]", options: [], priority: "blocking" }],
+    };
+    const q = assemble({ text: t, masked: t, out, mode: "ai" }).questions.find((x) => x.slot === "deadline")!;
+    expect(q.text).toBe("When do you need it live?");
+    expect(q.options).toEqual(["This week", "Within 2 weeks"]);
+  });
+});
