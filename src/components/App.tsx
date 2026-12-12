@@ -1,0 +1,407 @@
+"use client";
+
+import { FileText, MessagesSquare, Plus } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { questionsForEmail, questionsForWhatsApp } from "@/lib/format";
+import {
+  briefMessages,
+  combinedText,
+  loadProjects,
+  mailLink,
+  newProject,
+  readiness,
+  saveProjects,
+  settledSlots,
+  uid,
+  whatsappLink,
+  type Msg,
+  type Project,
+} from "@/lib/project";
+import { CHECKLISTS } from "@/lib/checklist";
+import { SAMPLES, type Sample } from "@/lib/samples";
+import type { ScopeResult } from "@/lib/scope";
+import type { Label, Review } from "@/lib/types";
+import { transcribe } from "@/lib/voice";
+import BriefPanel, { useBriefView } from "./BriefPanel";
+import Conversation from "./Conversation";
+import Home from "./Home";
+import { Logo, copyText } from "./ui";
+
+async function postJson<T>(url: string, body: unknown): Promise<T> {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data as { error?: string }).error || "Something went wrong. Please try again.");
+  return data as T;
+}
+
+export default function App() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [justSettled, setJustSettled] = useState<string[]>([]);
+  const [tab, setTab] = useState<"chat" | "brief">("chat");
+  const [audioUrls, setAudioUrls] = useState<Record<string, string>>({});
+  const loaded = useRef(false);
+
+  const active = projects.find((p) => p.id === activeId) ?? null;
+  const sample = useMemo(() => SAMPLES.find((s) => s.id === active?.sampleId), [active?.sampleId]);
+
+  const flash = (m: string) => {
+    setToast(m);
+    setTimeout(() => setToast(null), 2200);
+  };
+
+  const update = useCallback((id: string, fn: (p: Project) => Project) => {
+    setProjects((ps) => ps.map((p) => (p.id === id ? { ...fn(p), updatedAt: Date.now() } : p)));
+  }, []);
+
+  /* ---------- review loop ---------- */
+
+  const runReview = useCallback(
+    async (project: Project, replyMsgId?: string) => {
+      setBusy(replyMsgId ? "Reading the reply and updating the brief…" : "Reading the message…");
+      setError(null);
+      try {
+        const review = await postJson<Review>("/api/review", { messages: briefMessages(project).map((m) => m.text), asked: project.questions.map((q) => q.text) });
+        const before = settledSlots(project.items);
+        const after = settledSlots(review.items);
+        const labels = Object.fromEntries(CHECKLISTS[review.projectType].slots.map((s) => [s.id, s.label]));
+        const newly = [...after].filter((s) => !before.has(s)).map((s) => labels[s]).filter(Boolean);
+        update(project.id, (p) => ({
+          ...p,
+          review,
+          items: review.items,
+          questions: review.questions,
+          conflicts: review.conflicts,
+          messages: replyMsgId ? p.messages.map((m) => (m.id === replyMsgId ? { ...m, settled: newly } : m)) : p.messages,
+        }));
+        if (replyMsgId && newly.length) {
+          setJustSettled(newly);
+          setTimeout(() => setJustSettled([]), 2600);
+        }
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Something went wrong.");
+        flash(e instanceof Error ? e.message : "Something went wrong.");
+      } finally {
+        setBusy(null);
+      }
+    },
+    [update],
+  );
+
+  const start = useCallback(
+    (text: string, s?: Sample, voice?: Msg["voice"], audioUrl?: string) => {
+      const first: Msg = { id: uid("m"), from: "client", kind: "request", text, at: Date.now(), voice };
+      const p = { ...newProject(first), sampleId: s?.id };
+      setProjects((ps) => [p, ...ps]);
+      setActiveId(p.id);
+      setTab("chat");
+      setSelected(null);
+      if (audioUrl) setAudioUrls((a) => ({ ...a, [first.id]: audioUrl }));
+      void runReview(p);
+    },
+    [runReview],
+  );
+
+  const transcribeFile = useCallback(async (file: File) => {
+    setBusy("Listening to the voice note…");
+    setError(null);
+    try {
+      const t = await transcribe(file, (done, total) => total > 1 && setBusy(`Listening to the voice note… ${Math.min(done + 1, total)}/${total}`));
+      return { t, url: URL.createObjectURL(file) };
+    } catch (e) {
+      const m = e instanceof Error ? e.message : "Couldn't read that voice note.";
+      setError(m);
+      flash(m);
+      setBusy(null);
+      return null;
+    }
+  }, []);
+
+  const startVoice = useCallback(
+    async (file: File) => {
+      const r = await transcribeFile(file);
+      if (r) start(r.t.text, undefined, { words: r.t.words, seconds: r.t.seconds, fileName: file.name }, r.url);
+    },
+    [start, transcribeFile],
+  );
+
+  const addClient = useCallback(
+    async (text: string, voice?: Msg["voice"], audioUrl?: string) => {
+      if (!active) return;
+      const msg: Msg = { id: uid("m"), from: "client", kind: active.agreedAt ? "later" : "reply", text, at: Date.now(), voice };
+      if (audioUrl) setAudioUrls((a) => ({ ...a, [msg.id]: audioUrl }));
+      const next: Project = { ...active, messages: [...active.messages, msg] };
+      update(active.id, () => next);
+      if (!active.agreedAt) {
+        void runReview(next, msg.id);
+        return;
+      }
+      setBusy("Scope Shield is checking this against the agreement…");
+      try {
+        const scope = await postJson<ScopeResult>("/api/scope", {
+          agreedText: combinedText(active),
+          brief: active.agreedBrief ?? "",
+          message: text,
+        });
+        update(active.id, (p) => ({ ...p, messages: p.messages.map((m) => (m.id === msg.id ? { ...m, scope } : m)) }));
+      } catch (e) {
+        flash(e instanceof Error ? e.message : "Couldn't check that message.");
+      } finally {
+        setBusy(null);
+      }
+    },
+    [active, runReview, update],
+  );
+
+  const addVoice = useCallback(
+    async (file: File) => {
+      const r = await transcribeFile(file);
+      if (r) void addClient(r.t.text, { words: r.t.words, seconds: r.t.seconds, fileName: file.name }, r.url);
+    },
+    [addClient, transcribeFile],
+  );
+
+  /* ---------- sending ---------- */
+
+  const appendMe = (kind: Msg["kind"], text: string) => {
+    if (!active) return;
+    update(active.id, (p) => ({ ...p, messages: [...p.messages, { id: uid("m"), from: "me", kind, text, at: Date.now() }] }));
+  };
+
+  const sendQuestions = async (channel: "whatsapp" | "email" | "copy") => {
+    if (!active?.review) return;
+    const wa = questionsForWhatsApp(active.questions);
+    if (channel === "whatsapp") window.open(whatsappLink(wa), "_blank", "noopener");
+    if (channel === "email") {
+      const body = questionsForEmail(active.questions, active.review.projectTypeLabel).replace(/^Subject:.*\n\n/, "");
+      window.location.href = mailLink("A few questions before we start", body);
+    }
+    if (channel === "copy") flash((await copyText(wa)) ? "Questions copied" : "Couldn't copy");
+    appendMe("questions", wa);
+  };
+
+  const sendReply = async (msgId: string, text: string, channel: "whatsapp" | "copy") => {
+    if (channel === "whatsapp") window.open(whatsappLink(text), "_blank", "noopener");
+    else flash((await copyText(text)) ? "Reply copied" : "Couldn't copy");
+    appendMe("note", text);
+    void msgId;
+  };
+
+  /* ---------- brief actions ---------- */
+
+  const briefView = useBriefView(active ?? ({ review: null } as unknown as Project));
+
+  const agree = () => {
+    if (!active || !briefView) return;
+    const r = readiness(active);
+    if (!r.ready && !window.confirm(`These are still open: ${r.blockingOpen.join(", ")}. Mark the brief as agreed anyway?`)) return;
+    update(active.id, (p) => ({ ...p, agreedAt: Date.now(), agreedBrief: briefView.exportText(false) }));
+    flash("Brief agreed. Scope Shield now checks new client messages.");
+    setTab("chat");
+  };
+
+  const relabel = (id: string, label: Label, note?: string) =>
+    active &&
+    update(active.id, (p) => ({
+      ...p,
+      items: p.items.map((i) =>
+        i.id === id ? { ...i, label, ...(label === "confirmed" && note ? { source: "user" as const, reason: `Confirmed by you: ${note}` } : {}) } : i,
+      ),
+    }));
+
+  /* ---------- load, persist, share target ---------- */
+
+  /* eslint-disable react-hooks/set-state-in-effect -- localStorage and share params only exist after hydration */
+  useEffect(() => {
+    if (loaded.current) return;
+    loaded.current = true;
+    const ps = loadProjects();
+    setProjects(ps);
+    const params = new URLSearchParams(window.location.search);
+    const shared = [params.get("title"), params.get("text"), params.get("url")].filter(Boolean).join("\n").trim();
+    if (params.has("shared")) {
+      window.history.replaceState(null, "", "/");
+      void (async () => {
+        try {
+          const cache = await caches.open("briefready-share");
+          const textRes = await cache.match("/shared/text");
+          const audioRes = await cache.match("/shared/audio");
+          const sharedText = textRes ? await textRes.text() : "";
+          await cache.delete("/shared/text");
+          await cache.delete("/shared/audio");
+          if (audioRes) {
+            const blob = await audioRes.blob();
+            const name = audioRes.headers.get("x-name") || "voice-note.ogg";
+            void startVoice(new File([blob], name, { type: blob.type }));
+          } else if (sharedText.trim()) start(sharedText.trim());
+        } catch {
+          flash("Couldn't open the shared item.");
+        }
+      })();
+    } else if (shared) {
+      window.history.replaceState(null, "", "/");
+      start(shared);
+    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    if (loaded.current) saveProjects(projects);
+  }, [projects]);
+
+  const selectItem = (id: string) => {
+    setSelected((cur) => (cur === id ? null : id));
+    document.getElementById(`src-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  /* ---------- render ---------- */
+
+  const suggestion =
+    active && sample
+      ? !active.agreedAt && sample.reply && !active.messages.some((m) => m.kind === "reply")
+        ? { label: "Use the sample client reply", text: sample.reply }
+        : active.agreedAt && sample.later && !active.messages.some((m) => m.kind === "later")
+          ? { label: "Use a sample “can we also…” message", text: sample.later }
+          : undefined
+      : undefined;
+
+  return (
+    <div className="flex h-dvh flex-col">
+      <header className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-ink-200 bg-white/90 px-4 py-2.5 backdrop-blur">
+        <button onClick={() => setActiveId(null)} className="flex items-baseline gap-2" aria-label="BriefReady home">
+          <Logo className="text-xl" />
+          <span className="hidden text-xs text-ink-500 sm:inline">No quote, no claim.</span>
+        </button>
+        <div className="flex items-center gap-2">
+          {active && (
+            <select
+              value={active.id}
+              onChange={(e) => setActiveId(e.target.value)}
+              aria-label="Switch project"
+              className="hidden max-w-56 truncate rounded-lg border border-ink-200 bg-white px-2 py-1.5 text-sm md:block"
+            >
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.title}
+                </option>
+              ))}
+            </select>
+          )}
+          <button
+            onClick={() => {
+              setActiveId(null);
+              setError(null);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-ink-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-ink-800"
+          >
+            <Plus className="size-4" /> New
+          </button>
+        </div>
+      </header>
+
+      {!active ? (
+        <main className="min-h-0 flex-1 overflow-y-auto">
+          <Home
+            projects={projects}
+            busy={busy}
+            error={error}
+            onStart={(t, s) => start(t, s)}
+            onStartVoice={startVoice}
+            onOpen={(id) => {
+              setActiveId(id);
+              setTab("chat");
+            }}
+            onDelete={(id) => {
+              if (!window.confirm("Delete this project from this browser?")) return;
+              setProjects((ps) => ps.filter((p) => p.id !== id));
+            }}
+          />
+          <footer className="px-4 pb-6 text-center text-[11px] text-ink-400">
+            No account, nothing stored on a server. Projects stay in this browser. Phone numbers and emails are hidden before the AI reads anything.
+          </footer>
+        </main>
+      ) : (
+        <main className="flex min-h-0 flex-1 flex-col gap-3 p-3 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-4 lg:p-4">
+          <div className={`min-h-0 flex-1 ${tab === "chat" ? "flex" : "hidden"} flex-col lg:flex`}>
+            <Conversation
+              project={active}
+              audioUrls={audioUrls}
+              selected={selected}
+              onSelect={(id) => {
+                setSelected((cur) => (cur === id ? null : id));
+              }}
+              busy={busy}
+              suggestion={suggestion}
+              onAddClient={(t) => void addClient(t)}
+              onAddVoice={(f) => void addVoice(f)}
+              onSendQuestions={(c) => void sendQuestions(c)}
+              onEditQuestion={(id, text) => update(active.id, (p) => ({ ...p, questions: p.questions.map((q) => (q.id === id ? { ...q, text } : q)) }))}
+              onRemoveQuestion={(id) => update(active.id, (p) => ({ ...p, questions: p.questions.filter((q) => q.id !== id) }))}
+              onAddQuestion={(text) => update(active.id, (p) => ({ ...p, questions: [...p.questions, { id: uid("q"), text, options: [], priority: "cost" }] }))}
+              onSendReply={(id, t, c) => void sendReply(id, t, c)}
+              onRename={(title) => update(active.id, (p) => ({ ...p, title }))}
+            />
+          </div>
+          <div className={`min-h-0 flex-1 ${tab === "brief" ? "flex" : "hidden"} flex-col lg:flex`}>
+            {active.review ? (
+              <BriefPanel
+                project={active}
+                selected={selected}
+                onSelect={(id) => {
+                  setTab("chat");
+                  selectItem(id);
+                }}
+                justSettled={justSettled}
+                onEditField={(slot, value) => update(active.id, (p) => ({ ...p, briefEdits: { ...p.briefEdits, [slot]: value } }))}
+                onAddNote={(t) => update(active.id, (p) => ({ ...p, userNotes: [...p.userNotes, t] }))}
+                onHideDeliverable={(t) => update(active.id, (p) => ({ ...p, hidden: [...p.hidden, t] }))}
+                onRelabel={relabel}
+                onRemoveItem={(id) => update(active.id, (p) => ({ ...p, items: p.items.filter((i) => i.id !== id) }))}
+                onAddQuestion={(text, options) => {
+                  update(active.id, (p) => ({ ...p, questions: [...p.questions, { id: uid("q"), text, options, priority: "blocking" }] }));
+                  flash("Added to your questions");
+                }}
+                onAgree={agree}
+                onReopen={() => update(active.id, (p) => ({ ...p, agreedAt: undefined, agreedBrief: undefined }))}
+                onCopy={async (t, what) => flash((await copyText(t)) ? `${what} copied` : "Couldn't copy")}
+              />
+            ) : (
+              <div className="grid h-full place-items-center rounded-2xl bg-white p-6 text-sm text-ink-500 ring-1 ring-ink-200">
+                {busy ? "Building the brief…" : error ? error : "The brief appears here."}
+              </div>
+            )}
+          </div>
+
+          {/* phone tabs */}
+          <nav className="grid shrink-0 grid-cols-2 gap-1 rounded-2xl bg-white p-1 ring-1 ring-ink-200 lg:hidden" aria-label="Switch view">
+            {([
+              ["chat", "Chat", MessagesSquare],
+              ["brief", active.review ? `Brief · ${readiness(active).settled}/${readiness(active).total}` : "Brief", FileText],
+            ] as const).map(([id, label, Icon]) => (
+              <button
+                key={id}
+                onClick={() => setTab(id)}
+                aria-pressed={tab === id}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2 text-sm font-semibold ${tab === id ? "bg-ink-900 text-white" : "text-ink-600"}`}
+              >
+                <Icon className="size-4" /> {label}
+              </button>
+            ))}
+          </nav>
+        </main>
+      )}
+
+      {toast && (
+        <div className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 rounded-full bg-ink-900 px-4 py-2 text-sm text-white shadow-lg lg:bottom-6" role="status">
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}

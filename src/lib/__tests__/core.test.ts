@@ -254,3 +254,16 @@ describe("output clean-up", () => {
     expect(q.options).toEqual(["This week", "Within 2 weeks", "By end of month"]);
   });
 });
+
+describe("reply rules", () => {
+  it("reads page lists, done-criteria, dates and amounts from a reply", () => {
+    const reply = "Thanks! Live in 2 weeks please, before 20 Dec. Pages: Home, Menu, About and Contact. Budget is ₹30,000. I already have the domain. Done means all 4 pages live on my domain with 2 rounds of changes.";
+    const out = rulesExtract(reply, "website");
+    const bySlot = Object.fromEntries(out.points.map((p) => [p.slot, p.quote]));
+    expect(bySlot.pages).toBe("Home, Menu, About and Contact");
+    expect(out.points.filter((p) => p.slot === "deadline").map((p) => p.quote)).toContain("before 20 Dec");
+    expect(bySlot.budget).toBe("Budget is ₹30,000");
+    expect(bySlot.hosting).toBe("I already have the domain");
+    expect(bySlot.done).toMatch(/^Done means all 4 pages live/);
+  });
+});

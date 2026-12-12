@@ -1,5 +1,25 @@
-// Minimal service worker so BriefReady can be installed and receive shares.
-// It does not cache request text or API responses.
+// BriefReady service worker.
+// Receives shares from Android's Share menu (WhatsApp messages and voice notes),
+// keeps them only in this device's Cache Storage until the page reads them, then
+// deletes them. It does not cache pages, request text or API responses.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
-self.addEventListener("fetch", () => {});
+
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+  if (event.request.method === "POST" && url.pathname === "/share-target") {
+    event.respondWith(
+      (async () => {
+        const form = await event.request.formData();
+        const cache = await caches.open("briefready-share");
+        const text = [form.get("title"), form.get("text"), form.get("url")].filter(Boolean).join("\n");
+        await cache.put("/shared/text", new Response(text));
+        const file = form.getAll("audio").find((f) => f && typeof f !== "string");
+        if (file) {
+          await cache.put("/shared/audio", new Response(file, { headers: { "content-type": file.type || "audio/ogg", "x-name": file.name || "voice-note.ogg" } }));
+        }
+        return Response.redirect("/?shared=1", 303);
+      })(),
+    );
+  }
+});

@@ -1,0 +1,141 @@
+import { CHECKLISTS } from "./checklist";
+import type { ScopeResult } from "./scope";
+import type { Conflict, Question, Review, ReviewItem } from "./types";
+
+export interface Word {
+  text: string;
+  start: number;
+  end: number;
+}
+
+export interface Msg {
+  id: string;
+  from: "client" | "me";
+  /** request/reply feed the brief; later = after agreement (Scope Shield); questions/note = sent by you */
+  kind: "request" | "reply" | "later" | "questions" | "note";
+  text: string;
+  at: number;
+  voice?: { words: Word[]; seconds: number; fileName?: string };
+  scope?: ScopeResult;
+  /** slots this reply settled (for the "what changed" note) */
+  settled?: string[];
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  createdAt: number;
+  updatedAt: number;
+  messages: Msg[];
+  review: Review | null;
+  items: ReviewItem[];
+  questions: Question[];
+  conflicts: Conflict[];
+  briefEdits: Record<string, string>;
+  userNotes: string[];
+  hidden: string[];
+  agreedAt?: number;
+  agreedBrief?: string;
+  /** demo conversation this project started from */
+  sampleId?: string;
+}
+
+export const STORE_KEY = "briefready:projects:v2";
+export const SEP = "\n\n";
+
+export const uid = (p = "") => `${p}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+
+/** Client messages that feed the brief, joined in order. */
+export function briefMessages(p: Project): Msg[] {
+  return p.messages.filter((m) => m.from === "client" && (m.kind === "request" || m.kind === "reply"));
+}
+
+export function combinedText(p: Project): string {
+  return briefMessages(p)
+    .map((m) => m.text)
+    .join(SEP);
+}
+
+/** Where each brief message sits inside the combined text. */
+export function messageOffsets(p: Project): Record<string, number> {
+  const out: Record<string, number> = {};
+  let pos = 0;
+  for (const m of briefMessages(p)) {
+    out[m.id] = pos;
+    pos += m.text.length + SEP.length;
+  }
+  return out;
+}
+
+export function titleFrom(text: string): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  const m = t.match(/(?:website|web site|app|logo|video|reels?|landing page|poster|portfolio|store|brand)[^.,!?]{0,30}/i);
+  const base = m ? m[0] : t.split(/[.!?]/)[0];
+  const s = base.length > 42 ? base.slice(0, 40).trim() + "…" : base;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+export function settledSlots(items: ReviewItem[]): Set<string> {
+  return new Set(items.filter((i) => i.label === "confirmed" && i.slot).map((i) => i.slot!));
+}
+
+/** Ready to quote = every decision that blocks the start is settled. */
+export function readiness(p: Project) {
+  if (!p.review) return { settled: 0, total: 0, ready: false, blockingOpen: [] as string[] };
+  const slots = CHECKLISTS[p.review.projectType].slots;
+  const done = settledSlots(p.items);
+  for (const [slot, v] of Object.entries(p.briefEdits)) if (v.trim()) done.add(slot);
+  const blockingOpen = slots.filter((s) => s.priority === "blocking" && !done.has(s.id)).map((s) => s.label);
+  const settled = slots.filter((s) => done.has(s.id)).length;
+  return { settled, total: slots.length, ready: blockingOpen.length === 0, blockingOpen };
+}
+
+export function whatsappLink(text: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+export function mailLink(subject: string, body: string): string {
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export function loadProjects(): Project[] {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return raw ? (JSON.parse(raw) as Project[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveProjects(ps: Project[]) {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(ps));
+  } catch {
+    /* storage full or blocked */
+  }
+}
+
+export function newProject(first: Msg): Project {
+  const now = Date.now();
+  return {
+    id: uid("p"),
+    title: titleFrom(first.text),
+    createdAt: now,
+    updatedAt: now,
+    messages: [first],
+    review: null,
+    items: [],
+    questions: [],
+    conflicts: [],
+    briefEdits: {},
+    userNotes: [],
+    hidden: [],
+  };
+}
+
+const REFERENCE = /(?:\blike\s+(?:the\s+)?[A-Z][\w&.-]+(?:'s)?|\bsimilar to\b[^.,]{0,30}|\bsomething like\b[^.,]{0,30}|https?:\/\/\S+|\b[\w-]+\.(?:com|in|co|io|app|store)\b)/;
+
+/** True when an unclear point points at a reference site we can decode. */
+export function looksLikeReference(quote?: string): boolean {
+  return !!quote && REFERENCE.test(quote);
+}

@@ -1,4 +1,4 @@
-// End-to-end smoke test: node e2e/smoke.mjs [baseUrl] [outDir]
+// End-to-end demo loop: node e2e/smoke.mjs [baseUrl] [outDir]
 // Uses the locally installed Microsoft Edge through playwright-core (no browser download).
 import { chromium } from "playwright-core";
 
@@ -11,48 +11,67 @@ const fail = (m) => {
 };
 
 try {
-  // 1. desktop: sample -> review
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  page.on("dialog", (d) => d.accept());
+  await ctx.addInitScript(() => {
+    window.open = () => null; // don't actually open WhatsApp
+  });
   await page.goto(base);
-  await page.getByRole("button", { name: "Contradicting" }).click();
-  await page.getByRole("button", { name: "Review request" }).click();
-  await page.getByText("Original request").waitFor({ timeout: 90_000 });
-  const marks = await page.locator("mark").count();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.screenshot({ path: `${out}/1-home.png` });
+
+  // 1. sample request -> review
+  await page.getByRole("button", { name: "Bakery website" }).click();
+  await page.getByRole("button", { name: "Review message" }).click();
+  await page.getByText("decisions confirmed").waitFor({ timeout: 90_000 });
+  const marks = await page.locator("mark[role=button]").count();
   if (marks < 3) fail(`expected highlights, got ${marks}`);
-  const conflicts = await page.getByText("CONFLICT", { exact: false }).count();
-  if (conflicts < 1) fail("expected a conflict");
-  const tbc = await page.locator('input[placeholder="To be confirmed"]').count();
-  if (tbc < 3) fail("expected To be confirmed fields");
-  // every highlighted span must be a substring of the request text
-  const req = await page.locator("main p.whitespace-pre-wrap").innerText();
-  for (const q of await page.locator("p.font-mono").allInnerTexts()) {
-    const quote = q.replace(/^[“"]|[”"]$/g, "");
-    if (!req.includes(quote)) fail(`quote not in request: ${quote}`);
+  // every quote shown under the brief must be in the conversation text
+  const convo = (await page.locator("section p.whitespace-pre-wrap").allInnerTexts()).join("\n");
+  for (const q of await page.locator("button span.font-mono").allInnerTexts()) {
+    for (const part of q.replace(/^[“"]|[”"]$/g, "").split(/[”"],\s*[“"]/)) {
+      if (part && !convo.includes(part)) fail(`quote not in conversation: ${part}`);
+    }
   }
-  await page.locator("mark").first().click();
-  await page.screenshot({ path: `${out}/desktop-review.png`, fullPage: true });
+  await page.screenshot({ path: `${out}/2-review.png` });
 
-  // relabel an unclear item to confirmed -> asks for a source
-  const sel = page.locator("select").filter({ has: page.locator("option[value=unclear]") });
-  const unclearSelect = page.locator('select:has(option[value="unclear"])').nth(0);
-  void sel;
-  await unclearSelect.selectOption("missing");
+  // 2. ask on WhatsApp -> question bubble
+  await page.getByRole("button", { name: "Ask on WhatsApp" }).click();
+  await page.getByText("Questions sent").waitFor();
 
-  // 2. mobile + share target
-  const m = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
-  await m.goto(`${base}/?text=${encodeURIComponent("Bhai ek website chahiye jaldi se, mere salon ke liye. Booking ho sake. Budget 10k.")}`);
-  await m.getByText("Original request").waitFor({ timeout: 90_000 });
-  if (!m.url().endsWith("/")) fail("share params should be cleared from the URL");
-  await m.screenshot({ path: `${out}/mobile-share.png`, fullPage: true });
+  // 3. client reply fills the brief
+  const before = await page.locator("p.text-2xl").innerText();
+  await page.getByRole("button", { name: "Use the sample client reply" }).click();
+  await page.getByRole("button", { name: "Add client reply" }).click();
+  await page.getByText("This reply settled").waitFor({ timeout: 90_000 });
+  const after = await page.locator("p.text-2xl").innerText();
+  console.log("readiness", before.replace(/\s+/g, " "), "->", after.replace(/\s+/g, " "));
+  await page.screenshot({ path: `${out}/3-reply.png` });
 
-  // 3. input view
-  const home = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  await home.goto(base);
-  await home.evaluate(() => localStorage.clear());
-  await home.reload();
-  await home.screenshot({ path: `${out}/home.png` });
+  // 4. agree -> Scope Shield
+  await page.getByRole("button", { name: "Mark as agreed" }).click();
+  await page.getByText("Agreed · Scope Shield on").waitFor();
+  await page.getByRole("button", { name: /sample “can we also/ }).click();
+  await page.getByRole("button", { name: "Check with Scope Shield" }).click();
+  await page.getByText("checked against what the client agreed").waitFor({ timeout: 90_000 });
+  const scopeKinds = await page.locator("li span.rounded-full.ring-1").allInnerTexts();
+  console.log("scope", scopeKinds);
+  if (!scopeKinds.some((k) => /New work/.test(k))) fail("expected at least one 'New work' ask");
+  await page.screenshot({ path: `${out}/4-scope.png`, fullPage: false });
 
-  console.log(process.exitCode ? "SMOKE: FAILED" : "SMOKE: OK", { marks, conflicts, tbc });
+  // 5. phone: share target + tabs
+  const m = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const mp = await m.newPage();
+  await mp.goto(`${base}/?text=${encodeURIComponent("Bhai ek website chahiye jaldi se, mere salon ke liye. Booking ho sake. Budget 10k.")}`);
+  await mp.getByRole("button", { name: /Brief ·/ }).waitFor({ timeout: 90_000 });
+  if (!mp.url().endsWith("/")) fail("share params should be cleared from the URL");
+  await mp.screenshot({ path: `${out}/5-mobile-chat.png` });
+  await mp.getByRole("button", { name: /Brief ·/ }).click();
+  await mp.screenshot({ path: `${out}/6-mobile-brief.png` });
+
+  console.log(process.exitCode ? "SMOKE: FAILED" : "SMOKE: OK", { marks });
 } finally {
   await browser.close();
 }

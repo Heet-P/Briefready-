@@ -17,6 +17,7 @@ const P = (src: string, category: Category, slot: string, statement: (m: string)
 });
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const PAGE = "(?:home|about(?: us)?|menu|services|contact(?: us)?|gallery|portfolio|blog|pricing|faq|projects|team|shop)";
 
 /**
  * Explicit, low-ambiguity signals. Used only when the AI is unavailable.
@@ -35,6 +36,10 @@ const PATTERNS: Pattern[] = [
   // pages
   P("\\b(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten)[ -](?:pages?|screens?|sections?)\\b", "deliverable", "pages", (m) => cap(m)),
   P("\\b(?:home|about(?: us)?|contact(?: us)?|services|menu|pricing|faq|team) page\\b", "deliverable", "pages", (m) => `Page: ${m.toLowerCase()}`),
+  // page lists: "Pages: Home, Menu, About and Contact" / "Need Home, Services and Contact"
+  P(`\\b${PAGE}(?:\\s*(?:,|and|&)\\s*${PAGE}){2,}\\b`, "deliverable", "pages", (m) => `Pages: ${m}`),
+  // definition of done
+  P("\\b(?:done means|done =|finished means|complete means)[^.\\n]{3,90}", "constraint", "done", (m) => cap(m.replace(/^(done means|done =|finished means|complete means)\s*/i, ""))),
   // deadline
   P("\\b(?:by|before|on|till|until)\\s+(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\s+\\d{1,2}(?:st|nd|rd|th)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|next week|end of (?:the )?(?:week|month)|diwali|\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?)\\b", "deadline", "deadline", (m) => `Deadline: ${m}`),
   P("\\b(?:within|in)\\s+(?:\\d+|a|one|two|three|four)\\s+(?:days?|weeks?|months?)\\b", "deadline", "deadline", (m) => `Deadline: ${m}`),
@@ -56,8 +61,8 @@ function slotFix(slot: string, type: string): string {
 }
 
 /** Rule-based extraction in the same shape as the AI output. */
-export function rulesExtract(text: string): AiReviewT {
-  const projectType = guessProjectType(text);
+export function rulesExtract(text: string, forcedType?: AiReviewT["projectType"]): AiReviewT {
+  const projectType = forcedType ?? guessProjectType(text);
   const points: AiPointT[] = [];
   const seen = new Set<string>();
   for (const p of PATTERNS) {

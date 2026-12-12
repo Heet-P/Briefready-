@@ -1,4 +1,8 @@
-import { PROVIDER_LABEL, aiAvailable, aiExtract } from "./ai";
+import { PROVIDER_LABEL, aiAvailable, aiExtract, callJson } from "./ai";
+import { CHECKLISTS } from "./checklist";
+import { ANSWERS_PROMPT } from "./prompt";
+import { AiPoint, type AiReviewT } from "./schema";
+import { z } from "zod";
 import { assemble } from "./assemble";
 import { maskContacts } from "./mask";
 import { rulesExtract } from "./rules";
@@ -6,6 +10,7 @@ import type { Review } from "./types";
 
 export const MAX_INPUT = 8000;
 const AI_TIMEOUT_MS = 40_000;
+export const SEP = "\n\n";
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -23,38 +28,77 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   });
 }
 
+/** What the AI sees: each client message labelled, so replies are read as answers. */
+function labelled(maskedMessages: string[]): string {
+  if (maskedMessages.length === 1) return maskedMessages[0];
+  return maskedMessages
+    .map((m, i) => `[Client message ${i + 1}${i === 0 ? ": first request" : ": reply to the freelancer's questions"}]\n${m}`)
+    .join("\n\n");
+}
+
+const AiAnswers = z.object({ points: z.array(AiPoint) });
+
+/** Second, focused pass: what does the latest reply settle? Failures are ignored. */
+async function answersFromReply(out: AiReviewT, reply: string, asked: string[]): Promise<AiReviewT["points"]> {
+  try {
+    const slots = CHECKLISTS[out.projectType].slots.map((s) => `${s.id} (${s.label})`).join(", ");
+    const askedList = asked.length ? asked.map((q, i) => `${i + 1}. ${q}`).join("\n") : "(not given)";
+    const user = `Checklist slot ids: ${slots}\n\nQuestions asked:\n${askedList}\n\n<reply>\n${reply}\n</reply>`;
+    const { out: a } = await withTimeout(callJson(AiAnswers, "reply_answers", ANSWERS_PROMPT, user, 1800), 25_000);
+    return a.points;
+  } catch (e) {
+    console.error("[review] reply pass failed:", e instanceof Error ? e.message : e);
+    return [];
+  }
+}
+
 /**
- * The one review function used by the web API (and later the MCP server).
+ * The one review function used by the web API and the MCP server.
  * AI proposes, code verifies. If the AI fails, the rule-based review still runs.
+ * `input` = the client's messages in order (first request, then replies), or one text.
  */
-export async function review(text: string, opts: { useAI?: boolean } = {}): Promise<Review> {
+export async function review(input: string | string[], opts: { useAI?: boolean; asked?: string[] } = {}): Promise<Review> {
   const startedAt = Date.now();
-  const input = text.slice(0, MAX_INPUT);
-  const { masked } = maskContacts(input);
+  const messages = (Array.isArray(input) ? input : [input]).map((m) => m.trim()).filter(Boolean);
+  // keep the most recent content if the thread is long
+  let total = 0;
+  const kept: string[] = [];
+  for (const m of [...messages].reverse()) {
+    if (total + m.length > MAX_INPUT && kept.length) break;
+    kept.unshift(m.slice(0, MAX_INPUT));
+    total += m.length + SEP.length;
+  }
+  const text = kept.join(SEP);
+  const maskedMessages = kept.map((m) => maskContacts(m).masked);
+  const masked = maskedMessages.join(SEP); // same length as text, so spans line up
   const useAI = opts.useAI ?? true;
+  const base = { text, masked, startedAt, messageCount: kept.length };
 
   if (useAI && aiAvailable()) {
     try {
-      const { out, provider } = await withTimeout(aiExtract(masked), AI_TIMEOUT_MS);
-      return { ...assemble({ text: input, masked, out, mode: "ai", startedAt }), model: PROVIDER_LABEL[provider] };
+      const { out, provider } = await withTimeout(aiExtract(labelled(maskedMessages)), AI_TIMEOUT_MS);
+      if (maskedMessages.length > 1) {
+        const reply = maskedMessages[maskedMessages.length - 1];
+        const extra = await answersFromReply(out, reply, opts.asked ?? []);
+        // deterministic safety net for replies: dates, amounts, page lists, "done means", "I already have…"
+        const ruled = rulesExtract(reply, out.projectType).points.filter((p) => p.slot !== "none");
+        out.points.push(...extra, ...ruled);
+      }
+      return { ...assemble({ ...base, out, mode: "ai" }), model: PROVIDER_LABEL[provider] };
     } catch (e) {
       console.error("[review] AI failed, using rule-based review:", e instanceof Error ? e.message : e);
       return assemble({
-        text: input,
-        masked,
+        ...base,
         out: rulesExtract(masked),
         mode: "rules",
         notice: "The AI didn't respond in time, so this is a rule-based review. It's more limited, but every quote is still checked.",
-        startedAt,
       });
     }
   }
   return assemble({
-    text: input,
-    masked,
+    ...base,
     out: rulesExtract(masked),
     mode: "rules",
     notice: useAI ? "AI is not configured on this server, so this is a rule-based review." : undefined,
-    startedAt,
   });
 }

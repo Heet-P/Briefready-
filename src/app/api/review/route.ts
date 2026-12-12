@@ -28,14 +28,20 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Send JSON like {\"text\": \"...\"}." }, { status: 400 });
   }
-  const text = typeof (body as { text?: unknown })?.text === "string" ? (body as { text: string }).text.trim() : "";
-  if (!text) return Response.json({ error: "Paste a project request first." }, { status: 400 });
-  if (text.length > MAX_INPUT) {
+  const b = body as { text?: unknown; messages?: unknown; asked?: unknown };
+  const messages = Array.isArray(b?.messages)
+    ? b.messages.filter((m): m is string => typeof m === "string" && !!m.trim()).slice(0, 20)
+    : typeof b?.text === "string" && b.text.trim()
+      ? [b.text.trim()]
+      : [];
+  if (!messages.length) return Response.json({ error: "Paste a project request first." }, { status: 400 });
+  if (messages[0].length > MAX_INPUT) {
     return Response.json({ error: `That's too long. Keep it under ${MAX_INPUT.toLocaleString()} characters.` }, { status: 413 });
   }
 
   try {
-    const result = await review(text);
+    const asked = Array.isArray(b?.asked) ? b.asked.filter((q): q is string => typeof q === "string").slice(0, 12).map((q) => q.slice(0, 300)) : [];
+    const result = await review(messages, { asked });
     // Request text is not logged or stored.
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {

@@ -22,6 +22,8 @@ export interface AssembleInput {
   mode: "ai" | "rules";
   notice?: string;
   startedAt?: number;
+  /** number of client messages in the text (replies can resolve earlier conflicts) */
+  messageCount?: number;
 }
 
 function sameSpan(a?: Span, b?: Span) {
@@ -34,7 +36,7 @@ function sameSpan(a?: Span, b?: Span) {
  * - Missing comes from the fixed checklist, never from the AI
  * - the brief is built only from verified confirmed points
  */
-export function assemble({ text, masked, out, mode, notice, startedAt }: AssembleInput): Review {
+export function assemble({ text, masked, out, mode, notice, startedAt, messageCount = 1 }: AssembleInput): Review {
   const type = out.projectType;
   const validSlots = slotIdsFor(type);
   const items: ReviewItem[] = [];
@@ -71,6 +73,14 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
     if (label === "confirmed" && (slot === "budget" || slot === "deadline" || p.category === "budget" || p.category === "deadline") && !HAS_NUMBER_OR_DATE.test(quote)) {
       label = "unclear";
       reason = slot === "budget" || p.category === "budget" ? "No amount given." : "No date given.";
+    }
+    // A style can't be "confirmed" by a vague word or a reference to another site.
+    if (label === "confirmed" && (slot === "design" || p.category === "design")) {
+      const vague = findVagueTerms(quote)[0];
+      if (vague) {
+        label = "unclear";
+        reason = vague.term.reason;
+      }
     }
     if (items.some((i) => i.label === label && sameSpan(i.span, span))) continue;
     items.push({
@@ -135,7 +145,8 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
       question: c.question,
     });
   }
-  conflicts.push(...ruleConflicts(text, items, conflicts));
+  // deterministic conflict checks only on a single message: a later reply may already resolve them
+  if (mode === "rules" || messageCount <= 1) conflicts.push(...ruleConflicts(text, items, conflicts));
 
   // 4. checklist -> missing, readiness
   const slots = slotsFor(type);
