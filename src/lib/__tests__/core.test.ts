@@ -308,3 +308,15 @@ describe("brief clean-up", () => {
     expect(f.design).toBeNull();
   });
 });
+
+describe("spoken forms (voice notes)", () => {
+  it("reads spoken dates, amounts and booking features", () => {
+    const t = "Hi, I need a website for my yoga studio. Five pages. Members should be able to book classes online. Budget is twenty five thousand rupees, and I need it before the fifteenth of January.";
+    const out = rulesExtract(t, "website");
+    const bySlot = Object.fromEntries(out.points.map((p) => [p.slot, p.quote]));
+    expect(bySlot.pages).toBe("Five pages");
+    expect(bySlot.budget).toBe("Budget is twenty five thousand rupees");
+    expect(bySlot.deadline).toBe("before the fifteenth of January");
+    expect(out.points.some((p) => p.quote === "book classes online")).toBe(true);
+  });
+});

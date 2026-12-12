@@ -18,6 +18,10 @@ const P = (src: string, category: Category, slot: string, statement: (m: string)
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const PAGE = "(?:home|about(?: us)?|menu|services|contact(?: us)?|gallery|portfolio|blog|pricing|faq|projects|team|shop)";
+const MONTH = "(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)";
+const ORDINAL =
+  "(?:\\d{1,2}(?:st|nd|rd|th)?|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|twenty[ -](?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)|thirtieth|thirty[ -]first)";
+const NUMWORD = "(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)";
 
 /**
  * Explicit, low-ambiguity signals. Used only when the AI is unavailable.
@@ -43,6 +47,12 @@ const PATTERNS: Pattern[] = [
   // deadline
   P("\\b(?:by|before|on|till|until)\\s+(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\s+\\d{1,2}(?:st|nd|rd|th)?|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|next week|end of (?:the )?(?:week|month)|diwali|\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?)\\b", "deadline", "deadline", (m) => `Deadline: ${m}`),
   P("\\b(?:within|in)\\s+(?:\\d+|a|one|two|three|four)\\s+(?:days?|weeks?|months?)\\b", "deadline", "deadline", (m) => `Deadline: ${m}`),
+  // spoken dates (voice notes): "before the fifteenth of January"
+  P(`\\b(?:by|before|on|till|until)\\s+(?:the\\s+)?${ORDINAL}\\s+(?:of\\s+)?${MONTH}\\b`, "deadline", "deadline", (m) => `Deadline: ${m}`),
+  // spoken amounts: "twenty five thousand rupees"
+  P(`(?:\\bbudget (?:is |of |around )?)?\\b(?:${NUMWORD}[ -]){0,3}(?:hundred|thousand|lakh|lakhs)(?:[ -]${NUMWORD}){0,3}\\s+(?:rupees|rs)\\b`, "budget", "budget", (m) => `Budget: ${m.replace(/^budget\s+(is|of|around)?\s*/i, "")}`),
+  // booking-style features
+  P("\\bbook(?:ing)?\\s+(?:classes|a class|tables?|slots?|sessions?|rooms?|tickets?)(?:\\s+online)?\\b", "feature", "features", (m) => `Feature: ${m.toLowerCase()}`),
   // budget
   P("(?:\\bbudget (?:is |of |around |approx\\.? |hai )?)?(?:(?:₹|rs\\.?|inr|\\$|usd)\\s?\\d[\\d,]*(?:\\.\\d+)?\\s?(?:k|lakh|lakhs|l)?\\b|\\b\\d[\\d,]*\\s?(?:k|lakh|lakhs)?\\s?(?:rupees|rs|inr|dollars|usd)\\b|\\b\\d+(?:\\.\\d+)?\\s?(?:k|lakh|lakhs)\\b)", "budget", "budget", (m) => `Budget: ${m.replace(/^budget\s+(is|of|around|approx\.?|hai)?\s*/i, "")}`),
   // responsibilities

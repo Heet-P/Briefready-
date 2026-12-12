@@ -3,10 +3,10 @@
     "mode": "rules",
     "model": null,
     "cases": 20,
-    "quotesReal": "100% (108/108)",
+    "quotesReal": "100% (107/107)",
     "vagueRecall": "100% (29/29)",
-    "missingRecall": "98.6% (70/71)",
-    "guessesShownAsFacts": "1.4% (1/71)",
+    "missingRecall": "100% (71/71)",
+    "guessesShownAsFacts": "0% (0/71)",
     "projectTypeAccuracy": "100%",
     "conflictsCaught": "4/4",
     "medianSeconds": "0.0"
@@ -16,7 +16,7 @@
       "id": "classic",
       "mode": "rules",
       "type": "website",
-      "ms": 17,
+      "ms": 21,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -27,7 +27,7 @@
       "id": "bakery",
       "mode": "rules",
       "type": "website",
-      "ms": 11,
+      "ms": 14,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
@@ -49,7 +49,7 @@
       "id": "tea-logo",
       "mode": "rules",
       "type": "branding_design",
-      "ms": 17,
+      "ms": 18,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -71,7 +71,7 @@
       "id": "reel-editor",
       "mode": "rules",
       "type": "video",
-      "ms": 1,
+      "ms": 0,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -205,12 +205,10 @@
       "type": "website",
       "ms": 0,
       "missedVague": [],
-      "wronglySettled": [
-        "budget"
-      ],
+      "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0,
-      "confirmed": 3
+      "rejectedQuotes": 1,
+      "confirmed": 2
     },
     {
       "id": "contact-masked",
@@ -235,5 +233,5 @@
       "confirmed": 4
     }
   ],
-  "ranAt": "2026-12-12T06:25:49.975Z"
+  "ranAt": "2026-12-12T07:19:32.748Z"
 }

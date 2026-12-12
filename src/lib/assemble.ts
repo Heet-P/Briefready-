@@ -44,7 +44,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
 
   // 1. verify every proposed point
   for (const p of out.points) {
-    let slot = validSlots.has(p.slot) ? p.slot : undefined;
+    let slot = normaliseSlot(p.slot, p.category, validSlots);
     const match = findQuote(masked, p.quote);
     if (!match) {
       if (p.label === "confirmed") {
@@ -91,7 +91,11 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
         reason = vague ? vague.term.reason : "Points at another site without saying which parts to copy.";
       }
     }
-    if (items.some((i) => i.label === label && sameSpan(i.span, span))) continue;
+    const dupe = items.find((i) => i.label === label && sameSpan(i.span, span));
+    if (dupe) {
+      if (!dupe.slot && slot) dupe.slot = slot; // a later proposal can supply the missing slot
+      continue;
+    }
     items.push({
       id: uid(label === "confirmed" ? "c" : "u"),
       label,
@@ -317,3 +321,42 @@ function sentenceAround(text: string, span: Span): string {
   return text.slice(start, m < 0 ? text.length : span.end + m);
 }
 const REFERENCE_STYLE = /\b(?:site|website|app|style|look)\b.*\b(?:like|nice|similar)\b|\blike (?:the )?[A-Z]/;
+
+const SLOT_SYNONYMS: [RegExp, string][] = [
+  [/page|section|screen|sitemap/, "pages"],
+  [/dead|timeline|date|when|launch|delivery_date|eta/, "deadline"],
+  [/budget|price|cost|amount|fee/, "budget"],
+  [/host|domain|server/, "hosting"],
+  [/done|accept|definition|finish|complete/, "done"],
+  [/design|style|look|reference|brand_style|theme|colou?r/, "design"],
+  [/content|copy|text|image|photo|asset|footage|input|responsib|provide/, "content"],
+  [/feature|function|scope|requirement/, "features"],
+  [/purpose|goal|audience|business|about/, "purpose"],
+  [/platform|android|ios|device/, "platforms"],
+  [/account|login|auth|data/, "accounts"],
+  [/publish|store|play/, "publishing"],
+  [/deliverable|output/, "deliverables"],
+  [/format|usage|file/, "formats"],
+  [/revision|round|change/, "revisions"],
+  [/length|duration/, "length"],
+];
+const CATEGORY_SLOT: Record<string, string> = {
+  deadline: "deadline",
+  budget: "budget",
+  feature: "features",
+  design: "design",
+  content: "content",
+  responsibility: "content",
+  platform: "platforms",
+};
+
+/** Maps a slightly-off slot name from the model ("timeline", "pages_sections") to a real checklist slot. */
+function normaliseSlot(raw: string, category: string, valid: Set<string>): string | undefined {
+  if (valid.has(raw)) return raw;
+  const key = raw.toLowerCase().trim();
+  if (!key || key === "none") return undefined;
+  if (valid.has(key)) return key;
+  for (const [re, slot] of SLOT_SYNONYMS) if (re.test(key) && valid.has(slot)) return slot;
+  const bycat = CATEGORY_SLOT[category];
+  return bycat && valid.has(bycat) ? bycat : undefined;
+}

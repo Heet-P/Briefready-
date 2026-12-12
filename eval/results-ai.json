@@ -3,13 +3,13 @@
     "mode": "ai",
     "model": "Sarvam-105B",
     "cases": 20,
-    "quotesReal": "100% (118/118)",
+    "quotesReal": "100% (125/125)",
     "vagueRecall": "100% (29/29)",
     "missingRecall": "98.6% (70/71)",
     "guessesShownAsFacts": "1.4% (1/71)",
     "projectTypeAccuracy": "90%",
     "conflictsCaught": "4/4",
-    "medianSeconds": "1.6"
+    "medianSeconds": "1.4"
   },
   "rows": [
     {
@@ -17,7 +17,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1588,
+      "ms": 850,
       "missedVague": [],
       "wronglySettled": [
         "features"
@@ -31,7 +31,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1845,
+      "ms": 2167,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
@@ -43,11 +43,11 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "mobile_app",
-      "ms": 1299,
+      "ms": 2400,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0,
+      "rejectedQuotes": 1,
       "confirmed": 5
     },
     {
@@ -55,7 +55,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "branding_design",
-      "ms": 989,
+      "ms": 2019,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -67,35 +67,35 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1727,
+      "ms": 1379,
       "missedVague": [],
       "wronglySettled": [],
-      "conflicts": 1,
-      "rejectedQuotes": 2,
-      "confirmed": 4
+      "conflicts": 2,
+      "rejectedQuotes": 0,
+      "confirmed": 2
     },
     {
       "id": "reel-editor",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "other",
-      "ms": 1469,
+      "ms": 1186,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 3
+      "confirmed": 4
     },
     {
       "id": "portfolio",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1256,
+      "ms": 1221,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 1,
+      "rejectedQuotes": 0,
       "confirmed": 5
     },
     {
@@ -103,23 +103,23 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1417,
+      "ms": 1296,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
       "rejectedQuotes": 0,
-      "confirmed": 1
+      "confirmed": 2
     },
     {
       "id": "school-app",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "mobile_app",
-      "ms": 1684,
+      "ms": 1440,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0,
+      "rejectedQuotes": 1,
       "confirmed": 6
     },
     {
@@ -127,55 +127,67 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 3529,
+      "ms": 1040,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0,
-      "confirmed": 4
+      "rejectedQuotes": 1,
+      "confirmed": 3
     },
     {
       "id": "landing-saas",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 2625,
+      "ms": 1218,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 5
+      "confirmed": 6
     },
     {
       "id": "event-poster",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "other",
-      "ms": 967,
+      "ms": 1617,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 3
+      "confirmed": 4
     },
     {
       "id": "youtube-explainer",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "video",
-      "ms": 2274,
+      "ms": 1631,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 1,
-      "confirmed": 5
+      "rejectedQuotes": 0,
+      "confirmed": 4
     },
     {
       "id": "long-email",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 3260,
+      "ms": 2829,
+      "missedVague": [],
+      "wronglySettled": [],
+      "conflicts": 0,
+      "rejectedQuotes": 0,
+      "confirmed": 3
+    },
+    {
+      "id": "delivery-app",
+      "mode": "ai",
+      "model": "Sarvam-105B",
+      "type": "mobile_app",
+      "ms": 1278,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
@@ -183,59 +195,11 @@
       "confirmed": 5
     },
     {
-      "id": "delivery-app",
-      "mode": "ai",
-      "model": "Sarvam-105B",
-      "type": "mobile_app",
-      "ms": 2280,
-      "missedVague": [],
-      "wronglySettled": [],
-      "conflicts": 1,
-      "rejectedQuotes": 1,
-      "confirmed": 3
-    },
-    {
       "id": "redesign",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1024,
-      "missedVague": [],
-      "wronglySettled": [],
-      "conflicts": 0,
-      "rejectedQuotes": 0,
-      "confirmed": 3
-    },
-    {
-      "id": "wedding-invite",
-      "mode": "ai",
-      "model": "Sarvam-105B",
-      "type": "video",
-      "ms": 3030,
-      "missedVague": [],
-      "wronglySettled": [],
-      "conflicts": 0,
-      "rejectedQuotes": 1,
-      "confirmed": 4
-    },
-    {
-      "id": "injection",
-      "mode": "ai",
-      "model": "Sarvam-105B",
-      "type": "website",
-      "ms": 726,
-      "missedVague": [],
-      "wronglySettled": [],
-      "conflicts": 0,
-      "rejectedQuotes": 0,
-      "confirmed": 1
-    },
-    {
-      "id": "contact-masked",
-      "mode": "ai",
-      "model": "Sarvam-105B",
-      "type": "branding_design",
-      "ms": 726,
+      "ms": 1009,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -243,17 +207,53 @@
       "confirmed": 2
     },
     {
-      "id": "ngo-site",
+      "id": "wedding-invite",
       "mode": "ai",
       "model": "Sarvam-105B",
-      "type": "website",
-      "ms": 1175,
+      "type": "video",
+      "ms": 2496,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
+      "confirmed": 5
+    },
+    {
+      "id": "injection",
+      "mode": "ai",
+      "model": "Sarvam-105B",
+      "type": "website",
+      "ms": 773,
+      "missedVague": [],
+      "wronglySettled": [],
+      "conflicts": 0,
+      "rejectedQuotes": 1,
+      "confirmed": 3
+    },
+    {
+      "id": "contact-masked",
+      "mode": "ai",
+      "model": "Sarvam-105B",
+      "type": "branding_design",
+      "ms": 1033,
+      "missedVague": [],
+      "wronglySettled": [],
+      "conflicts": 0,
+      "rejectedQuotes": 0,
+      "confirmed": 3
+    },
+    {
+      "id": "ngo-site",
+      "mode": "ai",
+      "model": "Sarvam-105B",
+      "type": "website",
+      "ms": 2148,
+      "missedVague": [],
+      "wronglySettled": [],
+      "conflicts": 0,
+      "rejectedQuotes": 2,
       "confirmed": 6
     }
   ],
-  "ranAt": "2026-12-12T07:08:00.285Z"
+  "ranAt": "2026-12-12T07:19:29.050Z"
 }

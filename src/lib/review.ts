@@ -76,14 +76,28 @@ export async function review(input: string | string[], opts: { useAI?: boolean; 
 
   if (useAI && aiAvailable()) {
     try {
-      const { out, provider } = await withTimeout(aiExtract(labelled(maskedMessages)), AI_TIMEOUT_MS);
+      const words = masked.split(/\s+/).length;
+      let { out, provider } = await withTimeout(aiExtract(labelled(maskedMessages)), AI_TIMEOUT_MS);
+      // The model occasionally returns an almost empty answer; one retry fixes it.
+      if (out.points.length < 2 && words > 12) {
+        try {
+          ({ out, provider } = await withTimeout(aiExtract(labelled(maskedMessages)), AI_TIMEOUT_MS));
+        } catch {
+          /* keep the first answer */
+        }
+      }
       if (maskedMessages.length > 1) {
         const reply = maskedMessages[maskedMessages.length - 1];
-        const extra = await answersFromReply(out, reply, opts.asked ?? []);
-        // deterministic safety net for replies: dates, amounts, page lists, "done means", "I already have…"
-        const ruled = rulesExtract(reply, out.projectType).points.filter((p) => p.slot !== "none");
-        out.points.push(...extra, ...ruled);
+        out.points.push(...(await answersFromReply(out, reply, opts.asked ?? [])));
       }
+      // Deterministic safety net: dates, amounts, page counts, features, "done means"…
+      // only for decisions the AI left open, and never over a phrase the AI judged vague.
+      const settledByAi = new Set(out.points.filter((p) => p.label === "confirmed").map((p) => p.slot));
+      const vagueByAi = out.points.filter((p) => p.label === "unclear").map((p) => p.quote.toLowerCase());
+      const ruled = rulesExtract(masked, out.projectType).points.filter(
+        (p) => p.slot !== "none" && !settledByAi.has(p.slot) && !vagueByAi.some((v) => v.includes(p.quote.toLowerCase()) || p.quote.toLowerCase().includes(v)),
+      );
+      out.points.push(...ruled);
       return { ...assemble({ ...base, out, mode: "ai" }), model: PROVIDER_LABEL[provider] };
     } catch (e) {
       console.error("[review] AI failed, using rule-based review:", e instanceof Error ? e.message : e);
