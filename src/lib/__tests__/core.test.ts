@@ -377,3 +377,22 @@ describe("misfiled topics", () => {
     expect(slotOf("I'll send photos")).toBe("content");
   });
 });
+
+describe("empty statements", () => {
+  it("never leaves a settled brief line blank", () => {
+    const t = "Pages: Home, Menu, About and Contact. Budget is ₹30,000.";
+    const out: AiReviewT = {
+      projectType: "website",
+      points: [
+        { label: "confirmed", category: "deliverable", statement: "", quote: "Pages: Home, Menu, About and Contact", slot: "pages", reason: "", readings: [] },
+        { label: "confirmed", category: "budget", statement: "  ", quote: "Budget is ₹30,000", slot: "budget", reason: "", readings: [] },
+      ],
+      conflicts: [],
+      questions: [],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    const f = Object.fromEntries(r.brief.map((b) => [b.slot, b.value]));
+    expect(f.pages).toBe("Pages: Home, Menu, About and Contact");
+    expect(f.budget).toBe("Budget is ₹30,000");
+  });
+});

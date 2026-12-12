@@ -82,7 +82,7 @@ Everything runs through [src/lib/review.ts](src/lib/review.ts) (web API and MCP 
 ## Testing
 
 ```bash
-npm test          # 36 unit tests: quote verifier, lexicon, masking, assembler, guards, reply and voice rules
+npm test          # 37 unit tests: quote verifier, lexicon, masking, assembler, guards, reply and voice rules
 npm run eval      # 20 hand-labelled requests (AI mode if SARVAM_API_KEY is set)
 npm run smoke     # full demo loop in a real browser (npm run build && npx next start -p 3123 first)
 node e2e/voice.mjs <url> e2e/fixtures/voice-synthetic.wav out.png   # voice note: upload, transcribe, review, click-to-play

@@ -3,7 +3,7 @@ import { CHECKLISTS, slotIdsFor, slotsFor } from "./checklist";
 import { findVagueTerms } from "./lexicon";
 import type { AiReviewT } from "./schema";
 import type { Conflict, Question, Review, ReviewItem, Span } from "./types";
-import { findQuote, overlaps } from "./verify";
+import { cleanQuote, findQuote, overlaps } from "./verify";
 
 const PRIORITY_ORDER = { blocking: 0, cost: 1, polish: 2 } as const;
 const HAS_NUMBER_OR_DATE =
@@ -55,7 +55,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
         id: uid("u"),
         label: "unclear",
         category: p.category,
-        statement: p.statement,
+        statement: p.statement.trim() || cleanQuote(p.quote) || "Unclear point",
         slot,
         reason: p.reason || undefined,
         readings: p.readings.filter(Boolean).slice(0, 2),
@@ -111,7 +111,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
       id: uid(label === "confirmed" ? "c" : "u"),
       label,
       category: p.category,
-      statement: p.statement,
+      statement: p.statement.trim() || quote, // the model sometimes leaves it empty: fall back to the client's words
       quote,
       span,
       slot,

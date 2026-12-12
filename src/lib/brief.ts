@@ -32,7 +32,7 @@ export function buildBrief(items: ReviewItem[], type: ProjectType) {
     return {
       slot: s.id,
       label: s.label,
-      value: hits.length ? hits.map((h) => stripPrefix(h.statement)).join("; ") : null,
+      value: hits.length ? hits.map((h) => stripPrefix(h.statement) || h.quote || "").filter(Boolean).join("; ") || null : null,
       quotes: hits.map((h) => h.quote).filter((q): q is string => !!q),
       addedByUser: hits.some((h) => h.source === "user") || undefined,
     };
