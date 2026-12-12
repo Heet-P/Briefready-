@@ -1,0 +1,182 @@
+import { describe, expect, it } from "vitest";
+import { assemble } from "../assemble";
+import { findVagueTerms } from "../lexicon";
+import { maskContacts } from "../mask";
+import { rulesExtract } from "../rules";
+import type { AiReviewT } from "../schema";
+import { cleanQuote, findQuote } from "../verify";
+
+const BAKERY =
+  "Need a modern website for my bakery ASAP, keep it simple, with online orders and delivery tracking. I'll send photos.";
+
+describe("findQuote", () => {
+  it("finds an exact quote", () => {
+    const m = findQuote(BAKERY, "website for my bakery");
+    expect(m?.method).toBe("exact");
+    expect(BAKERY.slice(m!.start, m!.end)).toBe("website for my bakery");
+  });
+
+  it("matches across case, curly quotes and extra spaces", () => {
+    const src = "We’d like a   Contact Form on the site";
+    const m = findQuote(src, "we'd like a contact form");
+    expect(m?.method).toBe("normalised");
+    expect(m!.text).toBe("We’d like a   Contact Form");
+  });
+
+  it("strips wrapping quotes and trailing punctuation the model adds", () => {
+    expect(cleanQuote('"I\'ll send photos."')).toBe("I'll send photos");
+    expect(findQuote(BAKERY, '"I\'ll send photos."')?.text).toBe("I'll send photos");
+  });
+
+  it("accepts a near-miss and snaps to the real text", () => {
+    const m = findQuote(BAKERY, "with online order and delivery tracking");
+    expect(m?.method).toBe("fuzzy");
+    expect(m!.text).toBe("with online orders and delivery tracking");
+  });
+
+  it("rejects a paraphrase that isn't in the text", () => {
+    expect(findQuote(BAKERY, "needs a modern-looking e-commerce platform with payments")).toBeNull();
+    expect(findQuote(BAKERY, "5 pages")).toBeNull();
+  });
+
+  it("never returns a span outside the source", () => {
+    const m = findQuote("short text", "short text plus a lot more words that are not there");
+    expect(m).toBeNull();
+  });
+
+  it("works on Hinglish text", () => {
+    const src = "Bhai mujhe ek website chahiye jaldi se, shop ke liye, budget 15k hai";
+    expect(findQuote(src, "budget 15k hai")?.method).toBe("exact");
+    expect(findQuote(src, "Budget 15K hai")?.method).toBe("normalised");
+  });
+});
+
+describe("findVagueTerms", () => {
+  it("flags style, time and scope words", () => {
+    const hits = findVagueTerms(BAKERY).map((h) => h.text.toLowerCase());
+    expect(hits).toEqual(expect.arrayContaining(["modern", "asap", "simple"]));
+  });
+
+  it("does not flag words inside other words", () => {
+    expect(findVagueTerms("Our smallest client is cheapside traders").length).toBe(0);
+  });
+
+  it("prefers the longer phrase", () => {
+    const hits = findVagueTerms("We have a small budget");
+    expect(hits.map((h) => h.text)).toEqual(["small budget"]);
+  });
+
+  it("catches Hinglish speed words", () => {
+    expect(findVagueTerms("website jaldi se bana do").map((h) => h.text)).toContain("jaldi se");
+  });
+});
+
+describe("maskContacts", () => {
+  it("masks email and phone without changing length", () => {
+    const t = "Call me on +91 98765 43210 or mail ravi.k@example.com for details";
+    const { masked, count } = maskContacts(t);
+    expect(masked.length).toBe(t.length);
+    expect(count).toBe(2);
+    expect(masked).not.toContain("98765");
+    expect(masked).not.toContain("example.com");
+    expect(masked.slice(0, 10)).toBe("Call me on");
+  });
+
+  it("leaves short numbers like budgets alone", () => {
+    expect(maskContacts("budget 25000 and 5 pages").masked).toBe("budget 25000 and 5 pages");
+  });
+});
+
+describe("assemble", () => {
+  const ai: AiReviewT = {
+    projectType: "website",
+    points: [
+      { label: "confirmed", category: "deliverable", statement: "Website for a bakery", quote: "website for my bakery", slot: "purpose", reason: "", readings: [] },
+      { label: "confirmed", category: "feature", statement: "Online orders and delivery tracking", quote: "with online orders and delivery tracking", slot: "features", reason: "", readings: [] },
+      // fabricated: not in the request, must be dropped
+      { label: "confirmed", category: "deliverable", statement: "Five pages", quote: "a five page website", slot: "pages", reason: "", readings: [] },
+      { label: "confirmed", category: "responsibility", statement: "Client sends photos", quote: "I'll send photos", slot: "content", reason: "", readings: [] },
+      { label: "unclear", category: "deadline", statement: "Deadline is ASAP", quote: "ASAP", slot: "deadline", reason: "No date", readings: ["This week", "This month"] },
+    ],
+    conflicts: [
+      { quoteA: "keep it simple", quoteB: "online orders and delivery tracking", explanation: "Tracking is not simple", question: "Which matters more?" },
+      { quoteA: "keep it simple", quoteB: "a mobile app too", explanation: "fake", question: "fake?" },
+    ],
+    questions: [
+      { slot: "deadline", question: "When must it be live?", options: ["This week", "2-3 weeks"], priority: "blocking" },
+      { slot: "features", question: "Which features?", options: [], priority: "blocking" }, // already settled -> dropped
+    ],
+  };
+  const r = assemble({ text: BAKERY, masked: BAKERY, out: ai, mode: "ai" });
+
+  it("drops a confirmed point whose quote isn't in the request", () => {
+    expect(r.items.find((i) => i.statement === "Five pages")).toBeUndefined();
+    expect(r.stats.rejectedQuotes).toBeGreaterThanOrEqual(1);
+  });
+
+  it("every confirmed and unclear item with a span quotes the real text", () => {
+    for (const i of r.items) {
+      if (i.span) expect(BAKERY.slice(i.span.start, i.span.end)).toBe(i.quote);
+      if (i.label === "confirmed") expect(i.span).toBeDefined();
+    }
+  });
+
+  it("adds vague words the AI missed", () => {
+    const vague = r.items.filter((i) => i.label === "unclear").map((i) => i.quote?.toLowerCase());
+    expect(vague).toEqual(expect.arrayContaining(["modern", "asap"]));
+  });
+
+  it("computes missing slots from the checklist", () => {
+    const missing = r.items.filter((i) => i.label === "missing").map((i) => i.slot);
+    expect(missing).toEqual(expect.arrayContaining(["pages", "budget", "hosting", "done"]));
+    expect(missing).not.toContain("features");
+    expect(missing).not.toContain("deadline"); // unclear, not missing
+  });
+
+  it("keeps only conflicts where both quotes are real", () => {
+    expect(r.conflicts.length).toBe(1);
+    expect(r.conflicts[0].a.quote).toBe("keep it simple");
+  });
+
+  it("builds the brief only from confirmed items", () => {
+    const pages = r.brief.find((b) => b.slot === "pages");
+    const features = r.brief.find((b) => b.slot === "features");
+    const deadline = r.brief.find((b) => b.slot === "deadline");
+    expect(pages?.value).toBeNull();
+    expect(deadline?.value).toBeNull(); // ASAP is unclear, so To be confirmed
+    expect(features?.value).toContain("Online orders");
+  });
+
+  it("ranks blocking questions first and skips settled slots", () => {
+    expect(r.questions[0].priority).toBe("blocking");
+    expect(r.questions.find((q) => q.text === "Which features?")).toBeUndefined();
+    expect(r.questions.length).toBeLessThanOrEqual(8);
+  });
+
+  it("readiness counts settled slots", () => {
+    expect(r.readiness.total).toBe(9);
+    expect(r.readiness.settled).toBe(3); // purpose, features, content
+  });
+});
+
+describe("rule-based fallback", () => {
+  it("produces a useful review with verified quotes and no AI", () => {
+    const out = rulesExtract(BAKERY);
+    const r = assemble({ text: BAKERY, masked: BAKERY, out, mode: "rules" });
+    expect(r.projectType).toBe("website");
+    const confirmed = r.items.filter((i) => i.label === "confirmed").map((i) => i.quote);
+    expect(confirmed).toEqual(expect.arrayContaining(["website", "I'll send photos"]));
+    for (const i of r.items) if (i.span) expect(BAKERY.slice(i.span.start, i.span.end)).toBe(i.quote);
+    // rule conflict: "simple" vs delivery tracking
+    expect(r.conflicts.length).toBe(1);
+  });
+
+  it("picks up dates and amounts", () => {
+    const t = "Need a logo by 20 Dec, budget is ₹8,000. I will send the business name.";
+    const r = assemble({ text: t, masked: t, out: rulesExtract(t), mode: "rules" });
+    expect(r.projectType).toBe("branding_design");
+    const quotes = r.items.filter((i) => i.label === "confirmed").map((i) => i.quote);
+    expect(quotes).toEqual(expect.arrayContaining(["by 20 Dec", "budget is ₹8,000"]));
+    expect(r.brief.find((b) => b.slot === "budget")?.value).toBe("₹8,000");
+  });
+});
