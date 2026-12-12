@@ -2,7 +2,7 @@
 
 import { FileText, MessagesSquare, MonitorSmartphone, Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { questionsForEmail, questionsForWhatsApp } from "@/lib/format";
+import { briefForClient, questionsForEmail, questionsForWhatsApp } from "@/lib/format";
 import {
   briefMessages,
   combinedText,
@@ -246,6 +246,14 @@ export default function App() {
 
   const briefView = useBriefView(active ?? ({ review: null } as unknown as Project));
 
+  const sendBrief = async (channel: "whatsapp" | "copy") => {
+    if (!active?.review || !briefView) return;
+    const text = briefForClient(active.review.projectTypeLabel, briefView.fields);
+    if (channel === "whatsapp") window.open(whatsappLink(text), "_blank", "noopener");
+    else flash((await copyText(text)) ? "Brief copied" : "Couldn't copy");
+    appendMe("note", text);
+  };
+
   const agree = () => {
     if (!active || !briefView) return;
     const r = readiness(active);
@@ -411,6 +419,8 @@ export default function App() {
               onRemoveQuestion={(id) => update(active.id, (p) => ({ ...p, questions: p.questions.filter((q) => q.id !== id) }))}
               onAddQuestion={(text) => update(active.id, (p) => ({ ...p, questions: [...p.questions, { id: uid("q"), text, options: [], priority: "cost" }] }))}
               onSendReply={(id, t, c) => void sendReply(id, t, c)}
+              onSendBrief={(c) => void sendBrief(c)}
+              onAgree={agree}
               onRename={(title) => update(active.id, (p) => ({ ...p, title }))}
             />
           </div>

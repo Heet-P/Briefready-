@@ -3,7 +3,7 @@
 import { Check, Copy, FileAudio, Loader2, Mail, Mic, Plus, Send, ShieldCheck, Sparkles, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { questionsForEmail, questionsForWhatsApp } from "@/lib/format";
-import { messageOffsets, type Msg, type Project } from "@/lib/project";
+import { messageOffsets, readiness, type Msg, type Project } from "@/lib/project";
 import type { ScopeAsk, ScopeResult } from "@/lib/scope";
 import type { Conflict, ReviewItem } from "@/lib/types";
 import { timeAtOffset } from "@/lib/voice";
@@ -25,6 +25,77 @@ export interface ConversationProps {
   onRename: (title: string) => void;
   /** demo helper: a scripted client message for sample projects */
   suggestion?: { label: string; text: string };
+  onSendBrief: (channel: "whatsapp" | "copy") => void;
+  onAgree: () => void;
+}
+
+/* ---------- what to do now ---------- */
+
+function NextStep({
+  stage,
+  openCount,
+  optionalCount,
+  showOptional,
+  onToggleOptional,
+  onSendBrief,
+  onAgree,
+}: {
+  stage: "ask" | "waiting" | "ready" | "agreed";
+  openCount: number;
+  optionalCount: number;
+  showOptional: boolean;
+  onToggleOptional: () => void;
+  onSendBrief: ConversationProps["onSendBrief"];
+  onAgree: () => void;
+}) {
+  const box = "w-full rounded-2xl p-3.5 ring-1";
+  if (stage === "ask") return null; // the "Ask the client" card below is the next step
+  if (stage === "waiting")
+    return (
+      <div className={`${box} bg-white ring-ink-200`} role="status">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Next step</p>
+        <p className="mt-0.5 text-sm font-semibold">Waiting for the client to answer.</p>
+        <p className="mt-0.5 text-xs text-ink-600">When they reply, paste it in the box below (or share it here from WhatsApp). The brief fills in from their answers.</p>
+      </div>
+    );
+  if (stage === "ready")
+    return (
+      <div className={`${box} bg-mint-50 ring-mint-200`}>
+        <p className="text-[11px] font-bold uppercase tracking-wide text-mint-800">Next step</p>
+        <p className="mt-0.5 text-sm font-semibold">
+          The brief is ready to quote. Send it to the client to confirm, then mark it as agreed.
+        </p>
+        <p className="mt-0.5 text-xs text-ink-600">
+          Confirming in writing is what protects you later.
+          {openCount > 0 && ` ${openCount} small detail${openCount > 1 ? "s are" : " is"} still open; they can be settled while you work.`}
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <Btn variant="whatsapp" onClick={() => onSendBrief("whatsapp")}>
+            <Send className="size-4" /> Send brief on WhatsApp
+          </Btn>
+          <Btn onClick={() => onSendBrief("copy")}>
+            <Copy className="size-4" /> Copy
+          </Btn>
+          <Btn variant="dark" onClick={onAgree}>
+            <ShieldCheck className="size-4" /> Client said OK: mark as agreed
+          </Btn>
+        </div>
+        {optionalCount > 0 && (
+          <button onClick={onToggleOptional} className="mt-2 text-xs font-semibold text-ink-600 underline underline-offset-2 hover:text-ink-900">
+            {showOptional ? "Hide" : "Show"} {optionalCount} optional question{optionalCount > 1 ? "s" : ""}
+          </button>
+        )}
+      </div>
+    );
+  return (
+    <div className={`${box} bg-ink-900 text-white ring-ink-900`}>
+      <p className="text-[11px] font-bold uppercase tracking-wide text-white/60">You&apos;re set</p>
+      <p className="mt-0.5 text-sm font-semibold">The brief is agreed. Go build it.</p>
+      <p className="mt-0.5 text-xs text-white/75">
+        Come back when the client messages again: paste it below and Scope Shield tells you if it&apos;s already agreed, a change, or new work you can charge for.
+      </p>
+    </div>
+  );
 }
 
 /* ---------- highlighted text for one message ---------- */
@@ -261,7 +332,12 @@ export default function Conversation(props: ConversationProps) {
   const agreed = !!project.agreedAt;
   const lastQuestionsAt = [...project.messages].reverse().find((m) => m.kind === "questions")?.at ?? 0;
   const lastClientAt = [...project.messages].reverse().find((m) => m.from === "client")?.at ?? 0;
-  const showAsk = !agreed && project.review && project.questions.length > 0 && lastClientAt > lastQuestionsAt;
+  const r = readiness(project);
+  const [showOptional, setShowOptional] = useState(false);
+  const askPending = !agreed && !!project.review && project.questions.length > 0 && lastClientAt > lastQuestionsAt;
+  // Once the brief is ready, remaining questions are optional: the next step is to confirm the brief.
+  const showAsk = askPending && (!r.ready || showOptional);
+  const waiting = !agreed && !r.ready && !!project.review && lastQuestionsAt > lastClientAt;
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -315,10 +391,22 @@ export default function Conversation(props: ConversationProps) {
           </div>
         )}
 
+        {!busy && project.review && (
+          <NextStep
+            stage={agreed ? "agreed" : r.ready ? "ready" : waiting ? "waiting" : "ask"}
+            openCount={r.total - r.settled}
+            optionalCount={askPending ? project.questions.length : 0}
+            showOptional={showOptional}
+            onToggleOptional={() => setShowOptional((v) => !v)}
+            onSendBrief={props.onSendBrief}
+            onAgree={props.onAgree}
+          />
+        )}
+
         {showAsk && !busy && (
           <div className="self-end w-full max-w-[92%] rounded-2xl bg-white p-3 ring-2 ring-wa-600/30 sm:max-w-[85%]">
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-sm font-bold">Ask the client</h3>
+              <h3 className="text-sm font-bold">{r.ready ? "Optional questions" : "Ask the client"}</h3>
               <span className="text-[11px] text-ink-500">most important first · edit freely</span>
             </div>
             <ol className="space-y-2">

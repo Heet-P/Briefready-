@@ -114,7 +114,7 @@ export default function BriefPanel(props: BriefPanelProps) {
               <span className="ml-2 text-sm font-semibold text-ink-600">decisions confirmed</span>
             </p>
             <p className={`mt-0.5 text-sm font-semibold ${r.ready ? "text-mint-700" : "text-ink-600"}`}>
-              {agreed ? "Agreed with the client" : r.ready ? "Ready to quote" : `Still open: ${r.blockingOpen.slice(0, 3).join(", ")}${r.blockingOpen.length > 3 ? "…" : ""}`}
+              {agreed ? "Agreed with the client · Scope Shield is on" : r.ready ? "Ready to quote · next: send it to the client to confirm" : `Still open: ${r.blockingOpen.slice(0, 3).join(", ")}${r.blockingOpen.length > 3 ? "…" : ""}`}
             </p>
           </div>
           {r.ready && !agreed && <CheckCircle2 className="size-8 text-mint-600" aria-hidden />}
@@ -165,7 +165,10 @@ export default function BriefPanel(props: BriefPanelProps) {
             )}
 
             <h3 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">The brief</h3>
-            <p className="mb-1 text-[11px] text-ink-400">Built only from what the client said. Type in any field to add your own detail.</p>
+            <div className="mb-2 rounded-lg bg-ink-50 px-3 py-2 text-xs text-ink-700">
+              <b>What is this?</b> The brief is the scope you&apos;ll quote and build from. A green tick means the client actually said it (their words are shown underneath).{" "}
+              <span className="italic text-rose-600">To be confirmed</span> means it&apos;s still open, so ask before you guess. You can type in any field to add what you agreed on a call.
+            </div>
             <ul className="divide-y divide-ink-100">
               {view.fields.map((f) => {
                 const unc = unclearBySlot(f.slot);

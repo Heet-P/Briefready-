@@ -75,3 +75,14 @@ export function briefToText(b: BriefExport, markdown: boolean): string {
   }
   return out.join("\n");
 }
+
+/** Short, client-friendly summary to confirm the brief on WhatsApp. */
+export function briefForClient(projectLabel: string, fields: { label: string; display: string | null }[]): string {
+  const settled = fields.filter((f) => f.display);
+  const open = fields.filter((f) => !f.display).map((f) => f.label.toLowerCase());
+  const lines = [`Hi! Here's what I've understood for your ${projectLabel.toLowerCase()}:`, ""];
+  for (const f of settled) lines.push(`• ${f.label}: ${f.display}`);
+  if (open.length) lines.push("", `Still to decide later: ${open.join(", ")}.`);
+  lines.push("", "Reply OK if this is right, or tell me what to change, and I'll get started.");
+  return lines.join("\n");
+}
