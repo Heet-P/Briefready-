@@ -90,12 +90,12 @@ export async function review(input: string | string[], opts: { useAI?: boolean; 
         const reply = maskedMessages[maskedMessages.length - 1];
         out.points.push(...(await answersFromReply(out, reply, opts.asked ?? [])));
       }
-      // Deterministic safety net: dates, amounts, page counts, features, "done means"…
-      // only for decisions the AI left open, and never over a phrase the AI judged vague.
-      const settledByAi = new Set(out.points.filter((p) => p.label === "confirmed").map((p) => p.slot));
+      // Deterministic safety net: dates, amounts, page lists, features, "done means"…
+      // Added alongside the AI's points (the AI's may still fail the quote check or a guard);
+      // duplicates collapse later, and rules never override a phrase the AI judged vague.
       const vagueByAi = out.points.filter((p) => p.label === "unclear").map((p) => p.quote.toLowerCase());
       const ruled = rulesExtract(masked, out.projectType).points.filter(
-        (p) => p.slot !== "none" && !settledByAi.has(p.slot) && !vagueByAi.some((v) => v.includes(p.quote.toLowerCase()) || p.quote.toLowerCase().includes(v)),
+        (p) => p.slot !== "none" && !vagueByAi.some((v) => v.includes(p.quote.toLowerCase()) || p.quote.toLowerCase().includes(v)),
       );
       out.points.push(...ruled);
       return { ...assemble({ ...base, out, mode: "ai" }), model: PROVIDER_LABEL[provider] };
