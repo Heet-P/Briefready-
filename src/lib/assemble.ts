@@ -1,7 +1,8 @@
+import { buildBrief } from "./brief";
 import { CHECKLISTS, slotIdsFor, slotsFor } from "./checklist";
 import { findVagueTerms } from "./lexicon";
 import type { AiReviewT } from "./schema";
-import type { BriefField, Conflict, Question, Review, ReviewItem, Span } from "./types";
+import type { Conflict, Question, Review, ReviewItem, Span } from "./types";
 import { findQuote, overlaps } from "./verify";
 
 const PRIORITY_ORDER = { blocking: 0, cost: 1, polish: 2 } as const;
@@ -167,22 +168,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
     .slice(0, MAX_QUESTIONS);
 
   // 6. brief from verified confirmed points only
-  const confirmed = items.filter((i) => i.label === "confirmed");
-  const brief: BriefField[] = slots.map((s) => {
-    const hits = confirmed.filter((i) => i.slot === s.id);
-    return {
-      slot: s.id,
-      label: s.label,
-      value: hits.length ? hits.map((h) => stripPrefix(h.statement)).join("; ") : null,
-      quotes: hits.map((h) => h.quote!).filter(Boolean),
-    };
-  });
-  const deliverables = confirmed
-    .filter((i) => i.category === "deliverable" || i.category === "feature")
-    .map((i) => ({ text: stripPrefix(i.statement), quote: i.quote }));
-  const notes = confirmed
-    .filter((i) => !i.slot && i.category !== "deliverable" && i.category !== "feature")
-    .map((i) => ({ text: stripPrefix(i.statement), addedByUser: false, quote: i.quote }));
+  const { brief, deliverables, notes, readiness } = buildBrief(items, type);
 
   const order = { confirmed: 0, unclear: 1, missing: 2 } as const;
   items.sort((a, b) => order[a.label] - order[b.label] || (a.span?.start ?? 1e9) - (b.span?.start ?? 1e9));
@@ -197,17 +183,11 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
     brief,
     deliverables,
     notes,
-    readiness: { settled: slots.filter((s) => settled.has(s.id)).length, total: slots.length },
+    readiness,
     mode,
     notice,
     stats: { rejectedQuotes, ms: startedAt ? Date.now() - startedAt : 0 },
   };
-}
-
-function stripPrefix(s: string): string {
-  return s.replace(/^(Deliverable|Feature|Platform|Page|Deadline|Budget|Client provides|Client already has):\s*/i, (m) =>
-    /client/i.test(m) ? m : "",
-  );
 }
 
 const SMALL_SCOPE = /(?<![\p{L}])(?:simple|basic|small|minimal|just a|only a|light)(?![\p{L}])/giu;
