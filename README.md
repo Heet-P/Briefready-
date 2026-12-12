@@ -82,7 +82,7 @@ Everything runs through [src/lib/review.ts](src/lib/review.ts) (web API and MCP 
 ## Testing
 
 ```bash
-npm test          # 33 unit tests: quote verifier, lexicon, masking, assembler, guards, reply and voice rules
+npm test          # 34 unit tests: quote verifier, lexicon, masking, assembler, guards, reply and voice rules
 npm run eval      # 20 hand-labelled requests (AI mode if SARVAM_API_KEY is set)
 npm run smoke     # full demo loop in a real browser (npm run build && npx next start -p 3123 first)
 node e2e/voice.mjs <url> e2e/fixtures/voice-synthetic.wav out.png   # voice note: upload, transcribe, review, click-to-play
@@ -106,6 +106,20 @@ The smoke test drives the whole loop (sample → review → Ask on WhatsApp → 
 
 Caveat: the vague-word list and the test cases were written by the same person, so recall is optimistic.
 
+## User testing
+
+**Tester:** a web development freelancer, 3rd-year CSE student, using the live site on 12 Dec 2026.
+
+- **What they pasted:** a real-style request of their own: *"Hey i want to build a automation for the room but unsure what kind of, like bathroom lights must cutoff on 10 mins of inactivity, something like this for the room to efficently use electricity"*.
+- **Did it catch what they'd forget to ask?** "From the questions it provided, I got 2 follow-up questions which I added."
+- **What confused them:** "The brief, which I was confused at first." Suggestion: fetch messages from Slack and other apps.
+
+**What I changed because of it:**
+1. The brief now explains itself at the top: what it is, what a green tick means, and what *To be confirmed* means.
+2. A **Next step** card guides the whole loop (ask → wait for the reply → send the brief to the client to confirm → mark as agreed → Scope Shield). I hit the same confusion myself at 9/9: the app went quiet once everything was confirmed. Now it says what to do, with **Send brief on WhatsApp** for the client's OK.
+3. Their request got generic questions, because code was dropping the AI's specific follow-ups on topics that already had a confirmed point. Open topics (features, purpose, style) now keep up to 3 specific follow-ups. The same request now asks which devices and rooms, who provides the hardware, and whether "done" means installed or a prototype.
+4. Slack and Gmail import is on the roadmap (below).
+
 ## Run it locally
 
 ```bash
@@ -123,6 +137,8 @@ The three features originally planned for Round 3 (Scope Shield, voice notes, "l
 1. **Client answer link**: the client taps a/b/c answers on a simple page instead of typing; the brief fills in live.
 2. **Whole-chat import**: import a WhatsApp chat export and track what changed across days, with contradictions between messages.
 3. **Private small model**: a small model trained with Adaption on generated requests, used as the offline/private fallback, plus a 200-request generated test set.
+
+After the event: Slack and Gmail import (requested in user testing), team workspaces with shared checklists.
 
 ## Known limitations
 
