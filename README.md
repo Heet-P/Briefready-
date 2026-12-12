@@ -134,9 +134,11 @@ MCP: add `{ "briefready": { "url": "https://briefready-liart-gamma.vercel.app/ap
 
 The three features originally planned for Round 3 (Scope Shield, voice notes, "like X") shipped in Round 2. Next:
 
-1. **Client answer link**: the client taps a/b/c answers on a simple page instead of typing; the brief fills in live.
-2. **Whole-chat import**: import a WhatsApp chat export and track what changed across days, with contradictions between messages.
-3. **Private small model**: a small model trained with Adaption on generated requests, used as the offline/private fallback, plus a 200-request generated test set.
+1. **Client answer link, in the client's language**: the client taps (a)/(b)/(c), types or answers by voice, in Hindi, Gujarati or another Indian language (Sarvam translation and read-aloud). Answers come back through WhatsApp and fill the brief, quoted in the client's own words; the same link lets the client approve the brief. No database.
+2. **Whole-chat import with a decision timeline**: share or upload a WhatsApp chat export (.txt/.zip, Android and iPhone formats, voice notes included), reviewed day by day, with a dated history for each decision and conflicts across days.
+3. **Checklist packs for any trade**: build your own checklist (AI drafts, you edit), plus built-in Books & ghostwriting ("like [book]" via Open Library, Markdown outline export) and Events packs. Each pack is tested on requests generated with Adaption Invent a Dataset, with accuracy published per pack.
+
+The private Adaption-trained model from the Round 1 plan was replaced by improvement 3: a fine-tuned model needs GPU hosting that can't be promised in 72 hours.
 
 After the event: Slack and Gmail import (requested in user testing), team workspaces with shared checklists.
 
