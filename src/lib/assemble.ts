@@ -198,11 +198,14 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
       const opts = inline[1].split(/\s*(?:,|\/|\bor\b)\s*/i).map((o) => o.trim()).filter(Boolean);
       q = { ...q, question: q.question.slice(0, inline.index).trim(), options: q.options.length ? q.options : opts.slice(0, 4) };
     }
-    q = { ...q, question: q.question.replace(/^[\s:;,.\-–—)]+/, "").trim() };
+    q = { ...q, question: q.question.replace(/^[\s:;,.\-–—)]+/, "").replace(/\s*\(\s*\d\s*[-–to]+\s*\d\s*options?\s*\)/gi, "").trim() };
     if (!q.question.trim()) continue;
-    const slot = validSlots.has(q.slot) ? q.slot : undefined;
-    if (slot && settled.has(slot)) continue; // already answered in the request
-    if (slot && askedSlots.has(slot)) continue;
+    const slot = normaliseSlot(q.slot, "", validSlots);
+    // Closed decisions (a date, an amount…) are done once answered. Open ones (features, purpose,
+    // style) usually need specific follow-ups even when something is already confirmed.
+    if (slot && settled.has(slot) && CLOSED_SLOTS.has(slot)) continue;
+    const perSlot = questions.filter((x) => x.slot === slot).length;
+    if (slot && perSlot >= (CLOSED_SLOTS.has(slot) ? 1 : 3)) continue;
     if (slot) askedSlots.add(slot);
     questions.push({ id: uid("q"), text: q.question, options: q.options.filter(Boolean).slice(0, 4), priority: q.priority, slot });
   }
@@ -366,3 +369,4 @@ function normaliseSlot(raw: string, category: string, valid: Set<string>): strin
   const bycat = CATEGORY_SLOT[category];
   return bycat && valid.has(bycat) ? bycat : undefined;
 }
+const CLOSED_SLOTS = new Set(["deadline", "budget", "hosting", "pages", "platforms", "publishing", "length", "format", "formats", "revisions", "done"]);

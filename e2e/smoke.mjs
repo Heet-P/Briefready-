@@ -51,7 +51,13 @@ try {
   await page.screenshot({ path: `${out}/3-reply.png` });
 
   // 4. agree -> Scope Shield
-  await page.getByRole("button", { name: "Mark as agreed" }).click();
+  if (/Ready to quote/.test(await page.locator("section").last().innerText())) {
+    await page.getByRole("button", { name: "Send brief on WhatsApp" }).click();
+    await page.getByRole("button", { name: "Client said OK: mark as agreed" }).click();
+  } else {
+    await page.getByRole("button", { name: "Mark as agreed", exact: true }).click();
+  }
+  await page.getByText("You're set").waitFor();
   await page.getByText("Agreed · Scope Shield on").waitFor();
   await page.getByRole("button", { name: /sample “can we also/ }).click();
   await page.getByRole("button", { name: "Check with Scope Shield" }).click();

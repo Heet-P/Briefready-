@@ -104,7 +104,8 @@ describe("assemble", () => {
     ],
     questions: [
       { slot: "deadline", question: "When must it be live?", options: ["This week", "2-3 weeks"], priority: "blocking" },
-      { slot: "features", question: "Which features?", options: [], priority: "blocking" }, // already settled -> dropped
+      { slot: "content", question: "Who provides the photos?", options: [], priority: "cost" }, // open topic, kept
+      { slot: "deadline", question: "Deadline again?", options: [], priority: "blocking" }, // second question on a closed topic, dropped
     ],
   };
   const r = assemble({ text: BAKERY, masked: BAKERY, out: ai, mode: "ai" });
@@ -149,7 +150,8 @@ describe("assemble", () => {
 
   it("ranks blocking questions first and skips settled slots", () => {
     expect(r.questions[0].priority).toBe("blocking");
-    expect(r.questions.find((q) => q.text === "Which features?")).toBeUndefined();
+    expect(r.questions.find((q) => q.text === "Deadline again?")).toBeUndefined();
+    expect(r.questions.find((q) => q.text === "Who provides the photos?")).toBeDefined();
     expect(r.questions.length).toBeLessThanOrEqual(8);
   });
 
@@ -318,5 +320,24 @@ describe("spoken forms (voice notes)", () => {
     expect(bySlot.budget).toBe("Budget is twenty five thousand rupees");
     expect(bySlot.deadline).toBe("before the fifteenth of January");
     expect(out.points.some((p) => p.quote === "book classes online")).toBe(true);
+  });
+});
+
+describe("specific questions survive", () => {
+  it("keeps the AI's follow-ups on open topics even when something is confirmed there", () => {
+    const t = "I want to build an automation for the room, like bathroom lights must cutoff on 10 mins of inactivity";
+    const out: AiReviewT = {
+      projectType: "other",
+      points: [{ label: "confirmed", category: "feature", statement: "Lights off after 10 min", quote: "bathroom lights must cutoff on 10 mins of inactivity", slot: "features", reason: "", readings: [] }],
+      conflicts: [],
+      questions: [
+        { slot: "features", question: "Which devices or lights in the room should be automated? (2-4 options)", options: [], priority: "blocking" },
+        { slot: "features", question: "Should it turn off automatically, or ask first?", options: [], priority: "cost" },
+      ],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    const texts = r.questions.map((q) => q.text);
+    expect(texts).toContain("Which devices or lights in the room should be automated?");
+    expect(texts).toContain("Should it turn off automatically, or ask first?");
   });
 });

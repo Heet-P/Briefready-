@@ -33,7 +33,8 @@ try {
   await p.screenshot({ path: `${out}/06-device.png` });
   await p.keyboard.press("Escape");
 
-  await p.getByRole("button", { name: "Mark as agreed" }).click();
+  await p.screenshot({ path: `${out}/03b-ready.png` });
+  await p.getByRole("button", { name: "Mark as agreed", exact: true }).click();
   await p.getByRole("button", { name: /sample “can we also/ }).click();
   await p.getByRole("button", { name: "Check with Scope Shield" }).click();
   await p.getByText("checked against what the client agreed").waitFor({ timeout: 90_000 });
