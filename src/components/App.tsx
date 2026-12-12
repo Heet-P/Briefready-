@@ -352,6 +352,7 @@ export default function App() {
           {active && (
             <button
               onClick={() => setSending(true)}
+              aria-label="Send to device"
               className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm font-semibold text-ink-800 hover:bg-ink-50"
               title="Open this project on another device"
             >
