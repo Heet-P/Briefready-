@@ -93,7 +93,11 @@ export async function review(input: string | string[], opts: { useAI?: boolean; 
       // Deterministic safety net: dates, amounts, page lists, features, "done means"…
       // Added alongside the AI's points (the AI's may still fail the quote check or a guard);
       // duplicates collapse later, and rules never override a phrase the AI judged vague.
-      const vagueByAi = out.points.filter((p) => p.label === "unclear").map((p) => p.quote.toLowerCase());
+      // Only short vague phrases ("maybe 8 pages") block a rule point; a paragraph-long "unclear"
+      // quote is rejected later anyway and must not hide the clear answers inside it.
+      const vagueByAi = out.points
+        .filter((p) => p.label === "unclear" && p.quote.trim().split(/\s+/).length <= 8)
+        .map((p) => p.quote.toLowerCase());
       const ruled = rulesExtract(masked, out.projectType).points.filter(
         (p) => p.slot !== "none" && !vagueByAi.some((v) => v.includes(p.quote.toLowerCase()) || p.quote.toLowerCase().includes(v)),
       );

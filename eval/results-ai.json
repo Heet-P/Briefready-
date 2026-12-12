@@ -3,13 +3,13 @@
     "mode": "ai",
     "model": "Sarvam-105B",
     "cases": 20,
-    "quotesReal": "100% (117/117)",
+    "quotesReal": "100% (147/147)",
     "vagueRecall": "96.6% (28/29)",
     "missingRecall": "100% (71/71)",
     "guessesShownAsFacts": "0% (0/71)",
-    "projectTypeAccuracy": "90%",
+    "projectTypeAccuracy": "95%",
     "conflictsCaught": "4/4",
-    "medianSeconds": "1.4"
+    "medianSeconds": "1.2"
   },
   "rows": [
     {
@@ -17,7 +17,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1148,
+      "ms": 830,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -29,57 +29,57 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1657,
+      "ms": 1440,
       "missedVague": [
         "something like"
       ],
       "wronglySettled": [],
       "conflicts": 1,
       "rejectedQuotes": 1,
-      "confirmed": 3
+      "confirmed": 6
     },
     {
       "id": "gym-hinglish",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "mobile_app",
-      "ms": 1421,
+      "ms": 7543,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 1,
-      "confirmed": 4
+      "confirmed": 8
     },
     {
       "id": "tea-logo",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "branding_design",
-      "ms": 1130,
+      "ms": 2084,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 4
+      "confirmed": 5
     },
     {
       "id": "clinic-contradict",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1899,
+      "ms": 11001,
       "missedVague": [],
       "wronglySettled": [],
-      "conflicts": 1,
-      "rejectedQuotes": 2,
+      "conflicts": 2,
+      "rejectedQuotes": 3,
       "confirmed": 2
     },
     {
       "id": "reel-editor",
       "mode": "ai",
       "model": "Sarvam-105B",
-      "type": "other",
-      "ms": 952,
+      "type": "video",
+      "ms": 982,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -91,19 +91,19 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1066,
+      "ms": 1800,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 5
+      "confirmed": 9
     },
     {
       "id": "ecom-like-amazon",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1414,
+      "ms": 1027,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
@@ -115,7 +115,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "mobile_app",
-      "ms": 695,
+      "ms": 775,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -127,7 +127,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 942,
+      "ms": 947,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -139,55 +139,55 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1229,
+      "ms": 996,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 6
+      "confirmed": 8
     },
     {
       "id": "event-poster",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "other",
-      "ms": 2161,
+      "ms": 1323,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 4
+      "confirmed": 5
     },
     {
       "id": "youtube-explainer",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "video",
-      "ms": 2328,
+      "ms": 1185,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 1,
-      "confirmed": 7
+      "confirmed": 5
     },
     {
       "id": "long-email",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1749,
+      "ms": 1041,
       "missedVague": [],
       "wronglySettled": [],
-      "conflicts": 0,
+      "conflicts": 1,
       "rejectedQuotes": 0,
-      "confirmed": 3
+      "confirmed": 7
     },
     {
       "id": "delivery-app",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "mobile_app",
-      "ms": 2121,
+      "ms": 1619,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
@@ -199,7 +199,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1842,
+      "ms": 1081,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -211,49 +211,49 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "video",
-      "ms": 1150,
+      "ms": 1208,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 6
+      "confirmed": 7
     },
     {
       "id": "injection",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1793,
+      "ms": 756,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 1,
-      "confirmed": 1
+      "rejectedQuotes": 2,
+      "confirmed": 3
     },
     {
       "id": "contact-masked",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "branding_design",
-      "ms": 978,
+      "ms": 1047,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 3
+      "confirmed": 4
     },
     {
       "id": "ngo-site",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1645,
+      "ms": 1503,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 1,
-      "confirmed": 4
+      "rejectedQuotes": 0,
+      "confirmed": 10
     }
   ],
-  "ranAt": "2026-12-12T08:37:09.593Z"
+  "ranAt": "2026-12-12T08:45:24.025Z"
 }

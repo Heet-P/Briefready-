@@ -100,7 +100,7 @@ node e2e/transfer.mjs <url> <outDir>   # phone builds a project, a separate brow
 | Conflicts caught | 4/4 | 4/4 |
 | Median time | 1.4-1.7 s | < 0.1 s |
 
-Reply loop (sample request + sample reply): bakery 3 → 8 of 9 decisions, Hinglish gym app 4 → 7, "build a modern website quickly" 1 → 6.
+Reply loop (sample request + its sample reply, 3 runs each, `eval/reply.test.ts`): bakery 3 → 8, 8, 8 of 9 decisions; "build a modern website quickly" 1 → 6, 6, 6; Hinglish gym app 4 → 6, 5, 6.
 
 The smoke test drives the whole loop (sample → review → Ask on WhatsApp → paste reply → brief fills → agree → Scope Shield flags new work) and checks that every quote shown is in the conversation.
 
