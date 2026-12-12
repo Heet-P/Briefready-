@@ -88,6 +88,16 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
     });
   }
 
+  // 1b. drop an unclear item that just wraps a tighter unclear item ("jaldi se, bakery ke liye..." vs "jaldi se")
+  for (let i = items.length - 1; i >= 0; i--) {
+    const a = items[i];
+    if (a.label !== "unclear" || !a.span) continue;
+    const wrapsAnother = items.some(
+      (b) => b !== a && b.label === "unclear" && b.span && b.span.start >= a.span!.start && b.span.end <= a.span!.end && b.span.end - b.span.start < a.span!.end - a.span!.start,
+    );
+    if (wrapsAnother) items.splice(i, 1);
+  }
+
   // 2. vague words the AI didn't already flag (deterministic safety net)
   for (const hit of findVagueTerms(masked, { includeWeak: mode === "rules" })) {
     const covered = items.some((i) => i.label === "unclear" && i.span && overlaps(i.span, hit));
@@ -152,7 +162,13 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
   }
   for (const raw of out.questions) {
     // repair a common model slip: question text placed in options, question left empty
-    const q = !raw.question.trim() && raw.options.length === 1 ? { ...raw, question: raw.options[0], options: [] } : raw;
+    let q = !raw.question.trim() && raw.options.length === 1 ? { ...raw, question: raw.options[0], options: [] } : raw;
+    // and options written into the question text: "When? (Options: This week, Next week)"
+    const inline = q.question.match(/\s*\((?:options?|e\.g\.)\s*:\s*([^)]+)\)\s*$/i);
+    if (inline) {
+      const opts = inline[1].split(/\s*(?:,|\/|\bor\b)\s*/i).map((o) => o.trim()).filter(Boolean);
+      q = { ...q, question: q.question.slice(0, inline.index).trim(), options: q.options.length ? q.options : opts.slice(0, 4) };
+    }
     if (!q.question.trim()) continue;
     const slot = validSlots.has(q.slot) ? q.slot : undefined;
     if (slot && settled.has(slot)) continue; // already answered in the request

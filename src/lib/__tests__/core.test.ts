@@ -231,3 +231,26 @@ describe("no amount, no confirmed budget", () => {
     expect(r.questions.every((q) => q.text.trim().length > 0)).toBe(true);
   });
 });
+
+describe("output clean-up", () => {
+  const t = "Bhai mujhe ek modern website chahiye jaldi se, bakery ke liye, online orders ke saath. Budget 15k.";
+  const out: AiReviewT = {
+    projectType: "website",
+    points: [
+      { label: "unclear", category: "deadline", statement: "Soon", quote: "jaldi se", slot: "deadline", reason: "No date", readings: [] },
+      { label: "unclear", category: "other", statement: "Long", quote: "jaldi se, bakery ke liye, online orders ke saath", slot: "none", reason: "x", readings: [] },
+    ],
+    conflicts: [],
+    questions: [{ slot: "deadline", question: "When do you need it live? (Options: This week, Within 2 weeks, By end of month)", options: [], priority: "blocking" }],
+  };
+  const r = assemble({ text: t, masked: t, out, mode: "ai" });
+  it("drops an unclear item that wraps a tighter one", () => {
+    expect(r.items.some((i) => i.quote === "jaldi se")).toBe(true);
+    expect(r.items.some((i) => i.quote?.startsWith("jaldi se, bakery"))).toBe(false);
+  });
+  it("moves inline options out of the question text", () => {
+    const q = r.questions.find((x) => x.slot === "deadline")!;
+    expect(q.text).toBe("When do you need it live?");
+    expect(q.options).toEqual(["This week", "Within 2 weeks", "By end of month"]);
+  });
+});
