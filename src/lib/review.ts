@@ -1,4 +1,4 @@
-import { aiAvailable, aiExtract } from "./ai";
+import { PROVIDER_LABEL, aiAvailable, aiExtract } from "./ai";
 import { assemble } from "./assemble";
 import { maskContacts } from "./mask";
 import { rulesExtract } from "./rules";
@@ -35,8 +35,8 @@ export async function review(text: string, opts: { useAI?: boolean } = {}): Prom
 
   if (useAI && aiAvailable()) {
     try {
-      const out = await withTimeout(aiExtract(masked), AI_TIMEOUT_MS);
-      return assemble({ text: input, masked, out, mode: "ai", startedAt });
+      const { out, provider } = await withTimeout(aiExtract(masked), AI_TIMEOUT_MS);
+      return { ...assemble({ text: input, masked, out, mode: "ai", startedAt }), model: PROVIDER_LABEL[provider] };
     } catch (e) {
       console.error("[review] AI failed, using rule-based review:", e instanceof Error ? e.message : e);
       return assemble({

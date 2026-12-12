@@ -195,3 +195,39 @@ describe("noise control and extra conflicts", () => {
     expect(vague).not.toContain("small");
   });
 });
+
+describe("no amount, no confirmed budget", () => {
+  it("downgrades a confirmed budget or deadline without a number or date", () => {
+    const t = "Low budget please. Need it soon. Budget is 20k, launch by 5 Jan.";
+    const out: AiReviewT = {
+      projectType: "website",
+      points: [
+        { label: "confirmed", category: "budget", statement: "Low budget", quote: "Low budget", slot: "budget", reason: "", readings: [] },
+        { label: "confirmed", category: "deadline", statement: "Soon", quote: "Need it soon", slot: "deadline", reason: "", readings: [] },
+        { label: "confirmed", category: "budget", statement: "20k", quote: "Budget is 20k", slot: "budget", reason: "", readings: [] },
+        { label: "confirmed", category: "deadline", statement: "5 Jan", quote: "by 5 Jan", slot: "deadline", reason: "", readings: [] },
+      ],
+      conflicts: [],
+      questions: [],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    const byQuote = Object.fromEntries(r.items.filter((i) => i.quote).map((i) => [i.quote, i.label]));
+    expect(byQuote["Low budget"]).toBe("unclear");
+    expect(byQuote["Need it soon"]).toBe("unclear");
+    expect(byQuote["Budget is 20k"]).toBe("confirmed");
+    expect(byQuote["by 5 Jan"]).toBe("confirmed");
+  });
+
+  it("repairs a question placed in options", () => {
+    const t = "Need a website";
+    const out: AiReviewT = {
+      projectType: "website",
+      points: [],
+      conflicts: [],
+      questions: [{ slot: "none", question: "", options: ["Do you need a blog?"], priority: "cost" }],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    expect(r.questions.some((q) => q.text === "Do you need a blog?")).toBe(true);
+    expect(r.questions.every((q) => q.text.trim().length > 0)).toBe(true);
+  });
+});

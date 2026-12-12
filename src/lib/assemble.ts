@@ -6,6 +6,8 @@ import type { Conflict, Question, Review, ReviewItem, Span } from "./types";
 import { findQuote, overlaps } from "./verify";
 
 const PRIORITY_ORDER = { blocking: 0, cost: 1, polish: 2 } as const;
+const HAS_NUMBER_OR_DATE =
+  /\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|fifty|hundred|thousand|lakh|crore|k)\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|today|next (?:week|month)|end of|diwali|holi|eid|christmas|new year)\b|agle (?:hafte|mahine)|kal\b/i;
 const MAX_QUESTIONS = 8;
 
 let counter = 0;
@@ -63,17 +65,24 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
     }
     const span = { start: match.start, end: match.end };
     const quote = text.slice(span.start, span.end);
-    if (items.some((i) => i.label === p.label && sameSpan(i.span, span))) continue;
+    // A budget or deadline only counts as confirmed when it has a number or a date in it.
+    let label = p.label;
+    let reason = p.reason;
+    if (label === "confirmed" && (slot === "budget" || slot === "deadline" || p.category === "budget" || p.category === "deadline") && !HAS_NUMBER_OR_DATE.test(quote)) {
+      label = "unclear";
+      reason = slot === "budget" || p.category === "budget" ? "No amount given." : "No date given.";
+    }
+    if (items.some((i) => i.label === label && sameSpan(i.span, span))) continue;
     items.push({
-      id: uid(p.label === "confirmed" ? "c" : "u"),
-      label: p.label,
+      id: uid(label === "confirmed" ? "c" : "u"),
+      label,
       category: p.category,
       statement: p.statement,
       quote,
       span,
       slot,
-      reason: p.label === "unclear" ? p.reason || undefined : undefined,
-      readings: p.label === "unclear" ? p.readings.filter(Boolean).slice(0, 2) : undefined,
+      reason: label === "unclear" ? reason || undefined : undefined,
+      readings: label === "unclear" ? p.readings.filter(Boolean).slice(0, 2) : undefined,
       source: mode,
       matchMethod: match.method,
     });
@@ -141,7 +150,10 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
   for (const c of conflicts) {
     questions.push({ id: uid("q"), text: c.question, options: [], priority: "blocking" });
   }
-  for (const q of out.questions) {
+  for (const raw of out.questions) {
+    // repair a common model slip: question text placed in options, question left empty
+    const q = !raw.question.trim() && raw.options.length === 1 ? { ...raw, question: raw.options[0], options: [] } : raw;
+    if (!q.question.trim()) continue;
     const slot = validSlots.has(q.slot) ? q.slot : undefined;
     if (slot && settled.has(slot)) continue; // already answered in the request
     if (slot && askedSlots.has(slot)) continue;

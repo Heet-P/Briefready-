@@ -85,6 +85,8 @@ export interface Review {
   notes: { text: string; addedByUser: boolean; quote?: string }[];
   readiness: { settled: number; total: number };
   mode: "ai" | "rules";
+  /** Which AI model proposed the points (when mode is "ai"). */
+  model?: string;
   notice?: string;
   stats: { rejectedQuotes: number; ms: number };
 }

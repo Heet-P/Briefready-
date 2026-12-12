@@ -454,7 +454,7 @@ export default function BriefReady() {
                   </div>
                 </Card>
                 <p className="px-1 text-[11px] text-slate-400">
-                  {review.projectTypeLabel} · {review.mode === "ai" ? "AI review, quotes checked by code" : "Rule-based review"}
+                  {review.projectTypeLabel} · {review.mode === "ai" ? `${review.model ?? "AI"} review, quotes checked by code` : "Rule-based review"}
                   {review.stats.rejectedQuotes > 0 && ` · ${review.stats.rejectedQuotes} unverifiable quote${review.stats.rejectedQuotes > 1 ? "s" : ""} rejected`}
                   {review.stats.ms > 0 && ` · ${(review.stats.ms / 1000).toFixed(1)} s`}
                 </p>

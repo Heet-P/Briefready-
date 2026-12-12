@@ -1,6 +1,7 @@
 {
   "summary": {
     "mode": "rules",
+    "model": null,
     "cases": 20,
     "quotesReal": "100% (108/108)",
     "vagueRecall": "100% (29/29)",
@@ -15,21 +16,23 @@
       "id": "classic",
       "mode": "rules",
       "type": "website",
-      "ms": 21,
+      "ms": 17,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 1
     },
     {
       "id": "bakery",
       "mode": "rules",
       "type": "website",
-      "ms": 14,
+      "ms": 11,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 5
     },
     {
       "id": "gym-hinglish",
@@ -39,17 +42,19 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 4
     },
     {
       "id": "tea-logo",
       "mode": "rules",
       "type": "branding_design",
-      "ms": 21,
+      "ms": 17,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 2
     },
     {
       "id": "clinic-contradict",
@@ -59,27 +64,30 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 2,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 7
     },
     {
       "id": "reel-editor",
       "mode": "rules",
       "type": "video",
-      "ms": 0,
+      "ms": 1,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 2
     },
     {
       "id": "portfolio",
       "mode": "rules",
       "type": "website",
-      "ms": 1,
+      "ms": 0,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 6
     },
     {
       "id": "ecom-like-amazon",
@@ -89,7 +97,8 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 1
     },
     {
       "id": "school-app",
@@ -99,7 +108,8 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 2
     },
     {
       "id": "restaurant-menu",
@@ -109,7 +119,8 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 2
     },
     {
       "id": "landing-saas",
@@ -119,27 +130,30 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 4
     },
     {
       "id": "event-poster",
       "mode": "rules",
       "type": "branding_design",
-      "ms": 1,
+      "ms": 0,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 4
     },
     {
       "id": "youtube-explainer",
       "mode": "rules",
       "type": "video",
-      "ms": 0,
+      "ms": 1,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 3
     },
     {
       "id": "long-email",
@@ -149,7 +163,8 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 3
     },
     {
       "id": "delivery-app",
@@ -159,7 +174,8 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 3
     },
     {
       "id": "redesign",
@@ -169,7 +185,8 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 1
     },
     {
       "id": "wedding-invite",
@@ -179,7 +196,8 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 3
     },
     {
       "id": "injection",
@@ -191,17 +209,19 @@
         "budget"
       ],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 3
     },
     {
       "id": "contact-masked",
       "mode": "rules",
       "type": "branding_design",
-      "ms": 1,
+      "ms": 0,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 2
     },
     {
       "id": "ngo-site",
@@ -211,8 +231,9 @@
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0
+      "rejectedQuotes": 0,
+      "confirmed": 4
     }
   ],
-  "ranAt": "2026-12-12T06:00:07.481Z"
+  "ranAt": "2026-12-12T06:25:49.975Z"
 }

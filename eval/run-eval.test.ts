@@ -1,7 +1,7 @@
 /**
  * Evaluation over the hand-labelled test set.
- *   npm run eval            -> AI mode if ANTHROPIC_API_KEY is set, else rule mode
- *   EVAL_MODE=rules npm run eval
+ *   npm run eval                  -> AI mode if SARVAM_API_KEY / ANTHROPIC_API_KEY is set, else rule mode
+ *   EVAL_MODE=rules npm run eval  -> rule mode only
  * Writes eval/results-<mode>.json and prints a summary.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -15,6 +15,18 @@ interface Case {
   vague: string[];
   notSettled: string[];
   conflict?: boolean;
+}
+
+// load .env / .env.local like Next.js does
+for (const f of [".env", ".env.local"]) {
+  try {
+    for (const line of readFileSync(f, "utf8").split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/);
+      if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+    }
+  } catch {
+    /* file not present */
+  }
 }
 
 const cases: Case[] = JSON.parse(readFileSync("eval/cases.json", "utf8"));
@@ -77,13 +89,25 @@ test(
         conflictTotal++;
         if (r.conflicts.length > 0) conflictOk++;
       }
-      rows.push({ id: c.id, mode: r.mode, type: r.projectType, ms: times[times.length - 1], missedVague, wronglySettled: wrongly, conflicts: r.conflicts.length, rejectedQuotes: r.stats.rejectedQuotes });
+      rows.push({
+        id: c.id,
+        mode: r.mode,
+        model: r.model,
+        type: r.projectType,
+        ms: times[times.length - 1],
+        missedVague,
+        wronglySettled: wrongly,
+        conflicts: r.conflicts.length,
+        rejectedQuotes: r.stats.rejectedQuotes,
+        confirmed: r.items.filter((i) => i.label === "confirmed").length,
+      });
     }
 
     times.sort((a, b) => a - b);
     const pct = (a: number, b: number) => (b ? Math.round((a / b) * 1000) / 10 : 100);
     const summary = {
       mode,
+      model: rows[0]?.model ?? null,
       cases: cases.length,
       quotesReal: `${pct(quotesReal, quotesShown)}% (${quotesReal}/${quotesShown})`,
       vagueRecall: `${pct(vagueHit, vagueTotal)}% (${vagueHit}/${vagueTotal})`,
@@ -95,7 +119,6 @@ test(
     };
     writeFileSync(`eval/results-${mode}.json`, JSON.stringify({ summary, rows, ranAt: new Date().toISOString() }, null, 2));
     console.log(JSON.stringify(summary, null, 2));
-    for (const row of rows) if (row.missedVague.length || row.wronglySettled.length) console.log(row);
   },
   20 * 60 * 1000,
 );
