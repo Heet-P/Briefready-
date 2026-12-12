@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, MessagesSquare, Plus } from "lucide-react";
+import { FileText, MessagesSquare, MonitorSmartphone, Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { questionsForEmail, questionsForWhatsApp } from "@/lib/format";
 import {
@@ -25,6 +25,8 @@ import { transcribe } from "@/lib/voice";
 import BriefPanel, { useBriefView } from "./BriefPanel";
 import Conversation from "./Conversation";
 import Home from "./Home";
+import SendToDevice from "./SendToDevice";
+import { unpackProject } from "@/lib/transfer";
 import { Logo, copyText } from "./ui";
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
@@ -44,6 +46,7 @@ export default function App() {
   const [justSettled, setJustSettled] = useState<string[]>([]);
   const [tab, setTab] = useState<"chat" | "brief">("chat");
   const [audioUrls, setAudioUrls] = useState<Record<string, string>>({});
+  const [sending, setSending] = useState(false);
   const loaded = useRef(false);
 
   const active = projects.find((p) => p.id === activeId) ?? null;
@@ -61,7 +64,7 @@ export default function App() {
   /* ---------- review loop ---------- */
 
   const runReview = useCallback(
-    async (project: Project, replyMsgId?: string) => {
+    async (project: Project, replyMsgId?: string, keepQuestions?: Project["questions"]) => {
       setBusy(replyMsgId ? "Reading the reply and updating the brief…" : "Reading the message…");
       setError(null);
       try {
@@ -74,7 +77,7 @@ export default function App() {
           ...p,
           review,
           items: review.items,
-          questions: review.questions,
+          questions: keepQuestions?.length ? keepQuestions : review.questions,
           conflicts: review.conflicts,
           messages: replyMsgId ? p.messages.map((m) => (m.id === replyMsgId ? { ...m, settled: newly } : m)) : p.messages,
         }));
@@ -90,6 +93,54 @@ export default function App() {
       }
     },
     [update],
+  );
+
+  /** Opens a project that arrived in an "Open on another device" link. */
+  const importPacked = useCallback(
+    async (code: string) => {
+      try {
+        const d = await unpackProject(code);
+        const now = Date.now();
+        const p: Project = {
+          id: uid("p"),
+          title: d.t,
+          createdAt: now,
+          updatedAt: now,
+          messages: d.m.map(([from, kind, text, at]) => ({ id: uid("m"), from, kind, text, at })),
+          review: null,
+          items: [],
+          questions: [],
+          conflicts: [],
+          briefEdits: d.e ?? {},
+          userNotes: d.n ?? [],
+          hidden: d.h ?? [],
+          agreedAt: d.a,
+          agreedBrief: d.ab,
+          sampleId: d.s,
+        };
+        setProjects((ps) => [p, ...ps]);
+        setActiveId(p.id);
+        setTab("chat");
+        flash("Project opened from your other device");
+        const keep = d.q.map(([text, options, priority]) => ({ id: uid("q"), text, options, priority }));
+        await runReview(p, undefined, keep);
+        // re-check later messages with Scope Shield
+        for (const m of p.messages.filter((x) => x.kind === "later")) {
+          setBusy("Re-checking later messages with Scope Shield…");
+          try {
+            const scope = await postJson<ScopeResult>("/api/scope", { agreedText: combinedText(p), brief: p.agreedBrief ?? "", message: m.text });
+            update(p.id, (q) => ({ ...q, messages: q.messages.map((x) => (x.id === m.id ? { ...x, scope } : x)) }));
+          } catch {
+            /* keep the message without the check */
+          } finally {
+            setBusy(null);
+          }
+        }
+      } catch (e) {
+        flash(e instanceof Error ? e.message : "Couldn't open that link.");
+      }
+    },
+    [runReview, update],
   );
 
   const start = useCallback(
@@ -221,6 +272,11 @@ export default function App() {
     loaded.current = true;
     const ps = loadProjects();
     setProjects(ps);
+    const hash = window.location.hash;
+    if (hash.startsWith("#p=")) {
+      window.history.replaceState(null, "", "/");
+      void importPacked(hash.slice(3));
+    }
     const params = new URLSearchParams(window.location.search);
     const shared = [params.get("title"), params.get("text"), params.get("url")].filter(Boolean).join("\n").trim();
     if (params.has("shared")) {
@@ -292,6 +348,15 @@ export default function App() {
                 </option>
               ))}
             </select>
+          )}
+          {active && (
+            <button
+              onClick={() => setSending(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm font-semibold text-ink-800 hover:bg-ink-50"
+              title="Open this project on another device"
+            >
+              <MonitorSmartphone className="size-4" /> <span className="hidden sm:inline">Send to device</span>
+            </button>
           )}
           <button
             onClick={() => {
@@ -396,6 +461,8 @@ export default function App() {
           </nav>
         </main>
       )}
+
+      {sending && active && <SendToDevice project={active} onClose={() => setSending(false)} />}
 
       {toast && (
         <div className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 rounded-full bg-ink-900 px-4 py-2 text-sm text-white shadow-lg lg:bottom-6" role="status">
