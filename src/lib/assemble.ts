@@ -67,6 +67,11 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     }
     const span = { start: match.start, end: match.end };
     const quote = text.slice(span.start, span.end);
+    // Evidence is a phrase, not a paragraph: a 20+ word "quote" proves nothing specific.
+    if (quote.split(/\s+/).length > 20) {
+      rejectedQuotes++;
+      continue;
+    }
     // A budget or deadline only counts as confirmed when it has a number or a date in it.
     let label = p.label;
     let reason = p.reason;
@@ -193,6 +198,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
       const opts = inline[1].split(/\s*(?:,|\/|\bor\b)\s*/i).map((o) => o.trim()).filter(Boolean);
       q = { ...q, question: q.question.slice(0, inline.index).trim(), options: q.options.length ? q.options : opts.slice(0, 4) };
     }
+    q = { ...q, question: q.question.replace(/^[\s:;,.\-–—)]+/, "").trim() };
     if (!q.question.trim()) continue;
     const slot = validSlots.has(q.slot) ? q.slot : undefined;
     if (slot && settled.has(slot)) continue; // already answered in the request

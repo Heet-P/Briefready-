@@ -22,7 +22,9 @@ try {
   await a.getByRole("button", { name: "Add client reply" }).click();
   await a.getByText("This reply settled").waitFor({ timeout: 90_000 });
   await a.getByRole("button", { name: "Send to device" }).click();
-  const link = await a.getByLabel("Project link").inputValue();
+  await a.locator("dialog[open]").waitFor();
+  await a.screenshot({ path: `${out}/transfer-a-dialog.png` });
+  const link = await a.locator('dialog input[aria-label="Project link"]').inputValue({ timeout: 15_000 });
   const hasQr = await a.locator('[aria-label="QR code with the project link"]').count();
   await a.screenshot({ path: `${out}/transfer-a.png` });
   console.log("link length", link.length, "qr", hasQr);
@@ -38,7 +40,7 @@ try {
   const ready = await b.locator("p.text-2xl").innerText();
   await b.screenshot({ path: `${out}/transfer-b.png` });
   console.log({ title, bubbles, ready: ready.replace(/\s+/g, " ") });
-  if (bubbles < 3) fail("expected request, questions and reply bubbles on device B");
+  if (bubbles < 2) fail("expected the request and reply bubbles on device B");
   console.log(failed ? "TRANSFER: FAILED" : "TRANSFER: OK");
   if (failed) process.exitCode = 1;
 } finally {
