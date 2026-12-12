@@ -62,7 +62,9 @@ export async function transcribe(file: Blob, onProgress?: (done: number, total: 
   try {
     samples = await toMono16k(file);
   } catch {
-    throw new Error("This browser can't read that audio file. Try an .ogg, .opus, .m4a or .mp3 voice note.");
+    // Some browsers (e.g. Safari on older iPhones) can't decode WhatsApp's .opus.
+    // Send the file as it is: Sarvam reads OGG/OPUS itself (up to 30 s per request).
+    return transcribeRaw(file, onProgress);
   }
   const seconds = samples.length / RATE;
   if (seconds > 600) throw new Error("Voice notes up to 10 minutes, please.");
@@ -87,6 +89,21 @@ export async function transcribe(file: Blob, onProgress?: (done: number, total: 
   const text = texts.join(" ").replace(/\s+/g, " ").trim();
   if (!text) throw new Error("I couldn't hear any words in that voice note.");
   return { text, words, seconds };
+}
+
+async function transcribeRaw(file: Blob, onProgress?: (done: number, total: number) => void): Promise<Transcript> {
+  if (file.size > 4 * 1024 * 1024) throw new Error("This browser can't split long voice notes. Try one under 30 seconds, or use Chrome.");
+  onProgress?.(0, 1);
+  const form = new FormData();
+  form.append("file", file, (file as File).name || "voice-note.ogg");
+  const res = await fetch("/api/transcribe", { method: "POST", body: form });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error ? `${data.error} On this browser, voice notes must be under 30 seconds.` : "Couldn't transcribe the voice note.");
+  onProgress?.(1, 1);
+  const words = (data.words ?? []) as Word[];
+  const text = String(data.transcript ?? "").trim();
+  if (!text) throw new Error("I couldn't hear any words in that voice note.");
+  return { text, words, seconds: words.length ? words[words.length - 1].end : 0 };
 }
 
 /** Second in the audio where the character at `offset` of the transcript was spoken. */

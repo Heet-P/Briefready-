@@ -128,7 +128,7 @@ The three features originally planned for Round 3 (Scope Shield, voice notes, "l
 
 - Voice notes: the audio itself isn't saved (the transcript is); max 10 minutes.
 - "Like X" works on sites that serve real HTML; app-style sites give generic options.
-- Sharing from WhatsApp needs Android (Chrome/Edge) with the app installed; iPhone users paste.
+- Sharing straight from WhatsApp's Share menu needs Android (Chrome/Edge): Safari on iPhone doesn't support the Web Share Target standard. Everything else works on iPhone; there, copy the message and tap **Paste**, or pick a voice note with the mic button (if Safari can't decode it, the file goes to Sarvam as-is, up to 30 s).
 - Model output varies run to run; guards and the quote check keep that from turning into invented facts, but a borderline decision can still be marked settled (see eval).
 - Rate limits are per server instance.
 

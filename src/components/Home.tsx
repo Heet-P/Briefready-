@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Loader2, MessageSquareText, Mic, Send, ShieldCheck, Smartphone, Trash2 } from "lucide-react";
+import { ArrowRight, ClipboardPaste, Loader2, MessageSquareText, Mic, Send, ShieldCheck, Smartphone, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { readiness, type Project } from "@/lib/project";
 import { SAMPLES, type Sample } from "@/lib/samples";
@@ -77,6 +77,22 @@ export default function Home({
               >
                 <Mic className="size-4" /> Voice note
               </button>
+              <button
+                onClick={async () => {
+                  try {
+                    const t = await navigator.clipboard.readText();
+                    if (t.trim()) {
+                      setText(t.slice(0, 8000));
+                      setSample(undefined);
+                    }
+                  } catch {
+                    /* clipboard permission denied: the textarea still accepts a normal paste */
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50"
+              >
+                <ClipboardPaste className="size-4" /> Paste
+              </button>
               <div className="flex-1" />
               <button
                 onClick={start}
@@ -130,7 +146,7 @@ export default function Home({
             ))}
           </ol>
           <p className="flex items-center gap-2 px-1 text-xs text-ink-500">
-            <Smartphone className="size-4 shrink-0" /> On Android, install BriefReady from the browser menu, then share any WhatsApp message to it.
+            <Smartphone className="size-4 shrink-0" /> Android: install BriefReady from the browser menu, then share WhatsApp messages and voice notes straight to it. iPhone: copy the message, then tap Paste.
           </p>
         </div>
       </div>
