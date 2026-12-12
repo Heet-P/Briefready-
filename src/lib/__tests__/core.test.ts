@@ -180,3 +180,18 @@ describe("rule-based fallback", () => {
     expect(r.brief.find((b) => b.slot === "budget")?.value).toBe("₹8,000");
   });
 });
+
+describe("noise control and extra conflicts", () => {
+  const t = "Looking for someone to make a simple 5 page website for our clinic. Patients should be able to book appointments, pay online, and log in to see reports. Low budget please, we're a small practice. Maybe 8 pages if needed.";
+  it("flags two different page counts as a conflict", () => {
+    const r = assemble({ text: t, masked: t, out: rulesExtract(t), mode: "rules" });
+    expect(r.conflicts.some((c) => c.a.quote === "5 page" && c.b.quote === "8 pages")).toBe(true);
+  });
+  it("skips weak vague words like 'small' in AI mode", () => {
+    const out = { projectType: "website" as const, points: [], conflicts: [], questions: [] };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    const vague = r.items.filter((i) => i.label === "unclear").map((i) => i.quote?.toLowerCase());
+    expect(vague).toContain("simple");
+    expect(vague).not.toContain("small");
+  });
+});

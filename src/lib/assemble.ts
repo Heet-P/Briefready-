@@ -80,7 +80,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt }: Assembl
   }
 
   // 2. vague words the AI didn't already flag (deterministic safety net)
-  for (const hit of findVagueTerms(masked)) {
+  for (const hit of findVagueTerms(masked, { includeWeak: mode === "rules" })) {
     const covered = items.some((i) => i.label === "unclear" && i.span && overlaps(i.span, hit));
     if (covered) continue;
     const slot = validSlots.has(hit.term.slot) ? hit.term.slot : undefined;
@@ -229,6 +229,17 @@ function ruleConflicts(text: string, items: ReviewItem[], existing: Conflict[]):
     const b = { start: br.index, end: br.index + br[0].length };
     if (!taken(a) && !taken(b)) {
       out.push(mk(a, b, "A large product as the reference doesn't fit a tight budget.", `When you say "${br[0]}", is it the look you want, or the features too? That changes the budget a lot.`));
+    }
+  }
+  // two different page counts ("5 page" ... "maybe 8 pages")
+  const counts = [...text.matchAll(/(?<![\p{L}\p{N}])(\d{1,2})[ -](?:pages?|screens?)(?![\p{L}])/giu)];
+  const distinct = counts.filter((m, i) => counts.findIndex((n) => n[1] === m[1]) === i);
+  if (distinct.length >= 2) {
+    const [x, y] = distinct;
+    const a = { start: x.index!, end: x.index! + x[0].length };
+    const b = { start: y.index!, end: y.index! + y[0].length };
+    if (!taken(a) && !taken(b)) {
+      out.push(mk(a, b, `The request mentions both "${x[0]}" and "${y[0]}".`, `Is it ${x[0]} or ${y[0]}? Which pages are must-haves?`));
     }
   }
   // rush vs big scope

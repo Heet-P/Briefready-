@@ -29,7 +29,7 @@ const PATTERNS: Pattern[] = [
   P("\\b(?:logo|business cards?|brand(?:ing)? kit|poster|flyer|brochure)\\b", "deliverable", "deliverables", (m) => `Deliverable: ${m.toLowerCase()}`),
   P("\\b(?:video|reels?|youtube shorts?|promo video|explainer video)\\b", "deliverable", "none", (m) => `Deliverable: ${m.toLowerCase()}`),
   // features
-  P("\\b(?:contact form|enquiry form|inquiry form|booking(?: system| form)?|appointments?|online (?:orders?|ordering|payments?)|payment gateway|payments?|log ?in|sign ?up|user accounts?|admin (?:panel|dashboard)|blog|gallery|portfolio|cart|checkout|chat|whatsapp button|newsletter|search|reviews|delivery tracking|order tracking|map|multi-?language)\\b", "feature", "features", (m) => `Feature: ${m.toLowerCase()}`),
+  P("\\b(?:contact form|enquiry form|inquiry form|booking(?: system| form)?|appointments?|online (?:orders?|ordering|payments?)|pay online|book (?:an )?appointments?|payment gateway|payments?|log ?in|sign ?up|user accounts?|admin (?:panel|dashboard)|blog|gallery|portfolio|cart|checkout|chat|whatsapp button|newsletter|search|reviews|delivery tracking|order tracking|map|multi-?language)\\b", "feature", "features", (m) => `Feature: ${m.toLowerCase()}`),
   // platforms
   P("\\b(?:android and ios|ios and android|android|iphone|ios|play store|app store)\\b", "platform", "platforms", (m) => `Platform: ${m}`),
   // pages
