@@ -52,7 +52,7 @@ try {
 
   // 4. agree -> Scope Shield
   if (/Ready to quote/.test(await page.locator("section").last().innerText())) {
-    await page.getByRole("button", { name: "Send brief on WhatsApp" }).click();
+    await page.getByRole("button", { name: "Send as text" }).click();
     await page.getByRole("button", { name: "Client said OK: mark as agreed" }).click();
   } else {
     await page.getByRole("button", { name: "Mark as agreed", exact: true }).click();
