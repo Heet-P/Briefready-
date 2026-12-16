@@ -233,3 +233,18 @@ describe("book blueprint", () => {
     expect(md).toContain("1. Who is the reader?");
   });
 });
+
+describe("taste decisions and references", () => {
+  it("'like [book]' in Hindi doesn't confirm the book's voice", () => {
+    const t = "लगभग 200 पेज की किताब चाहिए, 'द अल्केमिस्ट' जैसी वाइब्स चाहिए।";
+    const out: AiReviewT = {
+      projectType: "books",
+      points: [{ label: "confirmed", category: "other", statement: "Vibes like The Alchemist", quote: "'द अल्केमिस्ट' जैसी वाइब्स चाहिए", slot: "voice", reason: "", readings: [] }],
+      conflicts: [],
+      questions: [],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    const v = r.items.find((i) => i.slot === "voice" && i.label !== "missing");
+    expect(v?.label).toBe("unclear");
+  });
+});

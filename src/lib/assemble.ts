@@ -120,7 +120,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
       const vague = findVagueTerms(quote, { includeWeak: true })[0];
       if (vague || REFERENCE_STYLE.test(quote)) {
         label = "unclear";
-        reason = vague ? vague.term.reason : "Points at another site without saying which parts to copy.";
+        reason = vague ? vague.term.reason : "Points at another work without saying which parts to copy.";
       }
     }
     // The checklist's own vague phrases ("a few sponsors") can't settle their decision either.
@@ -380,7 +380,7 @@ function sentenceAround(text: string, span: Span): string {
   const m = rest.search(/[.!?\n]/);
   return text.slice(start, m < 0 ? text.length : span.end + m);
 }
-const REFERENCE_STYLE = /\b(?:site|website|app|style|look)\b.*\b(?:like|nice|similar)\b|\blike (?:the )?[A-Z]/;
+const REFERENCE_STYLE = /\b(?:site|website|app|style|look)\b.*\b(?:like|nice|similar)\b|\blike (?:the )?['"‘“]?[A-Z]|\bvibes?\b|(?<![\p{L}\p{M}])(?:जैसी|जैसा|जैसे|की तरह|वाइब्स?)(?![\p{L}\p{M}])/u;
 
 const SLOT_SYNONYMS: [RegExp, string][] = [
   [/page|section|screen|sitemap/, "pages"],
