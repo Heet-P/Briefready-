@@ -3,7 +3,10 @@
 import { ArrowRight, ClipboardPaste, Loader2, MessageSquareText, Mic, Send, ShieldCheck, Smartphone, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { readiness, type Project } from "@/lib/project";
+import type { SavedChecklist } from "@/lib/mychecklists";
 import { SAMPLES, type Sample } from "@/lib/samples";
+import type { Checklist } from "@/lib/types";
+import ChecklistPicker from "./ChecklistPicker";
 import { Logo, timeAgo } from "./ui";
 
 export default function Home({
@@ -14,7 +17,15 @@ export default function Home({
   onStartVoice,
   onOpen,
   onDelete,
+  checklist,
+  myChecklists,
+  onChecklist,
+  onNewChecklist,
 }: {
+  checklist?: Checklist;
+  myChecklists: SavedChecklist[];
+  onChecklist: (c: Checklist | undefined) => void;
+  onNewChecklist: () => void;
   projects: Project[];
   busy: string | null;
   error: string | null;
@@ -93,6 +104,7 @@ export default function Home({
               >
                 <ClipboardPaste className="size-4" /> Paste
               </button>
+              <ChecklistPicker value={checklist} saved={myChecklists} onChange={onChecklist} onNew={onNewChecklist} id="home-checklist" />
               <div className="flex-1" />
               <button
                 onClick={start}

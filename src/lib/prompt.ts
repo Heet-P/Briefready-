@@ -58,8 +58,10 @@ function checklistNote(cl: Checklist): string {
   return `\n\nThe freelancer chose the checklist "${cl.label}". Set projectType to "${type}" and use ONLY these slot ids: ${slotList(cl)}.${vague}`;
 }
 
+const today = () => new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
+
 export const userMessage = (masked: string, cl?: Checklist) =>
-  `<request>\n${masked}\n</request>\n\nReview this request.${cl ? checklistNote(cl) : ""} Reply with compact JSON on a single line: no indentation, no line breaks.`;
+  `<request>\n${masked}\n</request>\n\nToday is ${today()}. Review this request.${cl ? checklistNote(cl) : ""} Reply with compact JSON on a single line: no indentation, no line breaks.`;
 
 /** Focused pass over a client's reply: which open decisions does it settle? */
 export const ANSWERS_PROMPT = `A freelancer asked a client some questions about a project. You get the project's checklist of decisions, the questions that were asked, and the client's REPLY.

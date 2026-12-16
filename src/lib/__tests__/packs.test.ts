@@ -176,3 +176,32 @@ describe("rough times and runaway quotes", () => {
     expect(r.items.some((i) => (i.statement ?? "").includes("mostly members"))).toBe(false);
   });
 });
+
+describe("statements and slot names from the model", () => {
+  const t = "Fundraiser dinner on 25 January, around 150 guests, budget 1.5 lakh.";
+  const whole = t.repeat(2);
+  const out: AiReviewT = {
+    projectType: "events",
+    points: [{ label: "confirmed", category: "other", statement: whole, quote: "around 150 guests", slot: "guest_count_audience", reason: "", readings: [] }],
+    conflicts: [],
+    questions: [{ slot: "event_date", question: "Which day exactly?", options: [], priority: "blocking" }],
+  };
+  const r = assemble({ text: t, masked: t, out, mode: "ai" });
+
+  it("a statement that pastes the whole request falls back to the quote", () => {
+    expect(r.brief.find((f) => f.slot === "audience")?.value).toBe("around 150 guests");
+  });
+
+  it("'event_date' is the date decision, so its default question is not asked twice", () => {
+    expect(r.questions.filter((q) => q.slot === "date").length).toBeLessThanOrEqual(1);
+  });
+});
+
+describe("project titles", () => {
+  it("name the book or event, not the greeting", async () => {
+    const { titleFrom } = await import("../project");
+    expect(titleFrom("Hi! We are the Rotaract club, planning a fundraiser dinner sometime in late January.")).toBe("Fundraiser dinner sometime in late");
+    expect(titleFrom("Hello sir, need help with my thesis formatting.")).toBe("Need help with my thesis formatting");
+    expect(titleFrom("Need a website for my bakery, modern look")).toBe("Website for my bakery");
+  });
+});

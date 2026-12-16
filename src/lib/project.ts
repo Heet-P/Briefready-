@@ -1,6 +1,6 @@
 import { checklistOf } from "./checklist";
 import type { ScopeResult } from "./scope";
-import type { Conflict, Question, Review, ReviewItem } from "./types";
+import type { Checklist, Conflict, Question, Review, ReviewItem } from "./types";
 
 export interface Word {
   text: string;
@@ -38,6 +38,8 @@ export interface Project {
   agreedBrief?: string;
   /** demo conversation this project started from */
   sampleId?: string;
+  /** checklist the freelancer chose; unset = picked from the message */
+  checklist?: Checklist;
 }
 
 export const STORE_KEY = "briefready:projects:v2";
@@ -69,8 +71,14 @@ export function messageOffsets(p: Project): Record<string, number> {
 
 export function titleFrom(text: string): string {
   const t = text.replace(/\s+/g, " ").trim();
-  const m = t.match(/(?:website|web site|app|logo|video|reels?|landing page|poster|portfolio|store|brand)[^.,!?]{0,30}/i);
-  const base = m ? m[0] : t.split(/[.!?]/)[0];
+  const m =
+    t.match(/(?:website|web site|app|logo|video|reels?|landing page|poster|portfolio|store|brand)[^.,!?]{0,30}/i) ??
+    t.match(/(?:memoir|autobiography|novel|book|fundraiser|wedding|conference|hackathon|fest|workshop|meetup|birthday party|event)[^.,!?।]{0,30}/i) ??
+    t.match(/(?:आत्मकथा|किताब|पुस्तक|इवेंट|शादी|कार्यक्रम)[^.,!?।]{0,30}/);
+  // otherwise the first sentence, minus a greeting ("Hi!", "Hello sir,")
+  // a match cut mid-word ("late Janua") loses its last partial word
+  const cut = m && /[\p{L}\p{M}]/u.test(t.charAt((m.index ?? 0) + m[0].length)) ? m[0].replace(/\s+\S*$/, "") : m?.[0];
+  const base = cut ? cut : t.replace(/^(?:hi|hello|hey|hii+|namaste|namaskar|dear \w+|good (?:morning|evening|afternoon))\b[\s!,.]*(?:sir|ma'?am|bhai|ji)?[\s!,.]*/i, "").split(/[.!?।]/)[0] || t.split(/[.!?]/)[0];
   const s = base.length > 42 ? base.slice(0, 40).trim() + "…" : base;
   return s.charAt(0).toUpperCase() + s.slice(1);
 }

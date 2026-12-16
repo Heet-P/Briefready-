@@ -18,11 +18,13 @@ import {
   type Project,
 } from "@/lib/project";
 import { checklistOf } from "@/lib/checklist";
+import { checklistBody, loadChecklists, saveChecklists, type SavedChecklist } from "@/lib/mychecklists";
 import { SAMPLES, type Sample } from "@/lib/samples";
 import type { ScopeResult } from "@/lib/scope";
-import type { Label, Review } from "@/lib/types";
+import type { Checklist, Label, Review } from "@/lib/types";
 import { transcribe } from "@/lib/voice";
 import BriefPanel, { useBriefView } from "./BriefPanel";
+import ChecklistBuilder from "./ChecklistBuilder";
 import Conversation from "./Conversation";
 import Home from "./Home";
 import SendToDevice from "./SendToDevice";
@@ -47,6 +49,10 @@ export default function App() {
   const [tab, setTab] = useState<"chat" | "brief">("chat");
   const [audioUrls, setAudioUrls] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
+  const [myChecklists, setMyChecklists] = useState<SavedChecklist[]>([]);
+  /** where a new checklist goes once saved: the Home picker, or the open project */
+  const [building, setBuilding] = useState<null | "home" | "project">(null);
+  const [homeChecklist, setHomeChecklist] = useState<Checklist | undefined>();
   const loaded = useRef(false);
 
   const active = projects.find((p) => p.id === activeId) ?? null;
@@ -68,7 +74,11 @@ export default function App() {
       setBusy(replyMsgId ? "Reading the reply and updating the brief…" : "Reading the message…");
       setError(null);
       try {
-        const review = await postJson<Review>("/api/review", { messages: briefMessages(project).map((m) => m.text), asked: project.questions.map((q) => q.text) });
+        const review = await postJson<Review>("/api/review", {
+          messages: briefMessages(project).map((m) => m.text),
+          asked: project.questions.map((q) => q.text),
+          ...checklistBody(project.checklist),
+        });
         const before = settledSlots(project.items);
         const after = settledSlots(review.items);
         const labels = Object.fromEntries(checklistOf(review).slots.map((s) => [s.id, s.label]));
@@ -146,7 +156,7 @@ export default function App() {
   const start = useCallback(
     (text: string, s?: Sample, voice?: Msg["voice"], audioUrl?: string) => {
       const first: Msg = { id: uid("m"), from: "client", kind: "request", text, at: Date.now(), voice };
-      const p = { ...newProject(first), sampleId: s?.id };
+      const p = { ...newProject(first), sampleId: s?.id, checklist: homeChecklist };
       setProjects((ps) => [p, ...ps]);
       setActiveId(p.id);
       setTab("chat");
@@ -154,7 +164,32 @@ export default function App() {
       if (audioUrl) setAudioUrls((a) => ({ ...a, [first.id]: audioUrl }));
       void runReview(p);
     },
-    [runReview],
+    [runReview, homeChecklist],
+  );
+
+  /** Re-check the open project against another checklist. */
+  const changeChecklist = useCallback(
+    (cl: Checklist | undefined) => {
+      if (!active) return;
+      const next = { ...active, checklist: cl, briefEdits: {} };
+      update(active.id, () => next);
+      void runReview(next);
+    },
+    [active, runReview, update],
+  );
+
+  const saveChecklist = useCallback(
+    (c: SavedChecklist) => {
+      setMyChecklists((list) => {
+        const next = [c, ...list];
+        saveChecklists(next);
+        return next;
+      });
+      if (building === "project") changeChecklist(c);
+      else setHomeChecklist(c);
+      flash(`Checklist "${c.label}" saved in this browser`);
+    },
+    [building, changeChecklist],
   );
 
   const transcribeFile = useCallback(async (file: File) => {
@@ -280,6 +315,7 @@ export default function App() {
     loaded.current = true;
     const ps = loadProjects();
     setProjects(ps);
+    setMyChecklists(loadChecklists());
     const hash = window.location.hash;
     if (hash.startsWith("#p=")) {
       window.history.replaceState(null, "", "/");
@@ -387,6 +423,10 @@ export default function App() {
             error={error}
             onStart={(t, s) => start(t, s)}
             onStartVoice={startVoice}
+            checklist={homeChecklist}
+            myChecklists={myChecklists}
+            onChecklist={setHomeChecklist}
+            onNewChecklist={() => setBuilding("home")}
             onOpen={(id) => {
               setActiveId(id);
               setTab("chat");
@@ -428,6 +468,9 @@ export default function App() {
             {active.review ? (
               <BriefPanel
                 project={active}
+                myChecklists={myChecklists}
+                onChecklist={changeChecklist}
+                onNewChecklist={() => setBuilding("project")}
                 selected={selected}
                 onSelect={(id) => {
                   setTab("chat");
@@ -474,6 +517,7 @@ export default function App() {
       )}
 
       {sending && active && <SendToDevice project={active} onClose={() => setSending(false)} />}
+      {building && <ChecklistBuilder onSave={saveChecklist} onClose={() => setBuilding(null)} />}
 
       {toast && (
         <div className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 rounded-full bg-ink-900 px-4 py-2 text-sm text-white shadow-lg lg:bottom-6" role="status">

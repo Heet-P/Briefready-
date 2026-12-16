@@ -123,6 +123,14 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
         reason = vague ? vague.term.reason : "Points at another site without saying which parts to copy.";
       }
     }
+    // The checklist's own vague phrases ("a few sponsors") can't settle their decision either.
+    if (label === "confirmed" && slot && checklist.vague?.length) {
+      const hit = findVagueTerms(quote, { extra: checklist.vague.filter((v) => v.slot === slot) }).find((h) => h.term.slot === slot);
+      if (hit) {
+        label = "unclear";
+        reason = hit.term.reason;
+      }
+    }
     const dupe = items.find((i) => i.label === label && sameSpan(i.span, span));
     if (dupe) {
       if (!dupe.slot && slot) dupe.slot = slot; // a later proposal can supply the missing slot
@@ -132,7 +140,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
       id: uid(label === "confirmed" ? "c" : "u"),
       label,
       category: p.category,
-      statement: p.statement.trim() || quote, // the model sometimes leaves it empty: fall back to the client's words
+      statement: tidyStatement(p.statement, quote, masked),
       quote,
       span,
       slot,
@@ -402,6 +410,20 @@ const CATEGORY_SLOT: Record<string, string> = {
   platform: "platforms",
 };
 
+/**
+ * The model sometimes leaves the statement empty, or pastes the whole request into it.
+ * Either way the client's own words are the better line for the brief.
+ */
+function tidyStatement(statement: string, quote: string, request: string): string {
+  const s = statement.trim();
+  const words = s.split(/\s+/).length;
+  if (!s || words > Math.max(20, 3 * quote.split(/\s+/).length)) return quote;
+  // a longer stretch copied from the request ("Budget is tight, around 1.5 lakh"): the quote says it best
+  const copied = s.replace(/[.!]+$/, "").toLowerCase();
+  if (copied.length > quote.length && request.toLowerCase().includes(copied)) return quote;
+  return s;
+}
+
 /** Maps a slightly-off slot name from the model ("timeline", "pages_sections") to a real checklist slot. */
 function normaliseSlot(raw: string, category: string, slots: Slot[]): string | undefined {
   const valid = new Set(slots.map((s) => s.id));
@@ -411,6 +433,9 @@ function normaliseSlot(raw: string, category: string, slots: Slot[]): string | u
   if (valid.has(key)) return key;
   const snake = key.replace(/[^\p{L}\p{N}]+/gu, "_");
   if (valid.has(snake)) return snake;
+  // "event_date" -> "date", "pages_sections" -> "pages"
+  const part = slots.find((s) => snake.split("_").includes(s.id) || (s.id.includes("_") && snake.includes(s.id)));
+  if (part) return part.id;
   for (const [re, slot] of SLOT_SYNONYMS) if (re.test(key) && valid.has(slot)) return slot;
   const bycat = CATEGORY_SLOT[category];
   if (bycat && valid.has(bycat)) return bycat;

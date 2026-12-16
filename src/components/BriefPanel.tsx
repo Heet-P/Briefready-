@@ -7,11 +7,16 @@ import { checklistOf } from "@/lib/checklist";
 import { briefToText } from "@/lib/format";
 import type { LikeXResult } from "@/lib/likex";
 import { looksLikeReference, readiness, type Project } from "@/lib/project";
-import type { Label, ReviewItem } from "@/lib/types";
+import type { SavedChecklist } from "@/lib/mychecklists";
+import type { Checklist, Label, ReviewItem } from "@/lib/types";
+import ChecklistPicker from "./ChecklistPicker";
 import { Btn, Chip, KIND } from "./ui";
 
 export interface BriefPanelProps {
   project: Project;
+  myChecklists: SavedChecklist[];
+  onChecklist: (c: Checklist | undefined) => void;
+  onNewChecklist: () => void;
   selected: string | null;
   onSelect: (id: string) => void;
   justSettled: string[];
@@ -104,7 +109,16 @@ export default function BriefPanel(props: BriefPanelProps) {
               </button>
             ))}
           </div>
-          <span className="text-[11px] text-ink-500">{project.review.projectTypeLabel}</span>
+          <ChecklistPicker
+            compact
+            auto={false}
+            id="project-checklist"
+            value={project.checklist ?? checklistOf(project.review)}
+            saved={props.myChecklists}
+            disabled={agreed}
+            onChange={props.onChecklist}
+            onNew={props.onNewChecklist}
+          />
         </div>
         <div className="mt-3 flex items-end justify-between gap-3">
           <div>
