@@ -1,0 +1,1975 @@
+enhanced_prompt,enhanced_completion
+"Hey, I want to organize a birthday party for my daughter at a hotel in South Delhi. Date is 12th Oct, budget is around 2 lakh. I want a theme based decor and good food, but nothing too expensive. Let me know what packages you have.","{""language"": ""en"", ""vague"": [""good food"", ""nothing too expensive""], ""settled"": [""event_type"", ""date"", ""venue"", ""budget""], ""notSettled"": [""audience"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are the coding club from Christ University planning our annual hackathon sometime in late March. Need veg and non-veg catering for around 250 students, budget is tight maybe 400 per head. Can you manage separate counters like last year? We need jaldi confirmation.","{
+  ""language"": ""hinglish"",
+  ""vague"": [""sometime in late March"", ""budget is tight"", ""maybe 400 per head"", ""like last year"", ""jaldi confirmation""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, I am organizing a sangeet function for my daughter in Koramangala. About 300 guests, pure veg menu only but my brother says we must have mutton curry too so confused. Date is fixed for 22nd April. Need good venue suggestions and food that is not too expensive.","{
+  ""language"": ""en"",
+  ""vague"": [""good venue suggestions"", ""not too expensive""],
+  ""settled"": [""event_type"", ""date"", ""audience"", ""venue"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": true,
+  ""conflictQuotes"": [""pure veg menu only"", ""must have mutton curry too""]
+}"
+"Hey, NGO Samudaya here. Planning a community meetup in Whitefield for roughly 150 folks. We need Jain food strictly no onion garlic, but also some non-veg for others? Maybe 50-50 split. Budget is very low, under 20k total. Can you help with this contradiction?","{
+  ""language"": ""en"",
+  ""vague"": [""roughly 150 folks"", ""some non-veg"", ""Maybe 50-50 split"", ""very low"", ""under 20k total""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, this is Carlos (based in Mumbai), organizing exclusive home dining for HNI clients in Bandra, need bespoke menu and kitchen logistics, 25 guests, date next Friday, budget 3 lakhs, need vetting and service protocols, please reply.","{""language"":""en"",""vague"":[""bespoke menu"",""kitchen logistics"",""vetting and service protocols""],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are the NSS unit from St. Xavier's, Mumbai, planning a community cleanup drive sometime in late March. Need a good venue near Bandra for around 150 volunteers, maybe a park or open ground? Budget is tight, roughly 25k total including snacks and water. Also, can you help with registration links? We want it grand but not too expensive, jaldi please!","{""language"":""hinglish"",""vague"":[""sometime in late March"",""good venue"",""around 150 volunteers"",""roughly 25k"",""grand but not too expensive"",""jaldi""],""settled"":[""event_type"",""audience"",""budget"",""registration""],""notSettled"":[""date"",""venue"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are the coding club at DTU and need help organizing a hackathon sometime in March. Expecting around 250 students, maybe 300. We want a good venue in Delhi, not too expensive, budget is roughly 1.5 lakh total. Need food for two days but not sure about sponsors yet. Can you send some options jaldi?","{""language"": ""hinglish"", ""vague"": [""sometime in March"", ""around 250 students"", ""maybe 300"", ""good venue"", ""not too expensive"", ""roughly 1.5 lakh"", ""two days"", ""jaldi""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, I'm looking for a venue for a corporate seminar in Hyderabad. 80 people, 1 day. Need a projector and coffee breaks. Budget is 40k. Date is 18th Nov.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, looking to host a gaming tournament for 100 people in Delhi. Need high-end PCs and gaming chairs. Budget is 1.5 lakh. Sometime in March.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""Sometime in March""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, this is Antonio (living in Goa), certified interpreter for intimate family wedding with Portuguese relatives, need linguistic accuracy and cultural etiquette, 60 guests, date in Dec, budget 20k, confidentiality key.","{""language"": ""en"", ""vague"": [""intimate"", ""in Dec""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, I want to host a small event for 500 people but it should be a very intimate and small gathering. Budget is 2 lakh. Looking for a venue in Delhi. Please suggest.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""small event"",
+    ""very intimate and small gathering""
+  ],
+  ""settled"": [
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": true,
+  ""conflictQuotes"": [
+    ""for 500 people"",
+    ""very intimate and small gathering""
+  ]
+}"
+"Hi there, planning a product launch event for our startup in Connaught Place. Expecting around 250 people. We need continental and Asian fusion food, nothing too heavy. Budget is 3 lakh flat. Can you handle the setup and serving staff also?","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""product launch event"",
+    ""Connaught Place"",
+    ""around 250 people"",
+    ""3 lakh flat"",
+    """",
+    """",
+    """",
+    ""continental and Asian fusion food"",
+    """"
+  ],
+  ""notSettled"": [
+    """",
+    """",
+    """",
+    """",
+    """",
+    ""registration"",
+    ""sponsors"",
+    """",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, need help with catering for a wedding in Vasant Kunj. 800 guests! We want everything grand – damask tablecloths, fresh flowers, the works. But honestly, we are on a very strict budget of ₹1200/plate. Is this possible? Date is 20th December.","{
+  ""language"": ""en"",
+  ""vague"": [""the works""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, this is Kabir, creative director in Delhi, need inventive gifting ideas for luxury brand launch event, 100 guests, date in March, budget 5 lakhs, want emotional storytelling through objects, suggestions please.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""inventive gifting ideas"",
+    ""emotional storytelling through objects""
+  ],
+  ""settled"": [
+    ""audience"",
+    ""date"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I want to organize a retirement party for my father in Kolkata. 50 guests. Need a simple decor and a buffet. Budget is 50k. Date is 5th June.","{""language"": ""en"", ""vague"": [""simple decor""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""food""], ""notSettled"": [""registration"", ""sponsors"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hey, looking for wedding catering in Gurgaon for 200 pax. We want Italian and Mexican live stations plus some Indian mains. Budget is around ₹2000 per head. Need full service with servers and cleanup. Let me know if you can do this jaldi.","{
+  ""language"": ""en"",
+  ""vague"": [""some Indian mains"", ""jaldi""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [""date""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I want to organize a poetry slam in Delhi. 50 participants. Need a small cafe with a mic. Budget is 10k. Date is 5th Feb.","{
+""language"": ""en"",
+""vague"": [""small cafe""],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""],
+""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, we are the coding club at IIT Bombay and need help organizing a hackathon sometime in late Feb. Expecting around 200 students, so maybe a good venue near Powai? Budget is tight, not too expensive, like last year. Also need food arranged but jaldi let us know availability.","{""language"": ""en"", ""vague"": [""sometime in late Feb"", ""around 200 students"", ""good venue near Powai"", ""tight"", ""not too expensive"", ""like last year"", ""jaldi""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are the coding club at Delhi Tech and want to organize a hackathon sometime in late February for around 200 students. We need a good venue in South Delhi that is not too expensive, maybe under 1 lakh total. Can you help us plan this jaldi?","{""language"":""hinglish"",""vague"":[""sometime in late February"",""around 200 students"",""good venue"",""not too expensive"",""jaldi""],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, I want to organize a small event on 14th Feb and also the weekend after Valentine's for the same group. Need a venue in Delhi for 50 people. Budget is 40k.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""small event""
+  ],
+  ""settled"": [
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": true,
+  ""conflictQuotes"": [
+    ""on 14th Feb"",
+    ""the weekend after Valentine's""
+  ]
+}"
+"Hi, we are the coding club at IIT Bombay and want to organize a hackathon sometime in late Feb. Looking for a good venue near Powai for around 200 students, budget is not too expensive, maybe 1.5 lakh total. Can you help jaldi?","{""language"": ""en"", ""vague"": [""sometime in late Feb"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, this is Meera, we are having a small family wedding ceremony in Kolkata and need an interpreter for some European relatives attending, just for the main ritual on 10th Nov, need someone sensitive who knows customs, budget is limited maybe 15k, please let me know.","{""language"":""en"",""vague"":[""small family"",""some European relatives""],""settled"":[""event_type"",""date"",""venue"",""budget""],""notSettled"":[""audience"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are the coding club at IIT Delhi planning a hackathon sometime in Feb for around 200 students. We need a good venue that is not too expensive, maybe under 1.5 lakh total. Can you help us organise this jaldi?","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""event_type"", ""budget""], ""notSettled"": [""date"", ""venue"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we want to organize a blood donation camp for our colony in Chandigarh. Need tents and basic medical setup for one day in August. No budget yet, just checking costs.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""basic medical setup"",
+    ""in August"",
+    ""No budget yet""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, we are an NGO looking to host a fund-raising dinner in Delhi. Sometime in October. We need a venue that can accommodate 100 people and a space for an auction. Budget is minimal, mostly looking for sponsorships.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""Sometime in October"",
+    ""minimal"",
+    ""mostly looking for sponsorships""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, we need a very sophisticated corporate gala for our tech startup in South Delhi, something with Michelin-level precision and flawless cutlery arrangement for 150 guests. The budget is tight, maybe around 2 lakh total, but it must feel extremely grand and exclusive like a Parisian banquet. Please suggest a venue that is elegant yet cheap, and we are thinking sometime in March or perhaps late April.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""very sophisticated"",
+    ""Michelin-level precision"",
+    ""flawless cutlery arrangement"",
+    ""tight"",
+    ""extremely grand and exclusive"",
+    ""like a Parisian banquet"",
+    ""elegant yet cheap"",
+    ""sometime"",
+    ""perhaps""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the Cultural Committee of St. Xavier's College, Mumbai. Planning our annual tech fest sometime in late March, maybe around 200-250 students. Need a good venue near Bandra, nothing too expensive, budget is tight like max 1.5 lakh total. Can you help organize? Also want it grand but low cost, jaldi reply please.","{""language"": ""hinglish"", ""vague"": [""sometime in late March"", ""maybe around 200-250 students"", ""good venue"", ""nothing too expensive"", ""budget is tight"", ""like max 1.5 lakh total"", ""grand but low cost"", ""jaldi""], ""settled"": [""event_type"", ""venue"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""date"", ""audience""], ""conflict"": true, ""conflictQuotes"": [""budget is tight like max 1.5 lakh total"", ""grand but low cost""]}"
+"Greetings from the Marketing Team at GlowCosmetics. We are launching our new serum next month in Mumbai and expecting 500 guests. We need a premium venue, maybe a hotel ballroom, and a very grand live counter setup. Our budget is 5 lakh. Please confirm if you can handle this scale.","{
+  ""language"": ""en"",
+  ""vague"": [""next month"", ""maybe a hotel ballroom"", ""very grand""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [""date""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the alumni association of St. Xavier's Mumbai planning our annual get-together sometime in late December. Looking for a good venue in Bandra or Andheri for around 150 people, budget is thoda flexible but ideally under 2 lakh total. Can you help organise? We need food and maybe some games, jaldi batana please.","{""language"": ""hinglish"", ""vague"": [""sometime in late December"", ""good venue"", ""thoda flexible"", ""maybe some games"", ""jaldi batana""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hey, this is Lars (living in India now), organizing a sensitive family funeral gathering in Delhi with Finnish relatives, need cultural liaison to handle translation and customs, date is urgent this week, budget is open but need immediate help, please contact.","{
+""language"": ""en"",
+""vague"": [
+""this week"",
+""budget is open""
+],
+""settled"": [
+""event_type"",
+""venue""
+],
+""notSettled"": [
+""date"",
+""audience"",
+""budget"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, I need a venue for a corporate workshop in Delhi. 40 people, 2 days. Need flipcharts and a projector. Budget is 30k. Date is 10th March.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, we need a sports tournament for 10 teams in Bangalore. Need a turf and referees. Budget is 50k. Date is 2nd December.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, I'm Sunita, Corporate Event Director for a Fortune 500 in Gurgaon, planning annual gala for 1000 employees, need full logistics vendor negotiation and crisis management, date in Dec, budget 50 lakhs, need flawless execution plan.","{""language"":""en"",""vague"":[""in Dec"",""full logistics vendor negotiation"",""crisis management"",""flawless execution plan""],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, planning our wedding reception in Noida for 600 guests. We want a multi-cuisine menu with North Indian, Chinese, and Thai. Need live counters for sure. Budget is ₹1800/plate. Can you send a detailed breakdown including crockery and staff costs?","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, this is Farhan, culinary concierge in Mumbai, curating private dining for HNI family, need hiring protocols and menu customization, 15 guests, date next month, budget 2.5 lakhs, seamless execution required.","{
+""language"": ""en"",
+""vague"": [
+""next month""
+],
+""settled"": [
+""event_type"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hello, I'm Manish, operations director for a large outdoor festival in Jaipur, need workforce allocation and contingency plans for weather, 5000 attendees, date in Oct, budget 20 lakhs, need robust strategy, please share expertise.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""large"",
+    ""robust strategy""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I want to organize a surprise party for my husband in Mumbai. 20 people. Need a romantic setup and a 3-course meal. Budget is 50k. Date is 25th Dec.","{""language"":""en"",""vague"":[""romantic setup""],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are organizing a college hackathon in Bangalore sometime in Feb and need a good venue for around 200 students. Our budget is not too expensive, maybe 1.5 lakh total. Can you help with food options that are vegetarian? Also we want it on 14 Feb but definitely the weekend after Valentine's if that works better.","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""good venue"", ""not too expensive"", ""maybe 1.5 lakh""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""registration"", ""sponsors"", ""done""], ""conflict"": true, ""conflictQuotes"": [""on 14 Feb"", ""the weekend after Valentine's""]}"
+"Hello, planning a thread ceremony (upanayanam) for my son in Basavanagudi. 200 guests, strictly no onion no garlic, cooked on a separate line. Need banana leaf service in traditional order. Date is fixed based on muhurat, maybe 15th or 16th April? Budget is ₹300 per plate. Food must be held at temperature as the ritual might get delayed. Please confirm.","{
+  ""language"": ""en"",
+  ""vague"": [""maybe 15th or 16th April""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [""date""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the Cultural Club from St. Xavier's Kolkata and want to organize our annual tech fest sometime in March. Expecting around 400 students, maybe 500 if the venue is big enough. We need a good venue in South Kolkata, not too expensive, budget is tight maybe 1.5 lakh total. Can you help with food and sponsors? We want it grand but also small and intimate.","{""language"": ""hinglish"", ""vague"": [""sometime in March"", ""around 400 students"", ""maybe 500"", ""good venue"", ""not too expensive"", ""budget is tight maybe 1.5 lakh"", ""grand"", ""small and intimate""], ""settled"": [], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": true, ""conflictQuotes"": [""Expecting around 400 students, maybe 500 if the venue is big enough"", ""We want it grand but also small and intimate""]}"
+"Hi team, founder of GreenLeaf startups here. Offsite dinner for 40 people next Friday, need seafood specialities like prawn ghee roast and fish curry along with usual veg items. Venue is still open, you suggest something near Electronic City. Budget flexible but prefer under 600 per plate.","{
+  ""language"": ""en"",
+  ""vague"": [""still open"", ""you suggest something"", ""flexible"", ""prefer under""],
+  ""settled"": [""event_type"", ""date"", ""audience"", ""food""],
+  ""notSettled"": [""venue"", ""budget"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, I am Suresh from a local NGO in Chennai, we need help coordinating a tree sapling distribution event during a wedding season campaign, need to blend customs with govt protocols, expecting 500 families, date is flexible in Feb, very low budget, pls advise.","```json
+{
+  ""language"": ""en"",
+  ""vague"": [
+    ""flexible"",
+    ""very low budget""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}
+```"
+"Greetings, our NGO in Hyderabad wants to organize a community sports day to mobilize volunteers and residents, aiming for a functional yet inspiring calendar event. We expect around 200 participants but need a venue that can hold at least 1000 people just in case it becomes huge. The event should be low-cost, ideally under 30k, and we are confused whether to do it on a Sunday morning or a Saturday evening.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""functional yet inspiring"",
+    ""low-cost"",
+    ""just in case it becomes huge"",
+    ""confused whether""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, this is Kenji (working in Mumbai), luxury lifestyle concierge for exclusive home dining, need elite chef vetting and bespoke menu, 12 guests, date urgent, budget high, definitive expert advice required.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""date urgent"",
+    ""budget high""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the coding club at IIT Bombay and want to organise a hackathon sometime in Feb for around 200 students. Looking for a good venue that is not too expensive, maybe under 1.5 lakh total. Can you help?","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hey, quick query for a birthday party at home in Vijay Nagar. Just 25 guests, mostly kids. Saw your rates start from 30 guests for drop-off, but can you do it for 25? We need the 37-dish kids menu. Also, is the price really ₹650 per head or does it go up for small numbers?","{
+""language"": ""en"",
+""vague"": [""mostly kids"", ""does it go up""],
+""settled"": [""event_type"", ""venue"", ""audience"", ""food""],
+""notSettled"": [""date"", ""budget"", ""registration"", ""sponsors"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, looking for a wedding reception venue in Faridabad. Guest count is small, just 100 people, but we want a palace like setting. Date is 25th Nov. Budget is 4000 per plate which is high but we want best quality.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""small"",
+    ""palace like setting"",
+    ""best quality""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I'm Divya, etiquette consultant in Delhi, need help uninviting a guest gracefully from upcoming party, 80 guests total, date next week, sensitive situation, need tactful and practical advice urgently.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""upcoming"",
+    ""next week"",
+    ""sensitive situation"",
+    ""urgently""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, organizing a retirement party for our senior manager in Malleshwaram. About 100 guests, mix of colleagues and family. Need the service to be silent during speeches and easy-to-eat options for senior guests. Date is 12th December, venue is the community hall. Budget is 50k total. We want a menu that suits older people but isn't dull. Please suggest something.","{
+  ""language"": ""en"",
+  ""vague"": [""About 100 guests"", ""mix of colleagues and family"", ""suggest something""],
+  ""settled"": [""date"", ""venue"", ""audience"", ""budget"", ""event_type""],
+  ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I want to celebrate my 25th anniversary. Thinking of a dinner for 20 close family members in a nice rooftop place in Delhi. Date is 14th Feb. Budget is 60k.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""Thinking of"",
+    ""nice rooftop place""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I am Sameer, a TV producer looking to adapt studio techniques for a small product launch event in Mumbai, need atmosphere creation and scriptwriting for audience interaction, 100 guests, date in March, budget 3 lakhs, can you handle production side?","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""small"",
+    ""in March""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey team, this is Amit from TechSolutions, we want to do a hybrid corporate offsite for our dev team, mostly online but some folks in Bangalore office, need interactive games and zoom setup, date is flexible in March, budget per head approx ₹2000, please share ideas.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""mostly online"",
+    ""some folks"",
+    ""flexible""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""audience"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I want to organize a book launch in Kolkata. Around 50 guests. Need a cozy library vibe and some snacks. Budget is 30k. Date is 12th Sept.","{""language"": ""en"", ""vague"": [""cozy library vibe"", ""some snacks""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are the coding club at DTU planning a hackathon sometime in late Feb for around 200 students. We need a good venue in Delhi and the budget is not too expensive, maybe under 1.5 lakh total. Can you help organise this jaldi? Also we want it to be a small intimate event but need space for 200 people.","{""language"": ""hinglish"", ""vague"": [""sometime in late Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": true, ""conflictQuotes"": [""small intimate event"", ""space for 200 people""]}"
+"Namaste, we are planning a community meetup for our NGO in Indore. Need a small space for 10-15 people but also want a big auditorium for 500 members to attend the main talk. Budget is tight, maybe 20k total. Please let me know jaldi if you can do this.","{
+  ""language"": ""hinglish"",
+  ""vague"": [
+    ""Budget is tight"",
+    ""jaldi""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are planning a baby shower (godh bharai) at home in Indiranagar for 50 ladies. Need spice-light home-style cooking and a sweet counter with traditional mithai. Date is flexible, sometime in the first week of June. Budget is around ₹350 per plate. Also need a live chaat counter but no mocktails please. Is this possible?","{
+  ""language"": ""en"",
+  ""vague"": [""sometime in the first week of June"", ""around ₹350 per plate""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""food""],
+  ""notSettled"": [""date"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we want to do a team outing for 40 people in Lonavala. Need a villa with a pool and BBQ. Budget is 1 lakh. Date is 12th Dec.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, we need a corporate dinner for 60 clients in Chennai. Need a luxury hotel and a fixed menu. Budget is ₹3000 per plate. Date is 20th Nov.","{""language"":""en"",""vague"":[""luxury hotel""],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, quick query. We have a college fest coding workshop coming up in Rohini. Around 400 students. Need quick bites and lunch, maybe noodles and rolls? Not sure about the exact date yet, could be late Feb or early March. Budget is like 50k total. What can you do?","{
+  ""language"": ""en"",
+  ""vague"": [""quick query"", ""quick bites"", ""maybe noodles and rolls"", ""Not sure about the exact date yet"", ""could be"", ""like 50k""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [""date"", ""budget""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaskar, we are planning a college tech fest at IIT Delhi. Need a large auditorium or lawn for 1000 students in December. Budget is 50k only, hope you can find something. Also need food for everyone.","{
+  ""language"": ""en"",
+  ""vague"": [""large auditorium or lawn"", ""hope you can find something""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""food""],
+  ""notSettled"": [""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the Tech Club at IIT Bombay and want to organize a coding workshop sometime in Feb for around 200 students. We need a good venue that is not too expensive, maybe under 1 lakh total. Can you help us jaldi? Also we want it to be a small intimate event.","{""language"":""hinglish"",""vague"":[""sometime in Feb"",""around 200 students"",""good venue"",""not too expensive"",""jaldi"",""small intimate event""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":true,""conflictQuotes"":[""around 200 students"",""small intimate event""]}"
+"Hello, we need a corporate retreat for 30 managers in Shimla. 3 days and 2 nights. Need trekking and team building activities. Budget is 25k per person.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, this is Lakshmi, wedding planner in Savannah style but based in Chennai, need help breaking down complex planning for a nervous couple, 300 guests, date in Dec, budget 10 lakhs, want manageable steps and Southern hospitality vibe.","{
+""language"": ""en"",
+""vague"": [""Savannah style"", ""complex planning"", ""manageable steps"", ""Southern hospitality vibe""],
+""settled"": [""event_type"", ""date"", ""audience"", ""budget""],
+""notSettled"": [""venue"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hello, this is Dr. Mehta from City College. We are planning a tech fest for 1000 students but we only have a budget of 50k for food. We need a venue that can hold everyone and catering that fits this small amount. Can you suggest something?","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi there, looking at your birthday packages. Confused about the kids menu costing extra. You say 37 dishes are inside the same per-guest rate, but usually kids eat less so we thought it would be cheaper. We have 50 guests coming to a terrace party. Can you clarify the billing for the children's section?","{
+  ""language"": ""en"",
+  ""vague"": [""Confused about"", ""usually kids eat less"", ""we thought it would be cheaper""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, I'm Akash, digital event planner in Austin but managing virtual social for India team, need gamification for online hangout, 50 participants, date next week, budget 20k, want tech-savvy and warm hospitality mix.","{""language"":""en"",""vague"":[""next week"",""tech-savvy and warm hospitality mix""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, this is Deepika in Hyderabad, organizing a home dining experience for my parents' anniversary, need help hiring a private chef and managing logistics, 40 guests, date is 5th Dec, budget 1.5 lakhs, want traditional Hyderabadi menu, suggestions please.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""audience"",""budget"",""food""],""notSettled"":[""venue"",""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, I'm Tanya, social media creator in Bangalore, planning harmless April Fools prank event for brand, 50 people, date 1st April, budget 30k, want creative mischief with strict safety ethics, viral potential needed.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""harmless"",
+    ""for brand"",
+    ""creative mischief"",
+    ""strict safety ethics"",
+    ""viral potential needed""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, I'm Arjun based in Pune, planning a large themed sustainability event for about 200 people in January, need full planning from food to logistics, want it eco-friendly and accessible, date not fixed yet, budget around 4 lakhs, can you guide us on how to start?","{
+""language"": ""en"",
+""vague"": [
+""large"",
+""eco-friendly"",
+""accessible""
+],
+""settled"": [
+""event_type"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, I want to organize a baby shower for 40 women in Ahmedabad. Need floral decor and a high-tea menu. Budget is 40k. Date is 10th June.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are the coding club at IIT Bombay and want to organize a hackathon sometime in Feb for around 200 students. Need a good venue that is not too expensive, maybe under 2 lakh total. Can you help jaldi?","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Namaste, I'm Sagar, non-profit coordinator in Kolkata, organizing grassroots charity drive, need donor psychology and volunteer management, 300 people, date in Feb, low budget, maximize impact needed.","{""language"": ""en"", ""vague"": [""in Feb"", ""low budget"", ""maximize impact needed""], ""settled"": [""event_type"", ""audience""], ""notSettled"": [""date"", ""venue"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hello, need catering for a birthday party at home in Greater Kailash. Just 50 people, very casual. Want some chaat and desserts. Not sure if we need full service or just food drop. Date is next weekend. Please tell me the cost.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""Just 50 people"",
+    ""very casual"",
+    ""some chaat and desserts"",
+    ""Not sure if we need full service or just food drop"",
+    ""next weekend""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [
+    ""date""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the coding club at DTU and want to organize a hackathon sometime in Feb for around 200 students. Looking for a good venue in Delhi that is not too expensive, maybe under 1 lakh total. Can you help jaldi?","{""language"": ""hinglish"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hello, I need catering for my daughter's wedding reception on 14th Feb at a farmhouse in Chattarpur. We have 500 guests and want a grand setup with bone china and live counters. Actually, it's a very small intimate gathering, just close family, so keep the menu simple. Please quote for North Indian and Mughlai.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""grand setup"",
+    ""very small intimate gathering"",
+    ""close family"",
+    ""keep the menu simple""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": true,
+  ""conflictQuotes"": [
+    ""We have 500 guests"",
+    ""it's a very small intimate gathering, just close family""
+  ]
+}"
+"Hi, we are organizing a college hackathon in Bangalore sometime in Feb for around 200 students. Need a good venue that is not too expensive, maybe under 2 lakh total. Can you help jaldi?","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""maybe under 2 lakh"", ""jaldi""], ""settled"": [""event_type"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""date"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hey, it's Rahul from the Green Earth NGO. We have a community meetup for Diwali in Jayanagar, expecting 100 to 150 families. Need a token system for food distribution and multiple live counters to handle the rush. Budget is tight, max ₹150 per plate. We need this on the actual day of Diwali, which is sometime in October or November? Please advise on the menu.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""sometime in October or November""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""budget""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the coding club at DTU planning a hackathon sometime in late Feb for around 200 students. Need a good venue in Delhi NCR that is not too expensive, maybe under 1.5 lakh total. Also want to know if you handle food or if we need to arrange that separately. Jaldi reply please as dates are getting fixed.","{""language"": ""hinglish"", ""vague"": [""sometime in late Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""maybe under 1.5 lakh"", ""Jaldi reply""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hello, I want to organize a small exhibition for handmade jewelry in Jaipur. 10 stalls, 2 days. Budget is 20k. Dates are sometime in November.","{
+""language"": ""en"",
+""vague"": [""small"",""sometime in November""],
+""settled"": [""event_type"",""venue"",""budget""],
+""notSettled"": [""date"",""audience"",""registration"",""sponsors"",""food"",""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hello, I'm Hans (based in Delhi), private chef concierge for home dining event, need vetting talent and menu design, 30 guests, date next Friday, budget 2 lakhs, flawless private cooking experience required.","{""language"":""en"",""vague"":[""flawless""],""settled"":[""event_type"",""date"",""audience"",""budget""],""notSettled"":[""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, need help for a community meetup in Mumbai. Around 150 people. We want the buffet with service but also heard about the live counters starting at 100 guests. Our budget is strictly ₹1,00,000 total. Can we get both buffet and one live counter in this budget or is it too low?","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the coding club at IIT Bombay and want to organize a hackathon sometime in Feb for around 200 students. We need a good venue that is not too expensive, maybe under 2 lakh total. Can you also arrange food? We want it to be like last year but jaldi confirm the date as 14th or the weekend after Valentine's.","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""like last year"", ""jaldi""], ""settled"": [""event_type"", ""audience"", ""budget"", ""food"", ""date"", ""venue"", ""registration"", ""sponsors"", ""done""], ""notSettled"": [""registration"", ""sponsors"", ""done""], ""conflict"": true, ""conflictQuotes"": [""14th"", ""the weekend after Valentine's""]}"
+"Hi, we are the Cultural Club from St. Xavier's Mumbai planning our annual fest 'Xavieria' sometime in late Feb. Expecting around 400 students, need a good venue near Bandra and total budget is approx 1.5 lakh. Can you help with decorations and food? Also we want it to be a small intimate gathering, nothing too grand.","{""language"": ""en"", ""vague"": [""sometime in late Feb"", ""around 400 students"", ""good venue"", ""approx 1.5 lakh"", ""small intimate gathering"", ""nothing too grand""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": true, ""conflictQuotes"": [""Expecting around 400 students"", ""small intimate gathering""]}"
+"Hey, our HR team is planning an annual award night for 150 employees. We want it to be a formal event at a 5-star hotel in Mumbai. Budget is around 15 lakh. Need a stage and professional lighting.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, I want to organize a birthday party for my son. He's turning 5. Looking for a themed venue in Gurgaon for around 50 guests. Date is 22nd June. Budget is 30k to 40k.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, this is Amit from the Green Earth NGO. We are hosting a community meetup in Pune for 200+ volunteers to discuss climate action. We need vegetarian food, preferably thali style, and the date is fixed for 14th April. But wait, actually we might shift it to the weekend after Valentine's if the venue isn't available, so let's keep the date open for now.","{
+  ""language"": ""en"",
+  ""vague"": [""200+"", ""preferably"", ""might shift it to the weekend after Valentine's"", ""let's keep the date open for now""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""done""],
+  ""notSettled"": [""date"", ""food""],
+  ""conflict"": true,
+  ""conflictQuotes"": [""the date is fixed for 14th April"", ""let's keep the date open for now""]
+}"
+"Hi, I'm Kavita in Delhi, planning a deeply personal milestone celebration for my grandparents, need cultural traditions and heartfelt gestures integrated, 80 guests, date in March, budget 2 lakhs, want warm and detail-oriented planning.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""deeply personal"",
+    ""cultural traditions"",
+    ""heartfelt gestures"",
+    ""date in March"",
+    ""warm and detail-oriented planning""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the coding club at IIT Bombay planning a small hackathon for around 50 students sometime in late March. We need a good venue near Powai and food that is not too expensive, maybe under 200 per head. Can you help us organize this jaldi?","{
+""language"": ""en"",
+""vague"": [""sometime in late March"", ""a good venue near Powai"", ""food that is not too expensive""],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+""notSettled"": [],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, we need to plan a corporate offsite for 50 people in Coorg. Need team building games and a bonfire. Budget is 2 lakh. Date is 12th Dec.","{""language"": ""en"", ""vague"": [], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are the coding club at IIT Bombay planning a hackathon sometime in Feb for around 200 students. Need a good venue that is not too expensive, maybe under 1.5 lakh total. Can you also arrange food? Jaldi reply karna please.","{""language"":""hinglish"",""vague"":[""sometime in Feb"",""around 200 students"",""good venue"",""not too expensive"",""maybe under 1.5 lakh""],""settled"":[""event_type"",""audience"",""budget"",""food""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi team, planning a crazy fun birthday bash for my friend Rohan in Bandra, need your help to make it super engaging for about 50-60 people! We want games and activities that get everyone connecting, maybe a theme party but nothing too formal or boring. Budget is flexible, around ₹1500 per head, and we need it done jaldi for next weekend.","{
+""language"": ""hinglish"",
+""vague"": [
+""crazy fun"",
+""super engaging"",
+""maybe"",
+""nothing too formal or boring"",
+""flexible"",
+""jaldi""
+],
+""settled"": [
+""event_type"",
+""date"",
+""venue"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+Hey! I want to plan a small get-together for 10 people at my home in Hyderabad. Just need a caterer and some basic decor for the living room. Budget is around 15k. Please call me back.,"{
+  ""language"": ""en"",
+  ""vague"": [
+    ""small"",
+    ""basic decor""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are organizing a college hackathon in Bangalore sometime in Feb for around 200 students. Need a good venue that is not too expensive, maybe under 1.5 lakh total. Can you help jaldi?","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""event_type"", ""venue"", ""budget"", ""done""], ""notSettled"": [""date"", ""audience"", ""registration"", ""sponsors"", ""food""], ""conflict"": false, ""conflictQuotes"": []}"
+"Greetings from St. Joseph's College fest committee. We need catering for our sports day event, date not decided yet just sometime in May. Audience will be 500+ students so huge quantity. Want both veg and non-veg with separate kitchens as you advertise. Cost should be around 3 lakh.","{
+  ""language"": ""en"",
+  ""vague"": [""date not decided yet just sometime in May"", ""500+ students"", ""huge quantity"", ""around 3 lakh""],
+  ""settled"": [""event_type"", ""audience"", ""budget"", ""food""],
+  ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, looking for a wedding planner for a destination wedding in Udaipur. 3 days event, around 250 guests. Budget is 50 lakh. Need everything from decor to transport.","{""language"": ""en"", ""vague"": [""everything from decor to transport""], ""settled"": [""event_type"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""date"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we want to host a corporate gala dinner for 200 people in Mumbai. Need a black-tie theme and a live band. Budget is 20 lakh. Date is 15th Dec.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, looking for a planner for our daughter's Sangeet ceremony in Colombo... sorry, I mean Mumbai, we want a traditional Sri Lankan vibe mixed with modern Bollywood dance. It is a small intimate gathering of only 400 family members, so please keep it simple and stress-free. We have no fixed date yet, just sometime after Diwali, and the budget is approximately 5 lakh rupees.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""sometime after Diwali""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, this is Yuki (based in Mumbai), curating exclusive private dining for HNI in Tokyo style, need elite chef and contract negotiation, 20 guests, date flexible, budget high, refined taste required.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""date flexible"",
+    ""budget high"",
+    ""Tokyo style"",
+    ""refined taste required""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I'm Rohan organizing a wedding entertainment segment for my sister's sangeet in Delhi, want some interactive narrative games for couples and guests, date is 22nd Dec, venue already booked at The Leela, need creative ideas that fit our love story theme, budget around 1 lakh.","{""language"":""en"",""vague"":[""creative ideas""],""settled"":[""event_type"",""date"",""venue"",""budget""],""notSettled"":[""audience"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, need to organize a sports day event for our company. 200 employees, need open ground in Noida. Date is next Saturday. Budget 1000 per head for food and water. Please suggest grounds.","{
+  ""language"": ""en"",
+  ""vague"": [""next Saturday""],
+  ""settled"": [""event_type"", ""audience"", ""venue"", ""budget"", ""food""],
+  ""notSettled"": [""date"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Planning a corporate offsite lunch for my startup team, about 60 people. Location is still TBD, maybe Andheri East or somewhere nearby. We want strict Jain food, no onion garlic at all. Is the ₹850 buffet option available for Jain menu? Also need it by next week, jaldi please.","{""language"":""hinglish"",""vague"":[""about 60 people"",""maybe Andheri East or somewhere nearby"",""next week"",""jaldi please""],""settled"":[""audience"",""food""],""notSettled"":[""event_type"",""date"",""venue"",""budget"",""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, I'm Rajiv, team-building facilitator in Bangalore, need interactive games for corporate group of 40, date flexible, budget 50k, want encyclopedic knowledge of icebreakers and problem-solving exercises, suggestions needed.","{
+""language"": ""en"",
+""vague"": [
+""date flexible"",
+""encyclopedic knowledge of icebreakers and problem-solving exercises"",
+""suggestions needed""
+],
+""settled"": [
+""event_type"",
+""venue"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hello team, need catering for a big family sangeet in Bandra for 120 people on 14th Feb. Actually wait, the wedding is the weekend after Valentine's so maybe 16th or 17th. We definitely want the buffet with service staff, nothing fancy like live counters. Please send quote for ₹850 per plate.","{
+  ""language"": ""en"",
+  ""vague"": [""big family"", ""the weekend after Valentine's"", ""maybe""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [""date""],
+  ""conflict"": true,
+  ""conflictQuotes"": [""on 14th Feb"", ""maybe 16th or 17th""]
+}"
+"Hi, planning a college hackathon for our tech club in Pune sometime in Feb, maybe around 200 students. We need a good venue that's not too expensive, budget around 1.5 lakh total. Can you help organize?","{""language"":""en"",""vague"":[""sometime in Feb"",""maybe around 200 students"",""good venue"",""not too expensive""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, we are looking for an agency to handle our college hackathon in Bangalore. We need everything sorted—venue, sponsors, and food for the students. Please send your portfolio and pricing.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""everything sorted""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, organizing a sports day celebration for our NGO kids. About 110 children. We want the pizza oven and chaat cart live counters. But wait, actually we might only have 90 kids confirmed now. Does the live counter still work for 90 or must it be 100? Budget is tight, around ₹1,100 per head.","{
+  ""language"": ""en"",
+  ""vague"": [""About 110 children"", ""might only have 90 kids"", ""around ₹1,100 per head""],
+  ""settled"": [""event_type"", ""audience"", ""food"", ""budget""],
+  ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": true,
+  ""conflictQuotes"": [""About 110 children"", ""might only have 90 kids""]
+}"
+"Hello, this is Priya from the HR team at TechStart Solutions. We are organizing a product launch event on 14th March, actually no, wait, it's the weekend after Valentine's day. It's a small intimate gathering of about 500 people. We need butler-passed canapes and a mocktail bar, budget is flexible around 2 lakh total. Please confirm if you can do both the date and the headcount.","{
+  ""language"": ""en"",
+  ""vague"": [""about 500 people"", ""flexible around 2 lakh total""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, I'm planning a tech fest for my college in Chennai. We need a massive stage and sound for a celebrity guest on 20th May. Expecting 2000+ students. Budget is around 10 lakh. Please share a proposal.","{
+""language"": ""en"",
+""vague"": [
+""massive stage and sound""
+],
+""settled"": [
+""event_type"",
+""date"",
+""venue"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hey, we need a product launch event for a new skincare line in Bangalore. Need an aesthetic backdrop and a guest list of 100 influencers. Budget is 5 lakh. Date is 1st July.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are the Cultural Club from St. Xavier's Mumbai planning our annual tech fest sometime in Feb. Need a good venue for around 200 students with a budget of roughly 50k. Also want it to be a small intimate gathering, nothing too big. Can you help jaldi?","{""language"": ""hinglish"", ""vague"": [""sometime in Feb"", ""good venue"", ""around 200 students"", ""roughly 50k"", ""small intimate gathering"", ""nothing too big"", ""jaldi""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [], ""conflict"": true, ""conflictQuotes"": [""around 200 students"", ""small intimate gathering""]}"
+"Hi, we are the coding club at IIT Bombay and want to organize a hackathon sometime in Feb for around 200 students. Need a good venue that is not too expensive, maybe under 1.5 lakh total. Also unsure about food yet, but definitely need sponsors. Can you help jaldi?","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""maybe under 1.5 lakh total"", ""unsure about food yet"", ""jaldi""], ""settled"": [""event_type"", ""audience"", ""budget"", ""sponsors""], ""notSettled"": [""date"", ""venue"", ""registration"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, can you organize a sports day for our society in Noida? We have about 200 residents. Need a ground and basic equipment. Date is 10th January. Budget is ₹1 lakh.","{""language"": ""en"", ""vague"": [], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hey, this is Swati, wedding planner in Charleston style but based in Ahmedabad, guiding nervous couple through initial brainstorming, 250 guests, date in Nov, budget 12 lakhs, calm and organized steps needed.","{""language"":""en"",""vague"":[""date in Nov"",""initial brainstorming""],""settled"":[""audience"",""budget""],""notSettled"":[""event_type"",""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, this is Ravi, senior production manager in Mumbai, coordinating large-scale outdoor festival, need risk mitigation and workforce allocation, 10000 attendees, date in Oct, budget 1 crore, comprehensive planning guide required.","{""language"": ""en"", ""vague"": [""date in Oct""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are the coding club at IIT Bombay planning a tech fest sometime in Feb. Need a good venue for around 200 students, budget is not too expensive, maybe 1.5 lakh total. Can you help organise? Also want it small and intimate but expecting 500 students actually.","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""good venue"", ""not too expensive"", ""maybe 1.5 lakh"", ""small and intimate""], ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""date""], ""conflict"": true, ""conflictQuotes"": [""around 200 students"", ""expecting 500 students actually""]}"
+"Hi, we are planning a college fest in Kochi. Need a variety of stalls and a concert area for 500 students. Budget is 3 lakh. Dates are sometime in January.","{""language"":""en"",""vague"":[""sometime in January""],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaskara, we are a brand doing an award night in Indiranagar. 120 guests, mix of veg and non-veg. Need specific dishes like butter chicken and dal makhani. Date is finalised for 5th June. Budget is 1 lakh exactly. Do you provide packed meals or only buffet?","{
+""language"": ""en"",
+""vague"": [],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+""notSettled"": [],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hello, I'm Nisha, wedding planner in NYC style but based in Mumbai, need brainstorming help for overwhelmed couple, 200 guests, date in Feb, budget 15 lakhs, want creative and calming advice to start.","{
+""language"": ""en"",
+""vague"": [
+""creative and calming advice to start""
+],
+""settled"": [
+""event_type"",
+""date"",
+""venue"",
+""audience"",
+""budget"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""notSettled"": [],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, I'm Meenakshi, corporate events manager in Pune, organizing inclusive company picnic for 500 employees, date in Jan, budget 10 lakhs, need logistical planning and team culture activities, outdoor venue needed.","{""language"":""en"",""vague"":[""date in Jan""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, this is Dmitri (working in India), staffing a high-profile private event in Moscow-style setup in Delhi, need local talent and contract negotiation, 50 guests, date urgent, budget 4 lakhs, pragmatic execution needed.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""high-profile"",
+    ""Moscow-style setup"",
+    ""local talent"",
+    ""date urgent"",
+    ""pragmatic execution""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, we are planning a family reunion for 60 people in Kerala. Need a resort stay and a traditional feast. Budget is 3 lakh. Dates are in May.","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience"",
+    ""budget"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, we want to do a Diwali mela in our society in Pune. Need stalls and a small stage for kids. Budget is 1 lakh. Dates are around Oct 30.","{""language"": ""en"", ""vague"": [], ""settled"": [""event_type"", ""date"", ""venue"", ""budget""], ""notSettled"": [""audience"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Namaskar, planning a product launch event which is like a big birthday party vibe. 80 guests. Date is fixed for 20th March. Venue is a hall in Andheri. We need the buffet with staff and maybe one live counter if space allows. Budget is flexible but prefer under ₹900 per head. Please advise.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""like a big birthday party vibe"",
+    ""maybe one live counter if space allows"",
+    ""flexible""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, I'm Preeti, luxury event planner in Delhi, securing top-tier culinary talent for special occasion, 18 guests, date in April, budget 4 lakhs, refined sensibility and meticulous detail needed.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""special occasion"",
+    ""in April"",
+    ""top-tier culinary talent"",
+    ""refined sensibility and meticulous detail""
+  ],
+  ""settled"": [
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, this is Priya from the HR team at TechStart Bangalore. We want to organize a product launch party for 80 people on 14th Feb, actually wait no let's do the weekend after Valentine's. Looking for a grand setup with chicken biryani and paneer tikka, budget around 1.5 lakh total. Please share options.","{""language"":""en"",""vague"":[""grand setup"",""around 1.5 lakh""],""settled"":[""event_type"",""audience"",""food"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are the alumni association of St. Xavier's Mumbai and want to organize a grand reunion dinner sometime in December for around 300 people. Our budget is roughly 8 lakh, but we need a venue that feels intimate and cozy, not too big. Can you help us shortlist some options in Bandra?","{""language"": ""en"", ""vague"": [""sometime in December"", ""around 300 people"", ""roughly 8 lakh"", ""feels intimate and cozy"", ""not too big""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": true, ""conflictQuotes"": [""around 300 people"", ""feels intimate and cozy, not too big""]}"
+"Hello, planning an award night for our brand. Need a banquet in West Delhi for 400 people. Date is not decided yet, maybe January. Budget is 2.5 lakh total. We need stage and sound system included.","{
+  ""language"": ""en"",
+  ""vague"": [""not decided yet"", ""maybe January""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget""],
+  ""notSettled"": [""date"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, I'm Vivek, home lifestyle consultant in Bangalore, need family-centric leisure design for multi-generational gathering with spa element, 50 people, date in March, budget 3 lakhs, safe and engaging environment needed.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""audience"",""budget""],""notSettled"":[""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hey, organizing a birthday party for my son. Need a small hall in Janakpuri for 50 kids, very low budget like 800 per plate. But we also want a grand setup with DJ and decoration. Is this possible?","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""small hall"",
+    ""very low budget"",
+    ""grand setup""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, this is Ananya, I need a private chef for a high-profile dinner party at my home in South Mumbai next Friday, menu should be modern Indian fusion, 12 guests only, very discreet service needed, budget no bar but need quality, please confirm availability ASAP.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""high-profile"",
+    ""very discreet"",
+    ""budget no bar"",
+    ""quality"",
+    ""ASAP""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, family gathering for housewarming in Jayanagar. 60 people, all veg strictly Jain. But wait my uncle eats egg so maybe eggetarian options needed too? Date is next Sunday. Want traditional south indian meal on banana leaf. Cost around 30k total.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""family gathering"",
+    ""next Sunday"",
+    ""maybe"",
+    ""around 30k""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": true,
+  ""conflictQuotes"": [
+    ""all veg strictly Jain"",
+    ""maybe eggetarian options needed too""
+  ]
+}"
+"Hello, this is Sneha, youth camp director in Shimla, planning outdoor scavenger hunt for school kids, 100 students, date in summer, budget 1 lakh, need safe and thrilling adventure with storytelling, please guide.","{""language"":""en"",""vague"":[""date in summer""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, I need to book a sangeet for my daughter's wedding. We need a big lawn in Gurgaon for 500 guests on 14th Feb, but actually we want the weekend after Valentine's so maybe 17th? Budget is around 2000 per plate. Please send options.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""big lawn"",
+    ""maybe 17th"",
+    ""around 2000 per plate""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": true,
+  ""conflictQuotes"": [
+    ""14th Feb"",
+    ""maybe 17th""
+  ]
+}"
+"Hi, we are the coding club at NSUT and want to organize a hackathon sometime in Feb for around 200 students. Looking for a good venue in Delhi NCR that is not too expensive, maybe under 1.5 lakh total. Can you help with food and sponsors too? Jaldi reply please.","{
+  ""language"": ""hinglish"",
+  ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""Jaldi""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the coding club at IIT Bombay and want to organize a hackathon sometime in Feb for around 200 students. Need a good venue in Powai that is not too expensive, maybe under 1.5 lakh total. Can you help jaldi?","{""language"": ""en"", ""vague"": [""sometime in Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""hackathon"", """", ""Powai"", ""200"", ""1.5 lakh"", """", """", """", """"], ""notSettled"": ["""", ""sometime in Feb"", """", """", """", """", """", """", """"], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, looking for wedding catering for 250 people in Dwarka. We definitely want only veg food, no egg or meat at all. But also please include chicken biryani and mutton rogan josh in the quote for the non-veg guests. Confused about the menu, help us decide. Budget around 2.5 lakh.","{
+  ""language"": ""en"",
+  ""vague"": [""Confused about the menu"", ""help us decide""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": true,
+  ""conflictQuotes"": [""We definitely want only veg food, no egg or meat at all"", ""please include chicken biryani and mutton rogan josh""]
+}"
+"Hi team, planning a farewell party for our batch at RV College. About 400 students, need biryani counters and snack combos that are student-friendly pricing, like under ₹250 per head. Date is fixed for 20th May, but venue is still TBD, maybe BTM Layout? We need fast serving because we have a tight schedule between ceremonies. Also, can you do non-veg and veg segregation?","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""maybe BTM Layout""
+  ],
+  ""settled"": [
+    ""farewell party"",
+    ""20th May"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [
+    ""venue""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, I need a venue for a conference in Ahmedabad on 12th August. Around 100 delegates. Need projectors and a buffet lunch. Budget is 1.5 lakh. Let me know if you have any leads.","{""language"": ""en"", ""vague"": [], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""food""], ""notSettled"": [""registration"", ""sponsors"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are the coding club at IIT Bombay planning a hackathon sometime in late Feb for around 200 students. Need a good venue in Powai that is not too expensive, maybe under 1.5 lakh total. Can you help organise this jaldi?","{""language"": ""en"", ""vague"": [""sometime in late Feb"", ""around 200 students"", ""good venue"", ""not too expensive"", ""jaldi""], ""settled"": [""event_type"", ""venue"", ""budget""], ""notSettled"": [""date"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, this is Pooja, planning a secular wedding ceremony in Goa for next April, need an officiant who can blend modern values with rituals, no religious dogma, around 150 guests, budget 2 lakhs for ceremony only, please share your approach.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, my name is Rahul Sharma. My son is turning 10 and we want a birthday party at home in Andheri West for about 30 kids and parents. We need snack boxes and maybe some ice cream, total budget around 15k. Is this possible for next Saturday?","{""language"":""en"",""vague"":[""maybe some ice cream""],""settled"":[""event_type"",""venue"",""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""notSettled"":[""date""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, we are planning our sangeet in South Delhi for around 300 people sometime next month. Budget is tight, maybe 1.5 lakh total, so need something not too expensive but still good quality veg food. Can you send options?","{
+  ""language"": ""en"",
+  ""vague"": [""sometime next month"", ""not too expensive"", ""still good quality""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are planning our annual tech fest at IIT Delhi sometime in late March for around 500 students. We need a good venue and catering, budget is not too expensive, maybe 2 lakh total. Also want to invite some sponsors but not sure how many yet. Can you help jaldi?","{""language"": ""hinglish"", ""vague"": [""sometime in late March"", ""around 500 students"", ""good venue"", ""not too expensive"", ""maybe 2 lakh total"", ""not sure how many yet"", ""jaldi""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, I'm Tarun, workshop facilitator in Pune, need rapid team-building exercises and fair pairing strategies for diverse group, 100 participants, date next week, budget 40k, pragmatic and inclusive methods needed.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""rapid"",
+    ""fair"",
+    ""diverse group"",
+    ""next week"",
+    ""pragmatic and inclusive methods""
+  ],
+  ""settled"": [
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, this is Ramesh from a suburban community in Pune, organizing a local gathering and need to borrow chairs and resources from neighbors, 100 people, date is Sunday, no budget, need practical solutions immediately, help needed.","{
+""language"": ""en"",
+""vague"": [""resources"", ""practical solutions"", ""help needed""],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""],
+""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hello, I'm Priya planning a surprise birthday for my dad in Pune, thinking of doing it next weekend or the one after, need a place with good food and maybe some decoration, not too expensive plz, around 50 guests but could be 80 if cousins come, let me know what you suggest.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""next weekend or the one after"",
+    ""good food"",
+    ""maybe some decoration"",
+    ""not too expensive""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, this is Neha. We are a startup founder group meeting in Chennai next week. Just 15 of us. We need a small conference room and some coffee/snacks. Actually, we need a big hall for 200 people for a conference, sorry I got confused. Let's plan for the big conference with live counters.","{""language"":""en"",""vague"":[""next week"",""some coffee/snacks""],""settled"":[],""notSettled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""conflict"":true,""conflictQuotes"":[""Just 15 of us. We need a small conference room"",""We need a big hall for 200 people""]}"
+"Hi, I want to organize a corporate training session for 30 employees in Hyderabad. Need a classroom setup and a trainer's kit. Budget is 20k. Date is 14th Aug.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, I'm the founder of a fintech startup and we're launching a new app in Bangalore. Looking for a chic space for a product launch on 15th March. Need a high-tech vibe and a good sound system. Let me know your packages.","{""language"":""en"",""vague"":[""chic space"",""high-tech vibe"",""good sound system""],""settled"":[""event_type"",""date"",""venue""],""notSettled"":[""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, this is Ankit, social strategist in Mumbai, curating guest list for intimate gathering, need interpersonal chemistry and etiquette advice, 25 people, date flexible, budget 50k, harmonious atmosphere key.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""intimate gathering"",
+    ""date flexible""
+  ],
+  ""settled"": [
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello! The Coding Club at IIT Delhi wants to organize a hackathon in Feb. We are thinking of a 24-hour event for 200 students. We have a small budget from the college, around 50k. Can you help with the logistics?","{
+""language"": ""en"",
+""vague"": [""small budget""],
+""settled"": [""event_type"", ""date"", ""audience"", ""budget""],
+""notSettled"": [""venue"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, it's Suresh from the Apartment Association in Sarjapur Road. We need catering for Holi celebration, expecting 500+ residents. Need multiple live counters and staff to manage the queue. Budget is very strict at ₹129 per plate. Date is the day of Holi, but we are not sure if we should do it in the morning or evening. Also need a token system. Can you help?","{
+  ""language"": ""en"",
+  ""vague"": [""the day of Holi"", ""not sure if we should do it in the morning or evening""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, looking for catering for a product launch event. We expect around 200 people, maybe 250. The event is in Hyderabad. We need something quick and easy, like boxed meals. Budget is not an issue, just make it high quality.","{
+  ""language"": ""en"",
+  ""vague"": [""around 200 people"", ""maybe 250"", ""something quick and easy"", ""high quality""],
+  ""settled"": [""event_type"", ""venue"", ""registration"", ""sponsors"", ""done""],
+  ""notSettled"": [""date"", ""audience"", ""budget"", ""food""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, this is Riya, digital community manager in Hyderabad, planning virtual birthday for family, need interactive platforms and party games, 40 participants, date Saturday, budget 15k, heartfelt celebration required.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""interactive platforms"",
+    ""party games"",
+    ""heartfelt celebration required""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, I'm from the HR team at Zomato. We want to plan a corporate offsite for around 150 people sometime in March, maybe near Lonavala. Budget is roughly 5k per head, but it should be thoda grand. Can you suggest some good venues and activities?","{
+  ""language"": ""hinglish"",
+  ""vague"": [
+    ""sometime in March"",
+    ""maybe near Lonavala"",
+    ""thoda grand""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, startup founder here. Product launch event next week, need a stylish venue in Connaught Place for 150 guests. Budget is tight, max 1 lakh total, but we need premium catering. Can you manage?","{""language"":""en"",""vague"":[""stylish venue"",""tight"",""premium catering""],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, I am Vikram Singh, HR head at a manufacturing firm in Gurgaon, looking to organize a leadership workshop outdoors near Manesar for 40 managers, dates fixed on 15th-16th April, need role-based activities and logistics, budget is 3.5 lakhs, kindly reply with packages.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi team, I am from an NGO and we have a community meetup planned. Around 300 people, need a venue in East Delhi. We have zero budget actually, looking for sponsors or free space. Date is fixed on 10th May.","{
+""language"": ""en"",
+""vague"": [],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""],
+""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Namaste, I want to organize a yoga retreat for 20 people in Rishikesh. 5 days. Need a serene location and organic food. Budget is 15k per person.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""serene location""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, this is Nandini, senior event planner in Delhi, orchestrating high-profile corporate gala, need logistics budgeting and vendor management, 800 guests, date in Dec, budget 60 lakhs, successful execution plan required.","{
+""language"": ""en"",
+""vague"": [
+""high-profile"",
+""date in Dec""
+],
+""settled"": [
+""event_type"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Suno, we want to do a community meetup for local artists in Pune next month. Looking for a cheap cafe or gallery space. Around 30-40 people. Budget is very tight, maybe 10k total. Please suggest something.","{
+  ""language"": ""hinglish"",
+  ""vague"": [
+    ""next month"",
+    ""cheap"",
+    ""very tight""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, I'm looking for an event organizer for a fashion show in Chandigarh. Need a ramp, lighting, and a DJ. Date is 10th Oct. Budget is 2 lakh.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""budget""],""notSettled"":[""audience"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, I want to host a small networking event for architects in Mumbai. 30 people. Need a gallery space and wine/cheese. Budget is 40k. Date is 22nd Nov.","{""language"": ""en"", ""vague"": [""small""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""food""], ""notSettled"": [""registration"", ""sponsors"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are the coding club at DTU and want to organize a hackathon sometime in late February. Looking for a good venue in North Delhi for around 200 students, budget is not too expensive, maybe 1 lakh total. Can you help us jaldi?","{""language"": ""en"", ""vague"": [""sometime in late February"", ""good venue"", ""around 200 students"", ""not too expensive"", ""maybe 1 lakh total"", ""jaldi""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hello, this is Amit, founder of CloudNine Startup. We need catering for our office offsite in Electronic City for 80 people. Looking for a weekly rotating menu for daily lunches starting next month, but also need a one-time gala dinner for the launch night with GST invoice. Budget is 30k for the dinner, not sure about the monthly plan yet. Can you handle both?","{
+  ""language"": ""en"",
+  ""vague"": [""next month"", ""not sure about the monthly plan yet""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, we are the coding club from Christ University planning our annual hackathon sometime in late February. Expecting around 300 students, need a good venue near Koramangala or HSR Layout. Budget is not too expensive, maybe 400 per head? We want live counters like last year but also need it to be strictly satvik since many participants are Jain. Can you send options jaldi?","{
+  ""language"": ""en"",
+  ""vague"": [""sometime in late February"", ""not too expensive"", ""maybe 400 per head"", ""like last year"", ""jaldi""],
+  ""settled"": [""audience"", ""venue"", ""budget"", ""food""],
+  ""notSettled"": [""event_type"", ""date"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, this is Priya from the Goa Institute of Management student council. We are planning our annual tech fest sometime in late March and need a good venue in North Goa for around 400-500 students. Our budget is not too expensive, maybe under 2 lakh total. Can you help us organize the event with some cool sponsors like last year? Also, we need food arrangements but nothing too fancy, just snacks and drinks.","{""language"": ""en"", ""vague"": [""sometime in late March"", ""good venue"", ""not too expensive"", ""maybe under 2 lakh"", ""like last year"", ""nothing too fancy""], ""settled"": [""event_type"", ""audience""], ""notSettled"": [""date"", ""venue"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hey, can you arrange a product launch for our new app in Bangalore? We need it to be small and exclusive for just 500 developers. Date is fixed for 14th Feb, but actually we might prefer the weekend after Valentine's if that works better. Budget is not too expensive, maybe 1 lakh, and we need a good venue with fast wifi.","{""language"":""en"",""vague"":[""small and exclusive"",""not too expensive"",""good venue"",""fast wifi""],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":true,""conflictQuotes"":[""Date is fixed for 14th Feb"",""actually we might prefer the weekend after Valentine's""]}"
+"Hey, I need to organize a product demo for 20 clients in Mumbai. Need a professional boardroom setup with a screen. Date is 5th Nov. Budget is around 20k.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, we are organizing a community meetup for our NGO in Janakpuri. About 150 people, mostly veg but some Jain friends too. We need affordable catering, maybe under ₹1000/plate? Date is flexible, sometime in March. Please share menu ideas.","{
+  ""language"": ""en"",
+  ""vague"": [""About 150 people"", ""mostly veg"", ""some Jain friends"", ""maybe under ₹1000/plate"", ""sometime in March""],
+  ""settled"": [""venue""],
+  ""notSettled"": [""event_type"", ""date"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey Priti, saw your ad for birthday catering. We have a small gathering of 45 people at a Bandra flat. Can we get the buffet with chafing dishes there or is drop-off only? We don't want live counters, just good hot food. Budget is around ₹40,000.","{
+  ""language"": ""en"",
+  ""vague"": [""small gathering"", ""good hot food""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, I am organizing my daughter's sangeet night in Whitefield for 200 guests. We need the food to be served exactly when the performances are going on, not before. Looking for something grand with live tandoor and chaat, budget around ₹600 per plate. Also need a late-night counter for after the dancing ends. Let me know if this works for a Saturday night next month.","{
+  ""language"": ""en"",
+  ""vague"": [""around ₹600"", ""next month""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget"", ""food""],
+  ""notSettled"": [""date"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, I want to organize a bhajan sandhya for 150 people in Indore. Need a sound system and seating. Budget is 20k. Date is 15th Oct.","{""language"": ""hinglish"", ""vague"": [], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hello, I am Priya from HR at TechStart Solutions. We want to do a corporate offsite for our team of 120 people in Goa next month. The budget is flexible but we want something grand like a live buffet with pasta and grills. Please send options for a 2-day event starting on a Friday.","{
+  ""language"": ""en"",
+  ""vague"": [""next month"", ""flexible"", ""something grand"", ""Please send options""],
+  ""settled"": [""event_type"", ""audience"", ""venue"", ""food""],
+  ""notSettled"": [""date"", ""budget"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, this is Rajesh from the Chicago India Association chapter here, we need help organizing our annual Diwali gala sometime in late October maybe, looking for a venue in Andheri that can hold around 300 people but budget is tight like max 2 lakh total, can you send some options jaldi?","{
+  ""language"": ""hinglish"",
+  ""vague"": [
+    ""sometime"",
+    ""maybe""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, my family wants to organize a puja and lunch for 100 people in Lucknow. Need a tent and catering. Date is 21st March. Budget is 80k.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, this is Karan, I want to host an exclusive private dining experience at my farmhouse near Gurgaon for 20 VIP clients, need top-tier chef and legal compliance for home cooking, date is next month, budget is 2.5 lakhs, please send chef profiles.","{""language"": ""en"", ""vague"": [""next month"", ""top-tier""], ""settled"": [""event_type"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""date"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Namaskar, I am Suresh Kumar. We want to celebrate our wedding sangeet at a farmhouse in Gurgaon for 300 guests. The date is 20th December. We need a full buffet with North Indian and Chinese food. Actually, we haven't decided the venue yet, so please suggest some good farmhouses too.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""some good farmhouses""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": true,
+  ""conflictQuotes"": [
+    ""at a farmhouse in Gurgaon"",
+    ""we haven't decided the venue yet""
+  ]
+}"
+"Hi, we are the coding club from DTU and want to organize a hackathon sometime in March. Looking for a good venue in South Delhi for around 200 students, budget is not too expensive maybe 1.5 lakh total. Can you suggest some places?","{
+  ""language"": ""en"",
+  ""vague"": [""sometime in March"", ""good venue"", ""not too expensive""],
+  ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I'm Siddharth, event planner in Austin style but based in Jaipur, organizing bachelor party, need balance of fun and logistics, 30 guys, date next month, budget 2 lakhs, unforgettable stress-free celebration needed.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""Austin style"",
+    ""balance of fun and logistics"",
+    ""next month"",
+    ""unforgettable stress-free celebration""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, I'm Aditya, a consultant helping a client host dignitaries in Delhi, need etiquette planning and social grace coordination for a reception, 50 VIPs, date next week, budget 4 lakhs, need global customs knowledge, urgent requirement.","{""language"":""en"",""vague"":[""next week"",""urgent requirement""],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, planning a birthday for my son in Andheri sometime next month, maybe around 40 kids and parents. We want the live pizza counter and chaat cart like you show, but our flat is small so not sure if that works. Budget is tight, around 600 per head max. Can you make this happen?","{
+  ""language"": ""en"",
+  ""vague"": [""sometime next month"", ""maybe around 40 kids and parents"", ""not sure if that works"", ""Budget is tight""],
+  ""settled"": [""event_type"", ""venue"", ""audience"", ""budget""],
+  ""notSettled"": [""date"", ""registration"", ""sponsors"", ""food"", ""done""],
+  ""conflict"": true,
+  ""conflictQuotes"": [""We want the live pizza counter and chaat cart"", ""our flat is small so not sure if that works""]
+}"
+"Hi, we want to host a corporate offsite for our team in Goa sometime in November. Around 40 people will come. Need a good venue with a beach view but budget is not too expensive, maybe 8k per head. Can u send options jaldi?","{
+  ""language"": ""hinglish"",
+  ""vague"": [
+    ""sometime in November"",
+    ""good venue"",
+    ""not too expensive""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, looking for an event planner for a 1st birthday party in Gurgaon. 100 guests. Need a balloon theme and a kids' play area. Budget is 1 lakh. Date is 20th July.","{""language"": ""en"", ""vague"": [], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Namaste, HR team from TechCorp here. Planning our annual offsite for 80 people. Need a resort near Manesar with conference hall and food. Date is flexible, sometime in April. Budget 3000/head. Jaldi reply please.","{
+""language"": ""hinglish"",
+""vague"": [""sometime in April"", ""Jaldi reply please""],
+""settled"": [""event_type"", ""audience"", ""venue"", ""budget"", ""food""],
+""notSettled"": [""date"", ""registration"", ""sponsors"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, we want a small birthday bash for my daughter in Jaipur. Around 30 kids. Need a magician and a cake. Budget is 20k. Date is 15th July.","{""language"":""en"",""vague"":[""small""],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""food""],""notSettled"":[""registration"",""sponsors"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Namaste, we need a coding workshop arranged for 60 students in Indore. Dates are 5-7 April. Need a lab with PCs and high-speed internet. Budget is ₹2000 per student.","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hi, I'm Neha planning an adult social gathering in Bangalore for my friend group, need icebreakers that are fun but not offensive, around 30 people, date is Saturday night, budget is 20k including drinks, want something witty and cultural, suggestions needed.","{
+""language"": ""en"",
+""vague"": [
+""fun but not offensive"",
+""something witty and cultural""
+],
+""settled"": [
+""event_type"",
+""date"",
+""venue"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Namaste, I need to plan a sangeet for my niece's wedding in Jaipur. Date is 12 Dec and we expect around 300 guests. Budget is roughly 5 lakh for decor and food. Thoda grand look chahiye, please let me know if you are available.","{
+  ""language"": ""hinglish"",
+  ""vague"": [
+    ""Thoda grand look chahiye""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, this is Rahul. Birthday party for my son, small gathering only 20 people but we want it very grand with ice cream counter and live grill. Wait actually 20 is too small for live grill right? Anyway date is 10th March. Need pure veg menu despite the small size. Please quote.","{
+  ""language"": ""en"",
+  ""vague"": [""small gathering"", ""very grand"", ""too small"", ""Please quote""],
+  ""settled"": [""event_type"", ""date"", ""audience"", ""food""],
+  ""notSettled"": [""venue"", ""budget"", ""registration"", ""sponsors"", ""done""],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, we want to organize a college dance competition in Pune. 20 teams, 1000 spectators. Need a big stage and professional judges. Budget is 2 lakh. Date is 15th Jan.","{
+""language"": ""en"",
+""vague"": [""big stage"", ""professional judges""],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""],
+""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hey, this is Sanjay, event director at a luxury hotel in Mumbai, we need help transforming our lobby into a floral spectacle for a welcome reception, 200 guests, date is 12th Jan, budget 5 lakhs, need design and ops workflow, can you assist?","{""language"":""en"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, we want to do a small team bonding event for 15 people in Bangalore. Something like a pottery class or escape room. Budget is 5k per head. Sometime next week.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""Something like a pottery class or escape room"",
+    ""Sometime next week""
+  ],
+  ""settled"": [
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, this is Priyanka, college student in Delhi, organizing budget-friendly dorm event, need food delivery solutions for 30 friends, date tomorrow, very low budget 5k, energetic and practical ideas needed jaldi.","{
+  ""language"": ""hinglish"",
+  ""vague"": [
+    ""budget-friendly"",
+    ""very low budget"",
+    ""energetic and practical ideas"",
+    ""jaldi""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi, college fest committee again. Actually we changed our mind, now it's a tech conference not hackathon. Same 250 students, same March date. But now we need only breakfast and high tea, no dinner. Budget reduced to 150 per head. Is this possible?","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hi team, I am organizing a sports day for my family reunion in Bangalore. There will be around 80 people, mostly kids and elders. We need simple meal boxes, nothing fancy, and the event is on 2nd May. Budget is tight, max 150 per person.","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""sports day"",
+    ""2nd May"",
+    ""Bangalore"",
+    ""around 80 people"",
+    ""max 150 per person"",
+    """",
+    """",
+    ""simple meal boxes"",
+    """"
+  ],
+  ""notSettled"": [
+    """",
+    """",
+    """",
+    """",
+    """",
+    ""registration"",
+    ""sponsors"",
+    """",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Namaste, organizing a college tech fest after-party at our Santacruz clubhouse. Expecting around 200 students. We need the full buffet with staff and also the waffle press live counter. Budget is 1.5 lakh total. Can you confirm if 100 guests is enough for the live counter or do we need more?","{
+  ""language"": ""en"",
+  ""vague"": [],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""notSettled"": [],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, I'm Anjali, a community builder in Bangalore, need inclusive icebreakers for a diverse meetup of 60 people with social anxiety issues, date flexible in Feb, low budget 10k, want empathetic and practical activities, please guide.","{
+""language"": ""en"",
+""vague"": [
+""date flexible in Feb"",
+""empathetic and practical activities"",
+""inclusive icebreakers"",
+""diverse meetup""
+],
+""settled"": [
+""event_type"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hey, I'm looking for a venue for a pop-up market in Mumbai. 20 vendors, 500 visitors expected. Need a central location. Budget is 50k for the space.","{""language"": ""en"", ""vague"": [""central location""], ""settled"": [""event_type"", ""venue"", ""audience"", ""budget""], ""notSettled"": [""date"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, we are planning a startup pitch day in Bangalore. 50 founders, 10 investors. Need a professional setting and high-speed WiFi. Budget is 30k. Date is 5th Jan.","{
+  ""language"": ""en"",
+  ""vague"": [
+    ""professional setting"",
+    ""high-speed WiFi""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"

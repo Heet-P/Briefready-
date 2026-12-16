@@ -1,0 +1,5559 @@
+{
+  "results": {
+    "book_inq_hindi.csv": {
+      "summary": {
+        "pack": "Book / ghostwriting",
+        "mode": "rules",
+        "rowsInFile": 60,
+        "rowsUsed": 58,
+        "dropped": {
+          "settled/notSettled not lists": 1,
+          "decision ids not exactly once": 1
+        },
+        "fixed": {
+          "vague": 2
+        },
+        "aiAnswered": "0/58",
+        "errors": 0,
+        "quotesReal": "100% (63/63)",
+        "guessesShownAsFacts": "0.2% (1/411)",
+        "settledRecall": "26.6% (45/169)",
+        "confirmedPrecision": "97.8% (45/46)",
+        "vagueRecall": "10.9% (14/129)",
+        "conflictsCaught": "0/10",
+        "conflictFalseAlarms": "0/48",
+        "byLanguage": {
+          "hi": {
+            "rows": 58,
+            "settledRecall": "26.6%",
+            "guesses": "0.2%"
+          }
+        },
+        "medianSeconds": "0.0",
+        "minutes": "0.0"
+      },
+      "rows": [
+        {
+          "i": 0,
+          "language": "hi",
+          "missedSettled": [
+            "reader",
+            "length",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "थोड़ी इमोशनल हो",
+            "'द अल्केमिस्ट' जैसी वाइब्स",
+            "बजट फिक्स नहीं है",
+            "इतनी छोटी"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 1,
+          "language": "hi",
+          "missedSettled": [
+            "rights"
+          ],
+          "guessed": [
+            "length"
+          ],
+          "missedVague": [
+            "ज़्यादा लंबा नहीं",
+            "शायद",
+            "लगभग",
+            "थोड़ा टाइट"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 2,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "रफ आईडिया",
+            "काम अच्छा होना चाहिए",
+            "बजट थोड़ा कम है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 3,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "क्या लिखना है",
+            "सब देख लीजिये"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 4,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "भाषा आसान हो"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 5,
+          "language": "hi",
+          "missedSettled": [
+            "research"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसा",
+            "इमोशनल लगे",
+            "ज़्यदा लंबा नहो",
+            "शायद",
+            "परफेक्ट बने"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 6,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "voice",
+            "budget",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 7,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत डिटेल में हो",
+            "एकदम छोटा और क्रिस्प रहे"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 8,
+          "language": "hi",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "मुझे नहीं पता कितने शब्द होंगे",
+            "बस आप तरीके से लिख दो",
+            "पेमेंट बाद में बात करेंगे"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 9,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "थोड़ा छोटा",
+            "अगले महीने तक"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 10,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ प्यारा सा और सिंपल",
+            "ज्यादा आईडिया नहीं है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 11,
+          "language": "hi",
+          "missedSettled": [
+            "voice",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 12,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "rights",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "इस हफ्ते"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 13,
+          "language": "hi",
+          "missedSettled": [
+            "reader",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसा सिंपल और प्यारा",
+            "शायद एकchildren's picture book जैसा"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 14,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 15,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "थोड़ी फैंसी लगे",
+            "ज़्यादा लंबा नहो",
+            "नॉवेल जैसी फीलिंग",
+            "कुछ अच्छा लिख दो"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 16,
+          "language": "hi",
+          "missedSettled": [
+            "reader",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "छोटी बुकलेट"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 17,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "बस एक अच्छी किताब चाहिए"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 18,
+          "language": "hi",
+          "missedSettled": [
+            "length",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 19,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "voice",
+            "research",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "अभी तय नहीं किया है"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 20,
+          "language": "hi",
+          "missedSettled": [
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "लोगों को प्रेरित करे",
+            "ज़्यादा लंबा नहीं होना चाहिए",
+            "गहराई हो"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 21,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत डिटेल में",
+            "छोटा और संक्षिप्त"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 22,
+          "language": "hi",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "थोड़ा कम",
+            "बढ़िया",
+            "कुछ ऐसा",
+            "बाद में"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 23,
+          "language": "hi",
+          "missedSettled": [
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसा",
+            "थोड़ा छोटा",
+            "काम प्रोफेशनल होना चाहिए"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 24,
+          "language": "hi",
+          "missedSettled": [
+            "rights",
+            "research",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "एक अच्छी गाइड"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 25,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "length",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसा जादुई"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 26,
+          "language": "hi",
+          "missedSettled": [
+            "reader",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "ज़्यादा लंबा नहो",
+            "पेज गिनती का कोई आइडिया नहीं है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 27,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत प्रोफेशनल",
+            "ज़्यादा लंबा नहीं",
+            "एकदम डिटेल में",
+            "छोटा भी रखना है"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 28,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "research",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत प्रीमियम क्वालिटी",
+            "थोड़ा लेट"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 29,
+          "language": "hi",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ बेसिक चीज़ें",
+            "बाकी हम बाद में डिस्कस कर लेंगे"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 30,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "एकदम टॉप"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 31,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "voice",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत कैजुअल और फनी",
+            "गंभीर डेटा",
+            "जैसी वाइब"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 32,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "बहुत छोटी"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 33,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "बस कुछ ऐसा",
+            "लोगों को पसंद आये"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 34,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसा जो प्रोफेशनल लगे",
+            "ज़्यादा लंबा नहो",
+            "शायद"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 35,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "थोड़ा जादुई लगे",
+            "शायद",
+            "बहुत सारी डिटेल"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 36,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "क्वालिटी से समझौता नहीं होना चाहिए",
+            "बहुत ज़्यादा कंटेंट"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 37,
+          "language": "hi",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत छोटी",
+            "सब कुछ",
+            "बहुत कम",
+            "प्रीमियम"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 38,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "जैसा कुछ",
+            "धांसू होना चाहिए"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 39,
+          "language": "hi",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसा",
+            "थोड़ी",
+            "जो भी आपको सही लगे"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 40,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ वैसी ही",
+            "गाइड जैसी"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 41,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत ज्यादा लंबी नहीं होनी चाहिए",
+            "काफी इमोशनल भी हो",
+            "शायद",
+            "बाकी आप तय कर लें"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 42,
+          "language": "hi",
+          "missedSettled": [
+            "voice",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसा",
+            "ज़्यादा लंबा नहीं"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 43,
+          "language": "hi",
+          "missedSettled": [
+            "reader",
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "थोड़ा academic",
+            "आम आदमी को समझ आए",
+            "बजट फिक्स नहीं है अभी"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 44,
+          "language": "hi",
+          "missedSettled": [
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "थोड़ा फिक्शन जैसा फील दे",
+            "पढ़ने में उपन्यास जैसा लगे",
+            "बाकी आपकी मर्जी"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 45,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत डीटेल्ड",
+            "कुछ ऐसा हो"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 46,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "शायद",
+            "बहुत डिटेल",
+            "एकदम शॉर्ट"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 47,
+          "language": "hi",
+          "missedSettled": [
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "ज़्यादा लंबा नहीं होना चाहिए"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 48,
+          "language": "hi",
+          "missedSettled": [
+            "length",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 49,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "length",
+            "outline",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "सब कवर हो"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 50,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "length",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "एक्सपर्ट लेवल",
+            "परफेक्शन"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 51,
+          "language": "hi",
+          "missedSettled": [
+            "length",
+            "deadline",
+            "budget",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 52,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "प्रोफेशनल राइटर"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 53,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत प्रोफेशनल",
+            "सस्ती"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 54,
+          "language": "hi",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "शायद बाद में पेमेंट करें"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 55,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 56,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "प्रोफेशनल लगे",
+            "ज़्यादा लंबा नहो"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 57,
+          "language": "hi",
+          "missedSettled": [
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        }
+      ]
+    },
+    "event_inquiry.csv": {
+      "summary": {
+        "pack": "Event",
+        "mode": "rules",
+        "rowsInFile": 200,
+        "rowsUsed": 187,
+        "dropped": {
+          "decision ids not exactly once": 13
+        },
+        "fixed": {
+          "vague": 41
+        },
+        "aiAnswered": "0/187",
+        "errors": 0,
+        "quotesReal": "100% (804/804)",
+        "guessesShownAsFacts": "4.3% (33/764)",
+        "settledRecall": "49.3% (453/919)",
+        "confirmedPrecision": "93.2% (453/486)",
+        "vagueRecall": "38.9% (160/411)",
+        "conflictsCaught": "1/21",
+        "conflictFalseAlarms": "0/166",
+        "byLanguage": {
+          "en": {
+            "rows": 163,
+            "settledRecall": "48.3%",
+            "guesses": "4%"
+          },
+          "hinglish": {
+            "rows": 24,
+            "settledRecall": "57.1%",
+            "guesses": "6.3%"
+          }
+        },
+        "medianSeconds": "0.0",
+        "minutes": "0.0"
+      },
+      "rows": [
+        {
+          "i": 0,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "nothing too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 1,
+          "language": "hinglish",
+          "missedSettled": [
+            "date",
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "budget is tight",
+            "like last year"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 2,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue suggestions",
+            "not too expensive"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 3,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "audience",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very low"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 4,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "bespoke menu",
+            "kitchen logistics",
+            "vetting and service protocols"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 5,
+          "language": "hinglish",
+          "missedSettled": [
+            "event_type",
+            "audience",
+            "registration"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 6,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 7,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 8,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "intimate",
+            "in Dec"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 9,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 10,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "the works"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 11,
+          "language": "en",
+          "missedSettled": [
+            "date"
+          ],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "inventive gifting ideas",
+            "emotional storytelling through objects"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 12,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 13,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 14,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 15,
+          "language": "hinglish",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 16,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [
+            "date"
+          ],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 17,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 18,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "audience"
+          ],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 19,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "in August",
+            "No budget yet"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 20,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "mostly looking for sponsorships"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 21,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very sophisticated",
+            "Michelin-level precision",
+            "tight",
+            "like a Parisian banquet",
+            "perhaps"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 22,
+          "language": "hinglish",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [
+            "audience"
+          ],
+          "missedVague": [
+            "good venue",
+            "nothing too expensive",
+            "budget is tight"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 23,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next month",
+            "maybe a hotel ballroom"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 24,
+          "language": "hinglish",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "thoda flexible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 25,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "this week",
+            "budget is open"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 26,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 27,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 28,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "in Dec",
+            "full logistics vendor negotiation",
+            "crisis management"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 29,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 30,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next month"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 31,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "large"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 32,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "romantic setup"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 33,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [
+            "date"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 34,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "event_type",
+            "audience",
+            "budget"
+          ],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 35,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "still open",
+            "you suggest something",
+            "flexible",
+            "prefer under"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 36,
+          "language": "en",
+          "missedSettled": [
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "flexible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 37,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "functional yet inspiring",
+            "low-cost",
+            "just in case it becomes huge",
+            "confused whether"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 38,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "budget high"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 39,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "food"
+          ],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [
+            "mostly kids",
+            "does it go up"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 40,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "palace like setting",
+            "best quality"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 41,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "upcoming",
+            "next week",
+            "sensitive situation"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 42,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "mix of colleagues and family",
+            "suggest something"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 43,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Thinking of"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 44,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "in March"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 45,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "mostly online",
+            "flexible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 46,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "cozy library vibe"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 47,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 48,
+          "language": "hinglish",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Budget is tight"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 49,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 50,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 51,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 52,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [
+            "maybe noodles and rolls",
+            "Not sure about the exact date yet",
+            "could be"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 53,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "large auditorium or lawn",
+            "hope you can find something"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 54,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 55,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 56,
+          "language": "en",
+          "missedSettled": [
+            "date"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Savannah style",
+            "complex planning",
+            "manageable steps",
+            "Southern hospitality vibe"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 57,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 58,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Confused about",
+            "usually kids eat less",
+            "we thought it would be cheaper"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 59,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next week",
+            "tech-savvy and warm hospitality mix"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 60,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 61,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "harmless",
+            "for brand",
+            "strict safety ethics",
+            "viral potential needed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 62,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "large",
+            "eco-friendly",
+            "accessible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 63,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 64,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "in Feb",
+            "maximize impact needed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 65,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very casual",
+            "Not sure if we need full service or just food drop",
+            "next weekend"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 66,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 67,
+          "language": "en",
+          "missedSettled": [
+            "budget",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "close family"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 68,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 69,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 70,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 71,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 72,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 73,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 74,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 75,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 76,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 77,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience",
+            "budget",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [
+            "date",
+            "food"
+          ],
+          "missedVague": [
+            "preferably",
+            "might shift it to the weekend after Valentine's",
+            "let's keep the date open for now"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 78,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "deeply personal",
+            "cultural traditions",
+            "heartfelt gestures",
+            "date in March",
+            "warm and detail-oriented planning"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 79,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "a good venue near Powai",
+            "food that is not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 80,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 81,
+          "language": "hinglish",
+          "missedSettled": [
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 82,
+          "language": "hinglish",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "maybe",
+            "nothing too formal or boring",
+            "flexible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 83,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 84,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "done"
+          ],
+          "guessed": [
+            "audience"
+          ],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 85,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "huge quantity"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 86,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "everything from decor to transport"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 87,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 88,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 89,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "date flexible",
+            "budget high",
+            "Tokyo style",
+            "refined taste required"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 90,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 91,
+          "language": "en",
+          "missedSettled": [
+            "audience",
+            "venue",
+            "budget",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next Saturday"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 92,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "event_type",
+            "date",
+            "budget"
+          ],
+          "missedVague": [
+            "maybe Andheri East or somewhere nearby",
+            "next week"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 93,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "date flexible",
+            "encyclopedic knowledge of icebreakers and problem-solving exercises",
+            "suggestions needed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 94,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [
+            "date"
+          ],
+          "missedVague": [
+            "big family",
+            "the weekend after Valentine's",
+            "maybe"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 95,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 96,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "everything sorted"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 97,
+          "language": "en",
+          "missedSettled": [
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 98,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 99,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "massive stage and sound"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 100,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 101,
+          "language": "hinglish",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "nothing too big"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 102,
+          "language": "en",
+          "missedSettled": [
+            "sponsors"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive",
+            "unsure about food yet"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 103,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 104,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "date in Nov",
+            "initial brainstorming"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 105,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "date in Oct"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 106,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 107,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 108,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 109,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 110,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "date in Jan"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 111,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "high-profile",
+            "Moscow-style setup",
+            "local talent",
+            "pragmatic execution"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 112,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 113,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 114,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like a big birthday party vibe",
+            "maybe one live counter if space allows",
+            "flexible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 115,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "special occasion",
+            "in April",
+            "top-tier culinary talent",
+            "refined sensibility and meticulous detail"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 116,
+          "language": "en",
+          "missedSettled": [
+            "food"
+          ],
+          "guessed": [
+            "date"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 117,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not decided yet",
+            "maybe January"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 118,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 119,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "audience",
+            "budget",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 120,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "high-profile",
+            "very discreet",
+            "budget no bar",
+            "quality"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 121,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "family gathering",
+            "next Sunday",
+            "maybe"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 122,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "date in summer"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 123,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "big lawn"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 124,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Confused about the menu",
+            "help us decide"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 125,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 126,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [
+            "audience"
+          ],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 127,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 128,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 129,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too expensive",
+            "still good quality"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 130,
+          "language": "hinglish",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 131,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "rapid",
+            "fair",
+            "diverse group",
+            "next week",
+            "pragmatic and inclusive methods"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 132,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "resources",
+            "practical solutions",
+            "help needed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 133,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next weekend or the one after",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 134,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "event_type",
+            "audience",
+            "food"
+          ],
+          "missedVague": [
+            "next week"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 135,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 136,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "chic space",
+            "high-tech vibe",
+            "good sound system"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 137,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "intimate gathering",
+            "date flexible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 138,
+          "language": "en",
+          "missedSettled": [
+            "date"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 139,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue",
+            "audience",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "the day of Holi",
+            "not sure if we should do it in the morning or evening"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 140,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [
+            "audience"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 141,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "party games",
+            "heartfelt celebration required"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 142,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "maybe near Lonavala"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 143,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "tight"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 144,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 145,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 146,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "serene location"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 147,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "high-profile",
+            "date in Dec"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 148,
+          "language": "hinglish",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next month",
+            "very tight"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 149,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 150,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 151,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 152,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next month",
+            "not sure about the monthly plan yet"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 153,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "budget"
+          ],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "not too expensive",
+            "like last year"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 154,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [
+            "good venue",
+            "not too expensive",
+            "like last year"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 155,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "audience"
+          ],
+          "guessed": [
+            "date"
+          ],
+          "missedVague": [
+            "not too expensive",
+            "good venue"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 156,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 157,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [
+            "event_type",
+            "audience",
+            "budget"
+          ],
+          "missedVague": [
+            "mostly veg"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 158,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good hot food"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 159,
+          "language": "en",
+          "missedSettled": [
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next month"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 160,
+          "language": "hinglish",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 161,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next month",
+            "flexible",
+            "Please send options"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 162,
+          "language": "hinglish",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "maybe"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 163,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 164,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next month",
+            "top-tier"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 165,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "venue"
+          ],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 166,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "registration",
+            "sponsors",
+            "food",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 167,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Austin style",
+            "next month",
+            "unforgettable stress-free celebration"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 168,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "next week"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 169,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not sure if that works",
+            "Budget is tight"
+          ],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 170,
+          "language": "hinglish",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "good venue",
+            "not too expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 171,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 172,
+          "language": "hinglish",
+          "missedSettled": [
+            "venue",
+            "budget",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 173,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience",
+            "food"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 174,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 175,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "something witty and cultural"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 176,
+          "language": "hinglish",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 177,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "Please quote"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 178,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "big stage"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 179,
+          "language": "en",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 180,
+          "language": "en",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 181,
+          "language": "hinglish",
+          "missedSettled": [
+            "event_type",
+            "date",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "energetic and practical ideas"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 182,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "venue",
+            "budget",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 183,
+          "language": "en",
+          "missedSettled": [
+            "date",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 184,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "date flexible in Feb",
+            "empathetic and practical activities",
+            "inclusive icebreakers",
+            "diverse meetup"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 185,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "central location"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 186,
+          "language": "en",
+          "missedSettled": [
+            "event_type",
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "high-speed WiFi"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        }
+      ]
+    },
+    "website_inquiries.csv": {
+      "summary": {
+        "pack": "Website",
+        "mode": "rules",
+        "rowsInFile": 60,
+        "rowsUsed": 59,
+        "dropped": {
+          "decision ids not exactly once": 1
+        },
+        "fixed": {
+          "vague": 7,
+          "language": 6
+        },
+        "aiAnswered": "0/59",
+        "errors": 0,
+        "quotesReal": "100% (320/320)",
+        "guessesShownAsFacts": "1.1% (2/181)",
+        "settledRecall": "29.4% (103/350)",
+        "confirmedPrecision": "98.1% (103/105)",
+        "vagueRecall": "61.5% (75/122)",
+        "conflictsCaught": "2/13",
+        "conflictFalseAlarms": "6/46",
+        "byLanguage": {
+          "en": {
+            "rows": 34,
+            "settledRecall": "33.5%",
+            "guesses": "1.1%"
+          },
+          "hinglish": {
+            "rows": 19,
+            "settledRecall": "21.6%",
+            "guesses": "1.7%"
+          },
+          "hi": {
+            "rows": 6,
+            "settledRecall": "28.6%",
+            "guesses": "0%"
+          }
+        },
+        "medianSeconds": "0.0",
+        "minutes": "0.0"
+      },
+      "rows": [
+        {
+          "i": 0,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "design",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 1,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 2,
+          "language": "en",
+          "missedSettled": [
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not sure about the budget yet"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 3,
+          "language": "en",
+          "missedSettled": [
+            "design",
+            "hosting"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 4,
+          "language": "en",
+          "missedSettled": [
+            "deadline",
+            "hosting"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 5,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very complex design"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 6,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 7,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "thoda kam"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 8,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 9,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "content",
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 10,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like the Starbucks site",
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 11,
+          "language": "en",
+          "missedSettled": [
+            "design",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 12,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 13,
+          "language": "hi",
+          "missedSettled": [
+            "purpose",
+            "features",
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 14,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 15,
+          "language": "en",
+          "missedSettled": [
+            "features",
+            "design",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 16,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "design",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "quality achi honi chahiye"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 17,
+          "language": "en",
+          "missedSettled": [
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 18,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "design"
+          ],
+          "guessed": [
+            "features"
+          ],
+          "missedVague": [
+            "not sure",
+            "maybe"
+          ],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 19,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very tight"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 20,
+          "language": "en",
+          "missedSettled": [
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very tight",
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 21,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 22,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 23,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 24,
+          "language": "en",
+          "missedSettled": [
+            "design",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "nothing too costly",
+            "I don't have any specific requirements right now"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 25,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like the Starbucks site",
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 26,
+          "language": "hi",
+          "missedSettled": [
+            "purpose",
+            "hosting"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 27,
+          "language": "en",
+          "missedSettled": [
+            "design",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "corporate",
+            "very minimalistic"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 28,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 29,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "design",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like the Starbucks one",
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 30,
+          "language": "en",
+          "missedSettled": [
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 31,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "content",
+            "design",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 32,
+          "language": "en",
+          "missedSettled": [
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 33,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like the Starbucks site",
+            "not too costly"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 34,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 35,
+          "language": "en",
+          "missedSettled": [
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 36,
+          "language": "hinglish",
+          "missedSettled": [
+            "design",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very high-end and complex"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 37,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "content",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "thoda kam"
+          ],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 38,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 39,
+          "language": "en",
+          "missedSettled": [
+            "features",
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very high-end like a big brand"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 40,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 41,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like the Starbucks site",
+            "not too costly",
+            "by next week"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 42,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "design"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 43,
+          "language": "hi",
+          "missedSettled": [
+            "purpose"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 44,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "features",
+            "content"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "flexible"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 45,
+          "language": "hi",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत सारे"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 46,
+          "language": "hi",
+          "missedSettled": [
+            "purpose",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 47,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "content"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "decent design",
+            "not too costly"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 48,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "look expensive"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 49,
+          "language": "en",
+          "missedSettled": [
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "a lot of pages"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 50,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "tight",
+            "thoda",
+            "like the Cult.fit app"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 51,
+          "language": "hi",
+          "missedSettled": [
+            "purpose",
+            "features",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत सिंपल",
+            "बहुत एडवांस"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 52,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 53,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 54,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "content",
+            "design",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Budget fix nahi hai",
+            "jo aap bolenge wo de dunga",
+            "Deadline bhi flexible hai",
+            "jab ho jaye tab theek hai"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 55,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "budget",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 56,
+          "language": "en",
+          "missedSettled": [
+            "purpose",
+            "pages",
+            "features",
+            "content",
+            "design",
+            "deadline",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too costly"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 57,
+          "language": "hinglish",
+          "missedSettled": [
+            "purpose"
+          ],
+          "guessed": [
+            "features"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "rules"
+        },
+        {
+          "i": 58,
+          "language": "en",
+          "missedSettled": [
+            "pages",
+            "content",
+            "design",
+            "hosting",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "rules"
+        }
+      ]
+    }
+  },
+  "ranAt": "2026-12-16T19:58:37.959Z"
+}
