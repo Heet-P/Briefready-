@@ -55,6 +55,30 @@ try {
       const v = await page.locator("#project-checklist").inputValue();
       if (!v.startsWith("c:")) fail(`custom checklist not selected: ${v}`);
     }
+
+    if (tag === "desk") {
+      // 3. Books: a Hindi request picks the Books checklist, the book reference is looked up, blueprint downloads
+      await page.getByRole("button", { name: "New" }).click();
+      await page.getByLabel("Checklist").selectOption("auto");
+      await page.locator("#start").fill(
+        "नमस्ते, मुझे अपनी आत्मकथा लिखवानी है। मैं 40 साल से टीचर हूँ। लगभग 200 पेज की किताब चाहिए, 'द अल्केमिस्ट' जैसी वाइब्स चाहिए। दिवाली तक तैयार हो जाए तो अच्छा। बजट 80 हज़ार तक है।",
+      );
+      await page.getByRole("button", { name: "Review message" }).click();
+      await page.getByText("Reading the message…").waitFor({ state: "detached", timeout: 90_000 });
+      const cl = await page.locator("#project-checklist").inputValue();
+      if (cl !== "books") fail(`Hindi memoir went to ${cl}`);
+      const look = page.getByRole("button", { name: "Look up this book" }).first();
+      if (await look.count()) {
+        await look.click();
+        await page.getByText(/Suggestion from/).first().waitFor({ timeout: 60_000 });
+      } else fail("no book lookup button");
+      await page.screenshot({ path: `${out}/${tag}-5-books.png` });
+      const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Book blueprint" }).click()]);
+      const path = `${out}/${tag}-blueprint.md`;
+      await dl.saveAs(path);
+      const md = (await import("node:fs")).readFileSync(path, "utf8");
+      if (!/# Book blueprint/.test(md) || !/### Chapter 1/.test(md)) fail("blueprint missing chapter scaffold");
+    }
     await ctx.close();
   }
   console.log(process.exitCode ? "packs e2e: FAILED" : "packs e2e: OK");

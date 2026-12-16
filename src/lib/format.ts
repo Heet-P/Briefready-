@@ -86,3 +86,57 @@ export function briefForClient(projectLabel: string, fields: { label: string; di
   lines.push("", "Reply OK if this is right, or tell me what to change, and I'll get started.");
   return lines.join("\n");
 }
+
+/** Rough word count from a length answer: "50,000 words", "about 200 pages", "40k words", "200 पेज". */
+export function wordsFrom(length: string | null): number | null {
+  if (!length) return null;
+  const m = length.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(k)?\s*(words?|शब्द|pages?|पेज|पन्ने|पन्नों)/i);
+  if (!m) return null;
+  const n = parseFloat(m[1]) * (m[2] ? 1000 : 1);
+  return /page|पेज|पन्न/i.test(m[3]) ? Math.round(n * 250) : Math.round(n);
+}
+
+/**
+ * A book blueprint in Markdown for manuscript tools (Inkloom, Scrivener, Google Docs):
+ * the agreed facts, a chapter scaffold sized to the length, the client's own words and what's still open.
+ */
+export function bookBlueprint(b: BriefExport & { title: string; date: string }): string {
+  const get = (slot: string) => b.fields.find((f) => f.slot === slot);
+  const val = (slot: string) => get(slot)?.display ?? "_To be confirmed_";
+  const words = wordsFrom(get("length")?.display ?? null);
+  const chapters = words ? Math.min(30, Math.max(6, Math.round(words / 3500))) : null;
+  const out: string[] = [];
+  out.push(`# Book blueprint: ${b.title}`, "", `_From the client's own words, checked by BriefReady · ${b.date}. Anything marked "To be confirmed" still needs an answer._`, "");
+  out.push("## The book", "", "| | |", "|---|---|");
+  for (const f of b.fields) out.push(`| **${f.label}** | ${(f.display ?? "_To be confirmed_").replace(/\|/g, "/")} |`);
+  out.push("", "## Chapter plan", "", `Status: ${val("outline")}`);
+  if (chapters && words) {
+    out.push("", `About ${words.toLocaleString("en-IN")} words → ${chapters} chapters of about ${Math.round(words / chapters / 100) * 100} words.`, "");
+    for (let i = 1; i <= chapters; i++) out.push(`### Chapter ${i}: (working title)`, "- Purpose:", "- Key story or idea:", "- Source material:", "");
+  } else {
+    out.push("", "_Chapter scaffold appears once the length is agreed._", "");
+  }
+  out.push("## Voice", "", val("voice"), "", "## Source material and interviews", "", val("research"), "");
+  const quotes = b.fields.filter((f) => f.display && f.quotes.length);
+  if (quotes.length) {
+    out.push("## In the client's words", "");
+    for (const f of quotes) out.push(`- **${f.label}:** ${f.quotes.map((q) => `"${q}"`).join(", ")}`);
+    out.push("");
+  }
+  if (b.notes.length) {
+    out.push("## Notes", "");
+    for (const n of b.notes) out.push(`- ${n.text}${n.addedByUser ? " (added by me)" : ""}`);
+    out.push("");
+  }
+  if (b.conflicts.length) {
+    out.push("## To resolve", "");
+    for (const c of b.conflicts) out.push(`- "${c.a.quote}" vs "${c.b.quote}": ${c.explanation}`);
+    out.push("");
+  }
+  if (b.questions.length) {
+    out.push("## Open questions for the client", "");
+    b.questions.forEach((q, i) => out.push(`${i + 1}. ${q.text}`));
+    out.push("");
+  }
+  return out.join("\n");
+}

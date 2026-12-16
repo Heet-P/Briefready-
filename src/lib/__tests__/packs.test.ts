@@ -205,3 +205,31 @@ describe("project titles", () => {
     expect(titleFrom("Need a website for my bakery, modern look")).toBe("Website for my bakery");
   });
 });
+
+describe("book blueprint", () => {
+  it("sizes a chapter scaffold from the agreed length and keeps the client's words", async () => {
+    const { bookBlueprint, wordsFrom } = await import("../format");
+    expect(wordsFrom("about 50,000 words")).toBe(50000);
+    expect(wordsFrom("40k words")).toBe(40000);
+    expect(wordsFrom("लगभग 200 पेज")).toBe(50000);
+    expect(wordsFrom("short")).toBeNull();
+    const md = bookBlueprint({
+      projectLabel: "Book / ghostwriting",
+      title: "Memoir",
+      date: "17 Dec 2026",
+      fields: [
+        { slot: "length", label: "Length", value: "about 50,000 words", display: "about 50,000 words", quotes: ["about 50,000 words"] },
+        { slot: "outline", label: "Chapter plan", value: null, display: null, quotes: [] },
+      ],
+      deliverables: [],
+      notes: [],
+      questions: [{ id: "q", text: "Who is the reader?", options: [], priority: "blocking" }],
+      conflicts: [],
+    });
+    expect(md).toContain("14 chapters");
+    expect(md).toContain("### Chapter 14: (working title)");
+    expect(md).toContain('**Length:** "about 50,000 words"');
+    expect(md).toContain("Status: _To be confirmed_");
+    expect(md).toContain("1. Who is the reader?");
+  });
+});

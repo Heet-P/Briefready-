@@ -1,10 +1,10 @@
 "use client";
 
-import { Check, CheckCircle2, CircleDashed, Copy, Globe, HelpCircle, Loader2, Lock, Plus, RotateCcw, ShieldCheck, X } from "lucide-react";
+import { BookOpen, Check, CheckCircle2, CircleDashed, Copy, Globe, HelpCircle, Loader2, Lock, Plus, RotateCcw, ShieldCheck, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { buildBrief } from "@/lib/brief";
 import { checklistOf } from "@/lib/checklist";
-import { briefToText } from "@/lib/format";
+import { bookBlueprint, briefToText } from "@/lib/format";
 import type { LikeXResult } from "@/lib/likex";
 import { looksLikeReference, readiness, type Project } from "@/lib/project";
 import type { SavedChecklist } from "@/lib/mychecklists";
@@ -55,7 +55,18 @@ export function useBriefView(project: Project) {
         },
         markdown,
       );
-    return { fields, deliverables, notes, exportText };
+    const blueprint = () =>
+      bookBlueprint({
+        projectLabel: project.review!.projectTypeLabel,
+        title: project.title,
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+        fields,
+        deliverables: deliverables.map((d) => d.text),
+        notes,
+        questions: project.questions,
+        conflicts: project.conflicts,
+      });
+    return { fields, deliverables, notes, exportText, blueprint };
   }, [project]);
 }
 
@@ -75,13 +86,57 @@ export default function BriefPanel(props: BriefPanelProps) {
   const fieldSlots = new Set(slots.map((s) => s.id));
   const looseUnclear = project.items.filter((i) => i.label === "unclear" && (!i.slot || !fieldSlots.has(i.slot) || unclearBySlot(i.slot) !== i));
 
+  const isBook = checklistOf(project.review).id === "books";
+
+  /** "Like X": decode a reference site, or look the book up on Open Library. */
+  const reference = (it: ReviewItem) => {
+    const lx = likex[it.id];
+    return (
+      <>
+        {looksLikeReference(it.quote) && !lx?.result && (
+          <button
+            onClick={() => decode(it)}
+            disabled={lx?.loading}
+            className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-xs font-semibold ring-1 ring-ink-200 hover:bg-ink-50"
+          >
+            {lx?.loading ? <Loader2 className="size-3.5 animate-spin" /> : isBook ? <BookOpen className="size-3.5" /> : <Globe className="size-3.5" />}
+            {lx?.loading ? (isBook ? "Looking it up on Open Library…" : "Reading the site…") : isBook ? "Look up this book" : "Decode this reference"}
+          </button>
+        )}
+        {lx?.error && <p className="mt-1 text-[11px] text-rose-700">{lx.error}</p>}
+        {lx?.result && (
+          <div className="mt-2 rounded-lg bg-white p-2.5 ring-1 ring-ink-200">
+            <p className="text-[11px] font-semibold text-ink-500">
+              Suggestion from{" "}
+              <a href={lx.result.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink-900">
+                {new URL(lx.result.url).hostname.replace(/^www\./, "")}
+              </a>
+            </p>
+            <p className="mt-0.5 text-xs text-ink-700">{lx.result.summary}</p>
+            <p className="mt-1.5 text-sm font-medium">{lx.result.question}</p>
+            <div className="mt-1 flex flex-wrap gap-1">
+              {lx.result.options.map((o, j) => (
+                <span key={j} className="rounded-full bg-ink-100 px-2 py-0.5 text-[11px]">
+                  ({"abcd"[j]}) {o}
+                </span>
+              ))}
+            </div>
+            <Btn variant="soft" className="mt-2 !px-2 !py-1 text-xs" onClick={() => props.onAddQuestion(lx.result!.question, lx.result!.options)}>
+              <Plus className="size-3.5" /> Add to questions
+            </Btn>
+          </div>
+        )}
+      </>
+    );
+  };
+
   const decode = async (it: ReviewItem) => {
     setLikex((s) => ({ ...s, [it.id]: { loading: true } }));
     try {
       const res = await fetch("/api/likex", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reference: it.quote, context: project.review?.text.slice(0, 600) }),
+        body: JSON.stringify({ reference: it.quote, context: project.review?.text.slice(0, 600), kind: isBook ? "book" : "site" }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Couldn't read that site.");
@@ -221,6 +276,7 @@ export default function BriefPanel(props: BriefPanelProps) {
                             Client said &ldquo;{unc.quote ?? unc.statement}&rdquo;. {unc.reason}
                           </button>
                         )}
+                        {!f.display && unc && !agreed && <div className="px-1.5">{reference(unc)}</div>}
                       </div>
                     </div>
                   </li>
@@ -233,7 +289,6 @@ export default function BriefPanel(props: BriefPanelProps) {
                 <h3 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Vague wording</h3>
                 <ul className="mt-1.5 space-y-2">
                   {looseUnclear.map((it) => {
-                    const lx = likex[it.id];
                     return (
                       <li key={it.id} className={`rounded-xl bg-sun-50/60 p-2.5 ring-1 ring-sun-200 ${props.selected === it.id ? "ring-2 ring-sun-600" : ""}`}>
                         <button onClick={() => props.onSelect(it.id)} className="w-full text-left">
@@ -245,36 +300,7 @@ export default function BriefPanel(props: BriefPanelProps) {
                             Could mean <b>{it.readings[0]}</b> or <b>{it.readings[1]}</b>.
                           </p>
                         )}
-                        {looksLikeReference(it.quote) && !lx?.result && (
-                          <button
-                            onClick={() => decode(it)}
-                            disabled={lx?.loading}
-                            className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-xs font-semibold ring-1 ring-ink-200 hover:bg-ink-50"
-                          >
-                            {lx?.loading ? <Loader2 className="size-3.5 animate-spin" /> : <Globe className="size-3.5" />}
-                            {lx?.loading ? "Reading the site…" : "Decode this reference"}
-                          </button>
-                        )}
-                        {lx?.error && <p className="mt-1 text-[11px] text-rose-700">{lx.error}</p>}
-                        {lx?.result && (
-                          <div className="mt-2 rounded-lg bg-white p-2.5 ring-1 ring-ink-200">
-                            <p className="text-[11px] font-semibold text-ink-500">
-                              Suggestion from {new URL(lx.result.url).hostname.replace(/^www\./, "")}
-                            </p>
-                            <p className="mt-0.5 text-xs text-ink-700">{lx.result.summary}</p>
-                            <p className="mt-1.5 text-sm font-medium">{lx.result.question}</p>
-                            <div className="mt-1 flex flex-wrap gap-1">
-                              {lx.result.options.map((o, j) => (
-                                <span key={j} className="rounded-full bg-ink-100 px-2 py-0.5 text-[11px]">
-                                  ({"abcd"[j]}) {o}
-                                </span>
-                              ))}
-                            </div>
-                            <Btn variant="soft" className="mt-2 !px-2 !py-1 text-xs" onClick={() => props.onAddQuestion(lx.result!.question, lx.result!.options)}>
-                              <Plus className="size-3.5" /> Add to questions
-                            </Btn>
-                          </div>
-                        )}
+                        {reference(it)}
                       </li>
                     );
                   })}
@@ -402,6 +428,19 @@ export default function BriefPanel(props: BriefPanelProps) {
           <Copy className="size-4" /> Copy brief
         </Btn>
         <Btn onClick={() => props.onCopy(view.exportText(true), "Markdown brief")}>Markdown</Btn>
+        {isBook && (
+          <Btn
+            title="A Markdown book plan with a chapter scaffold, for manuscript tools like Inkloom"
+            onClick={() => {
+              const url = URL.createObjectURL(new Blob([view.blueprint()], { type: "text/markdown;charset=utf-8" }));
+              const a = Object.assign(document.createElement("a"), { href: url, download: `${project.title.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 40) || "book"}-blueprint.md` });
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }}
+          >
+            <BookOpen className="size-4" /> Book blueprint
+          </Btn>
+        )}
         <div className="flex-1" />
         {agreed ? (
           <Btn onClick={props.onReopen} title="Unlock the brief to keep editing">

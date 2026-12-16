@@ -141,7 +141,7 @@ export function newProject(first: Msg): Project {
   };
 }
 
-const REFERENCE = /(?:\blike\s+(?:the\s+)?[A-Z][\w&.-]+(?:'s)?|\bsimilar to\b[^.,]{0,30}|\bsomething like\b[^.,]{0,30}|https?:\/\/\S+|\b[\w-]+\.(?:com|in|co|io|app|store)\b)/;
+const REFERENCE = /(?:\blike\s+(?:the\s+)?['"‘“]?[A-Z][\w&.-]+(?:'s)?|[\p{L}\p{M}'"‘’ ]{2,40}\s(?:जैसी|जैसा|जैसे)|\bsimilar to\b[^.,]{0,30}|\bsomething like\b[^.,]{0,30}|https?:\/\/\S+|\b[\w-]+\.(?:com|in|co|io|app|store)\b)/u;
 
 /** True when an unclear point points at a reference site we can decode. */
 export function looksLikeReference(quote?: string): boolean {

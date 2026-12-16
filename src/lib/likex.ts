@@ -186,3 +186,114 @@ export async function decodeReference(reference: string, context = ""): Promise<
     mode: "rules",
   };
 }
+
+/* ---------------- books: "like Atomic Habits" via Open Library ---------------- */
+
+/** "like 'Atomic Habits'", "something like The Alchemist", "'द अल्केमिस्ट' जैसी" -> the title. */
+export function bookTitleFrom(reference: string): string {
+  return reference
+    .replace(/^.*?\b(?:something like|similar to|in the style of|like)\s+/i, "")
+    .replace(/\s*(?:जैसी|जैसा|जैसे|की तरह|के जैसा)(?:\s.*)?$/u, "")
+    .replace(/\s*(?:'s)?\s*(?:book|novel|vibes?|style|type|wala|waali|jaisa|jaisi)\b.*$/i, "")
+    .replace(/^[\s'"‘’“”]+|[\s'"‘’“”.,!?]+$/g, "")
+    .trim()
+    .slice(0, 120);
+}
+
+interface OlDoc {
+  key: string;
+  title: string;
+  author_name?: string[];
+  first_publish_year?: number;
+  number_of_pages_median?: number;
+  subject?: string[];
+  edition_count?: number;
+}
+
+async function openLibrary(q: string): Promise<OlDoc | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+  try {
+    const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5&fields=key,title,author_name,first_publish_year,number_of_pages_median,subject,edition_count`;
+    const res = await fetch(url, { signal: controller.signal, headers: { "User-Agent": "BriefReady/1.0 (book reference lookup)" } });
+    if (!res.ok) return null;
+    const docs = ((await res.json()) as { docs?: OlDoc[] }).docs ?? [];
+    // the famous book, not a namesake: same title, most editions
+    const norm = (t: string) => t.toLowerCase().replace(/^(?:the|a|an)\s+/, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    const same = docs.filter((d) => norm(d.title) === norm(q));
+    if (!same.length) return docs[0] ?? null; // keep Open Library's relevance order
+    return same.reduce((best, d) => ((d.edition_count ?? 0) > (best.edition_count ?? 0) ? d : best));
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const AiLikeBook = z.object({
+  summary: z.string().describe("One short sentence about the book only: its tone and how it is structured. No question here."),
+  question: z.string().describe("One short friendly question: which part of that book should the new book follow?"),
+  options: z.array(z.string()).describe("3 or 4 options, 2 to 8 words each: tone/voice, structure, length, topic."),
+});
+
+const AiTitle = z.object({
+  title: z.string().describe("The book's best-known published title in English, or empty if unsure."),
+  author: z.string().describe("Its author, or empty if unsure."),
+});
+
+/** A book reference becomes a question about which part of the book the client means. */
+export async function decodeBook(reference: string, context = ""): Promise<LikeXResult> {
+  let q = bookTitleFrom(reference);
+  if (q.length < 2) throw new Error("I couldn't tell which book that is. Type its title.");
+  let doc = await openLibrary(q);
+  let named = q; // what to call the book in the question: the title the client meant
+  // Hindi or Gujarati titles: ask for the English title, then search again
+  if (!doc && !/[a-z]/i.test(q) && aiAvailable()) {
+    try {
+      const { out } = await callJson(AiTitle, "book_title", "Give the best-known English title and the author of the book the user names. Reply with compact JSON.", q, 400);
+      if (out.title.trim()) {
+        named = out.title.trim();
+        doc = await openLibrary((q = `${out.title} ${out.author}`.trim()));
+      }
+    } catch {
+      /* fall through */
+    }
+  }
+  if (!doc) throw new Error(`Open Library has no match for "${q}". Check the title.`);
+
+  const author = doc.author_name?.[0];
+  const pages = doc.number_of_pages_median;
+  const subjects = (doc.subject ?? []).filter((s) => s.length < 40 && !/bestseller|fiction, general|open library|staff picks|accessible book|protected daisy|in library|large type|translations? into|^[A-Z &]+\//i.test(s)).slice(0, 6);
+  const title = `${doc.title}${author ? ` by ${author}` : ""}${doc.first_publish_year ? ` (${doc.first_publish_year})` : ""}`;
+  const base = {
+    reference,
+    url: `https://openlibrary.org${doc.key}`,
+    title,
+    pages: subjects,
+    signals: pages ? [`About ${pages} pages`] : [],
+  };
+  const facts = `Book: ${title}\nPages (median edition): ${pages ?? "unknown"}\nSubjects: ${subjects.join(", ") || "unknown"}`;
+  // the question and options are built from Open Library's facts, so they are always concrete
+  const result: LikeXResult = {
+    ...base,
+    summary: `${title}${pages ? `, about ${pages} pages` : ""}${subjects.length ? `, about ${subjects.slice(0, 3).join(", ").toLowerCase()}` : ""}.`,
+    question: `Which part of ${/[a-z]/i.test(named) ? named : doc.title} should your book follow?`,
+    options: ["Its tone and voice", "Its structure and chapter style", pages ? `Its length (about ${pages} pages)` : "Its length", subjects[0] ? `Its topic (${subjects[0].toLowerCase()})` : "Its topic"],
+    mode: "rules",
+  };
+  if (!aiAvailable()) return result;
+  try {
+    const { out, provider } = await callJson(
+      AiLikeBook,
+      "like_book",
+      "A client asked a ghostwriter for a book 'like' another book. In one short sentence, say what that book is like to read: its tone and how its chapters are built. Use the facts given and what is widely known about the book. No question in the summary.",
+      `Client wrote: "${reference}"\nProject context: ${context.slice(0, 600)}\n\n${facts}\n\nReply with compact JSON on a single line.`,
+      1500,
+    );
+    const summary = out.summary.split(/[;?]/)[0].trim();
+    return summary ? { ...result, summary: `${title}: ${summary.charAt(0).toLowerCase()}${summary.slice(1).replace(/\.?$/, ".")}`, mode: "ai", model: PROVIDER_LABEL[provider] } : result;
+  } catch (e) {
+    console.error("[likex] book AI failed, using Open Library facts only:", e instanceof Error ? e.message : e);
+    return result;
+  }
+}
