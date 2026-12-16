@@ -31,6 +31,7 @@ export const VAGUE_TERMS: VagueTerm[] = [
   T("unique|creative|out of the box", "design", "design", "No shared meaning without examples of what to avoid.", undefined),
   T("user-friendly|user friendly|easy to use|intuitive|easy to navigate", "constraint", "done", "Everyone wants this. Doesn't say what has to work or for whom.", undefined),
   // time
+  T("sometime(?: in| next| around)?|(?:late|early|mid)[- ](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", "deadline", "deadline", "A rough time, not a date.", ["The first week", "The last week"]),
   T("asap|a\\.s\\.a\\.p\\.?|as soon as possible|at the earliest|urgent(?:ly)?|immediately|right away", "deadline", "deadline", "No date given. Could mean days or weeks.", ["Within this week", "Within a month"]),
   T("quickly|quick|fast turnaround|soon|in no time|jaldi(?: se)?|jaldi jaldi", "deadline", "deadline", "Speed word without a date.", ["A few days, basic version", "A few weeks, polished"]),
   // budget

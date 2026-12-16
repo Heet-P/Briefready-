@@ -129,3 +129,50 @@ describe("every built-in checklist", () => {
     for (const cl of Object.values(CHECKLISTS)) for (const s of cl.slots) expect(s.kind, `${cl.id}.${s.id}`).toBeTruthy();
   });
 });
+
+describe("AI checklist drafts", () => {
+  it("are tidied into valid checklists", async () => {
+    const { cleanDraft } = await import("../checklist");
+    const { ChecklistIn } = await import("../schema");
+    const d = cleanDraft({
+      label: " Wedding photography ",
+      slots: [
+        { id: "Shoot Date", label: "Shoot date", question: "When?", options: ["", "Sat"], priority: "blocking", kind: "date", taste: false },
+        { id: "shoot_date", label: "Second", question: "Again?", options: [], priority: "cost", kind: "text", taste: true },
+        { id: "", label: "Budget", question: "How much?", options: [], priority: "cost", kind: "amount", taste: false },
+      ],
+      vague: [
+        { phrase: "around 2 lakhs", slot: "budget", reason: "x" },
+        { phrase: "something timeless", slot: "shoot_date_2", reason: "taste" },
+        { phrase: "nice", slot: "nope", reason: "unknown slot" },
+      ],
+    });
+    expect(d.slots.map((s) => s.id)).toEqual(["shoot_date", "shoot_date_1", "budget"]);
+    expect(d.slots[0].options).toEqual(["Sat"]);
+    expect(d.vague?.map((v) => v.phrase)).toEqual([]);
+    expect(ChecklistIn.safeParse(d).success).toBe(true);
+  });
+});
+
+describe("rough times and runaway quotes", () => {
+  const t = "Fundraiser dinner sometime in late January, around 150 guests.";
+  const out: AiReviewT = {
+    projectType: "events",
+    points: [
+      { label: "confirmed", category: "deadline", statement: "Late January", quote: "late January", slot: "date", reason: "", readings: [] },
+      { label: "unclear", category: "other", statement: "", quote: Array(40).fill("mostly members...").join(" "), slot: "none", reason: "", readings: [] },
+    ],
+    conflicts: [],
+    questions: [],
+  };
+  const r = assemble({ text: t, masked: t, out, mode: "ai" });
+
+  it("'late January' does not settle an event date, and the vague hit lands on that date", () => {
+    expect(r.items.filter((i) => i.slot === "date").every((i) => i.label === "unclear")).toBe(true);
+    expect(r.items.find((i) => i.quote === "late January")?.reason).toBe("A rough time, not a date.");
+  });
+
+  it("drops a quote the model repeated into a paragraph", () => {
+    expect(r.items.some((i) => (i.statement ?? "").includes("mostly members"))).toBe(false);
+  });
+});

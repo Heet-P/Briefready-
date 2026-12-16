@@ -1,4 +1,5 @@
 import { MAX_INPUT, review } from "@/lib/review";
+import { checklistFromBody } from "@/lib/schema";
 
 export const maxDuration = 60;
 
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Send JSON like {\"text\": \"...\"}." }, { status: 400 });
   }
-  const b = body as { text?: unknown; messages?: unknown; asked?: unknown };
+  const b = body as { text?: unknown; messages?: unknown; asked?: unknown; type?: unknown; checklist?: unknown };
   const messages = Array.isArray(b?.messages)
     ? b.messages.filter((m): m is string => typeof m === "string" && !!m.trim()).slice(0, 20)
     : typeof b?.text === "string" && b.text.trim()
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
 
   try {
     const asked = Array.isArray(b?.asked) ? b.asked.filter((q): q is string => typeof q === "string").slice(0, 12).map((q) => q.slice(0, 300)) : [];
-    const result = await review(messages, { asked });
+    const result = await review(messages, { asked, checklist: checklistFromBody(b) });
     // Request text is not logged or stored.
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {

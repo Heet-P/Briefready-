@@ -4,6 +4,8 @@ import { buildBrief } from "@/lib/brief";
 import { briefToText } from "@/lib/format";
 import { decodeReference } from "@/lib/likex";
 import { review } from "@/lib/review";
+import { checklistFromBody } from "@/lib/schema";
+import { PROJECT_TYPES } from "@/lib/types";
 import { checkScope } from "@/lib/scope";
 
 export const maxDuration = 60;
@@ -23,10 +25,14 @@ const handler = createMcpHandler(
           "Turn a vague client project request (and optionally the client's later replies) into a draft brief. Every confirmed point quotes the client's exact words, checked by code; anything not stated is listed as missing, never guessed. Returns the brief, unclear wording, conflicts and prioritised questions to send the client.",
         inputSchema: z.object({
           messages: z.array(z.string()).min(1).max(20).describe("The client's messages in order: first request, then replies."),
+          checklist: z
+            .enum(PROJECT_TYPES)
+            .optional()
+            .describe("Which checklist of decisions to check against, e.g. 'books' for ghostwriting or 'events' for event planning. Default: picked from the request."),
         }),
       },
-      async ({ messages }) => {
-        const r = await review(messages);
+      async ({ messages, checklist }) => {
+        const r = await review(messages, { checklist: checklistFromBody({ type: checklist }) });
         const b = buildBrief(r.items, r.checklist ?? r.projectType);
         const brief = briefToText(
           {

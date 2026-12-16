@@ -120,6 +120,11 @@ export const CHECKLISTS: Record<BuiltinType, Checklist> = {
       { phrase: "short book", slot: "length", reason: "No word count or page count." },
       { phrase: "a few chapters", slot: "length", reason: "Quantity without a number." },
       { phrase: "like a story", slot: "voice", reason: "Could mean a novel-like narrative or just a few anecdotes." },
+      { phrase: "दिल को छू", slot: "voice", reason: "A feeling, not a style. A sample page says what it means to them." },
+      { phrase: "सरल भाषा", slot: "voice", reason: "Simple for whom? A sample of the language level settles it." },
+      { phrase: "रोचक", slot: "voice", reason: "Every author wants this. Needs a sample or a book they like." },
+      { phrase: "दिलचस्प", slot: "voice", reason: "Every author wants this. Needs a sample or a book they like." },
+      { phrase: "छोटी सी किताब", slot: "length", reason: "No word count or page count." },
     ],
   },
   events: {
@@ -146,6 +151,12 @@ export const CHECKLISTS: Record<BuiltinType, Checklist> = {
       { phrase: "big crowd", slot: "audience", reason: "Quantity without a number." },
       { phrase: "big event", slot: "audience", reason: "Big in guests, budget or days? Needs numbers." },
       { phrase: "fun", slot: "event_type", reason: "A feeling, not a plan. Ask what should happen during the event." },
+      { phrase: "a few sponsors", slot: "sponsors", reason: "How many, and are any confirmed?" },
+      { phrase: "some sponsors", slot: "sponsors", reason: "How many, and are any confirmed?" },
+      { phrase: "अच्छा खाना", slot: "food", reason: "Doesn't say veg or non-veg, snacks or a full meal, or per-plate cost." },
+      { phrase: "बढ़िया खाना", slot: "food", reason: "Doesn't say veg or non-veg, snacks or a full meal, or per-plate cost." },
+      { phrase: "बहुत सारे लोग", slot: "audience", reason: "Quantity without a number." },
+      { phrase: "अच्छी जगह", slot: "venue", reason: "No city, size or type of place." },
     ],
   },
   other: {
@@ -202,4 +213,32 @@ export function guessProjectType(text: string): BuiltinType {
   ];
   scores.sort((a, b) => b[1] - a[1]);
   return scores[0][1] > 0 ? scores[0][0] : "other";
+}
+
+const snake = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .replace(/^(\d)/, "d_$1")
+    .slice(0, 30) || "decision";
+
+/** Tidy an AI draft so it passes the same validation as a hand-made checklist. */
+export function cleanDraft(d: { label: string; slots: Omit<Slot, "once" | "evidence" | "fallback">[]; vague: { phrase: string; slot: string; reason: string }[] }): Omit<Checklist, "id"> {
+  const seen = new Set<string>();
+  const slots = d.slots.slice(0, 15).flatMap((s) => {
+    let id = snake(s.id || s.label);
+    while (seen.has(id)) id = `${id.slice(0, 27)}_${seen.size}`;
+    seen.add(id);
+    const label = s.label.trim().slice(0, 60);
+    const question = s.question.trim().slice(0, 300);
+    if (!label || !question) return [];
+    return [{ id, label, question, options: s.options.map((o) => o.trim().slice(0, 80)).filter(Boolean).slice(0, 4), priority: s.priority, kind: s.kind, ...(s.taste ? { taste: true } : {}) }];
+  });
+  const vague = d.vague
+    .map((v) => ({ phrase: v.phrase.trim().slice(0, 40), slot: snake(v.slot), reason: v.reason.trim().slice(0, 200) }))
+    // a hedged number ("around 2 lakh") settles a decision, so it is never a vague phrase
+    .filter((v) => v.phrase.length >= 2 && seen.has(v.slot) && !/\d|lakh|thousand|hundred|crore/i.test(v.phrase))
+    .slice(0, 30);
+  return { label: d.label.trim().slice(0, 60) || "Custom checklist", slots, vague };
 }

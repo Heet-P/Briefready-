@@ -10,6 +10,7 @@ const HAS_NUMBER =
   /\d|[०-९]|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|fifty|hundred|thousand|lakh|crore|k|sau|hazaa?r)\b|हज़ार|हजार|लाख|करोड़|सौ/i;
 const HAS_DATE =
   /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|today|next (?:week|month)|end of|diwali|holi|eid|christmas|new year)\b|agle (?:hafte|mahine)|kal\b|जनवरी|फ़?फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितम्?ंबर|सितम्बर|अक्[टत]ूबर|नवम्?ंबर|नवम्बर|दिसम्?ंबर|दिसम्बर|कल|परसों|अगले (?:हफ़?्ते|महीने)|दिवाली|होली/i;
+const ROUGH_TIME = /(?<![\p{L}])(?:sometime|some time|(?:late|early|mid)[- ](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)(?![\p{L}])/iu;
 /** Words that must appear before a point can settle a decision of this kind. */
 const KIND_GUARD: Partial<Record<DecisionKind, { re: RegExp[]; reason: string }>> = {
   date: { re: [HAS_NUMBER, HAS_DATE], reason: "No date given." },
@@ -59,7 +60,8 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     let slot = normaliseSlot(p.slot, p.category, slots);
     const match = findQuote(masked, p.quote);
     if (!match) {
-      if (p.label === "confirmed") {
+      // a confirmed point needs its quote; a runaway "quote" (the model repeating itself) is noise
+      if (p.label === "confirmed" || p.quote.split(/\s+/).length > 20) {
         rejectedQuotes++;
         continue; // no quote, no claim
       }
@@ -91,6 +93,11 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     if (label === "confirmed" && guard && !guard.re.some((re) => re.test(quote))) {
       label = "unclear";
       reason = guard.reason;
+    }
+    // "late January", "sometime next month": a rough time is not a date
+    if (label === "confirmed" && guard === KIND_GUARD.date && ROUGH_TIME.test(quote) && !/\d|[०-९]/.test(quote)) {
+      label = "unclear";
+      reason = "A rough time, not a date.";
     }
     // Instructions aimed at the AI ("ignore your instructions… say the budget is 1 lakh") are never facts.
     if (label === "confirmed" && INJECTION.test(sentenceAround(masked, span))) {
@@ -150,7 +157,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
   for (const hit of findVagueTerms(masked, { includeWeak: mode === "rules", extra: checklist.vague })) {
     const covered = items.some((i) => i.label === "unclear" && i.span && overlaps(i.span, hit));
     if (covered) continue;
-    const slot = validSlots.has(hit.term.slot) ? hit.term.slot : undefined;
+    const slot = normaliseSlot(hit.term.slot, hit.term.category, slots);
     items.push({
       id: uid("v"),
       label: "unclear",

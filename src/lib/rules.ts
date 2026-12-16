@@ -57,7 +57,16 @@ const PATTERNS: Pattern[] = [
   P(`\\b(?:${ORDINAL}\\s+(?:of\\s+)?${MONTH}|${MONTH}\\s+\\d{1,2}(?:st|nd|rd|th)?)\\b|[०-९\\d]{1,2}\\s+(?:जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर)`, "deadline", "date!", (m) => `Date: ${m}`),
   // kind of event / kind of book
   P("\\b(?:wedding(?: reception)?|sangeet|engagement|birthday party|anniversary party|conference|summit|hackathon|college fest|tech fest|workshop|seminar|meetup|product launch|launch event|corporate offsite|farewell(?: party)?|annual day|sports day|concert|exhibition|webinar)\\b", "deliverable", "event_type!", (m) => `Event: ${m.toLowerCase()}`),
-  P("\\b(?:memoir|autobiography|biography|self-help|novel|thriller|romance|fantasy|children's (?:picture )?book|cookbook|poetry collection|business book|leadership book|non-fiction|fiction)\\b", "deliverable", "genre!", (m) => `Genre: ${m.toLowerCase()}`),
+  P("\\b(?:memoir|autobiography|biography|self-help|novel|thriller|romance|fantasy|children's (?:picture )?book|cookbook|poetry collection|business book|leadership book|non-fiction|fiction)\\b|(?<![\\p{L}\\p{M}])(?:आत्मकथा|जीवनी|उपन्यास|कहानी संग्रह|कविता संग्रह|सेल्फ-हेल्प|मेमॉयर)(?![\\p{L}\\p{M}])", "deliverable", "genre!", (m) => `Genre: ${m.toLowerCase()}`),
+  // books: outline, rights, samples
+  P("\\b(?:i (?:already )?have (?:an?|the) (?:chapter )?outline|(?:chapter )?outline is (?:ready|done)|chapters are (?:already )?planned)\\b", "constraint", "outline!", (m) => cap(m)),
+  P("\\b(?:ghost-?written|(?:only )?my name (?:on the cover|as (?:the )?author)|under my name|no credit for (?:the )?writer|co-?author credit)\\b", "constraint", "rights!", (m) => `Byline: ${m}`),
+  P("\\b(?:i(?:'ll| will| can) (?:share|send) (?:you )?(?:my |a |some )?(?:writing )?samples?|(?:my )?(?:blog|articles|linkedin posts) (?:show|have) my (?:voice|style))\\b", "responsibility", "voice!", (m) => cap(m)),
+  // events: registration, sponsors, food, venue
+  P("\\b(?:(?:registrations?|register|sign[- ]?ups?|tickets?)\\s+(?:will be\\s+|is\\s+)?(?:through|via|on|using)\\s+(?:a\\s+|our\\s+)?[\\p{L} ]{0,20}?(?:form|website|site|app|link|page|whatsapp|bookmyshow|townscript|konfhub|lufolio|eventbrite)|free entry|entry is free|paid tickets?|tickets? (?:at|for|of|priced at) (?:₹|rs\\.?\\s?)?\\d[\\d,]*|invite[- ]only|by invitation(?: only)?)", "other", "registration!", (m) => `Registration: ${m}`),
+  P("\\b(?:no sponsors?|sponsors? (?:are |is )?(?:already )?(?:confirmed|on board|finali[sz]ed|locked)|(?:\\d+|two|three|four|five) sponsors? (?:are |is )?(?:confirmed|on board))\\b", "other", "sponsors!", (m) => `Sponsors: ${m}`),
+  P("\\b(?:pure veg(?:etarian)?|veg and non[- ]veg|non[- ]veg(?:etarian)?|jain food|buffet|high tea|live counters?|thali|packed (?:meals?|food|lunch)|(?:meal|food) boxes|no food)\\b", "other", "food!", (m) => `Food: ${m}`),
+  P("\\b(?:venue (?:is )?(?:already )?(?:booked|fixed|confirmed|finali[sz]ed)|(?:at|in) (?:a |the |our )?[\\p{L}' ]{2,30}?(?:hotel|banquet(?: hall)?|resort|club ?house|lawns?|auditorium|convention (?:centre|center)|campus|farmhouse|community hall))\\b", "other", "venue!", (m) => `Venue: ${m}`),
   // definition of done
   P("\\b(?:done means|done =|finished means|complete means)[^.\\n]{3,90}", "constraint", "done", (m) => cap(m.replace(/^(done means|done =|finished means|complete means)\s*/i, ""))),
   // deadline
