@@ -74,6 +74,8 @@ const PATTERNS: Pattern[] = [
   P("\\b(?:within|in)\\s+(?:\\d+|a|one|two|three|four)\\s+(?:days?|weeks?|months?)\\b", "deadline", "deadline|date", (m) => `Deadline: ${m}`),
   // spoken dates (voice notes): "before the fifteenth of January"
   P(`\\b(?:by|before|on|till|until)\\s+(?:the\\s+)?${ORDINAL}\\s+(?:of\\s+)?${MONTH}\\b`, "deadline", "deadline|date", (m) => `Deadline: ${m}`),
+  // Hindi: "15 जनवरी तक", "15 जनवरी से पहले", "दिवाली से पहले" (Devanagari has no \b, so no word boundaries here)
+  P("[०-९\\d]{1,2}\\s*(?:जनवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर)\\s*(?:तक|से पहले)|दिवाली से पहले", "deadline", "deadline|date", (m) => `Deadline: ${m}`),
   // spoken amounts: "twenty five thousand rupees"
   P(`(?:\\bbudget (?:is |of |around )?)?\\b(?:${NUMWORD}[ -]){0,3}(?:hundred|thousand|lakh|lakhs)(?:[ -]${NUMWORD}){0,3}\\s+(?:rupees|rs)\\b`, "budget", "budget", (m) => `Budget: ${m.replace(/^budget\s+(is|of|around)?\s*/i, "")}`),
   // booking-style features

@@ -1,12 +1,13 @@
 "use client";
 
-import { Check, Copy, FileAudio, Loader2, Mail, Mic, Plus, Send, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Check, Copy, FileAudio, Languages, Link2, Loader2, Mail, Mic, Plus, Send, ShieldCheck, Sparkles, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { questionsForEmail, questionsForWhatsApp } from "@/lib/format";
 import { messageOffsets, readiness, type Msg, type Project } from "@/lib/project";
 import type { ScopeAsk, ScopeResult } from "@/lib/scope";
 import type { Conflict, ReviewItem } from "@/lib/types";
 import { timeAtOffset } from "@/lib/voice";
+import { langName } from "@/lib/languages";
 import { Btn, KIND, timeAgo, type Kind } from "./ui";
 
 export interface ConversationProps {
@@ -17,7 +18,9 @@ export interface ConversationProps {
   busy: string | null;
   onAddClient: (text: string) => void;
   onAddVoice: (file: File) => void;
-  onSendQuestions: (channel: "whatsapp" | "email" | "copy") => void;
+  onSendQuestions: (channel: "link" | "whatsapp" | "email" | "copy") => void;
+  /** send the brief through the answer link for the client to approve */
+  onAskApproval: () => void;
   onEditQuestion: (id: string, text: string) => void;
   onRemoveQuestion: (id: string) => void;
   onAddQuestion: (text: string) => void;
@@ -38,9 +41,13 @@ function NextStep({
   showOptional,
   onToggleOptional,
   onSendBrief,
+  onAskApproval,
   onAgree,
+  approvedBy,
 }: {
   stage: "ask" | "waiting" | "ready" | "agreed";
+  onAskApproval: () => void;
+  approvedBy?: Project["approvedBy"];
   openCount: number;
   optionalCount: number;
   showOptional: boolean;
@@ -63,15 +70,18 @@ function NextStep({
       <div className={`${box} bg-mint-50 ring-mint-200`}>
         <p className="text-[11px] font-bold uppercase tracking-wide text-mint-800">Next step</p>
         <p className="mt-0.5 text-sm font-semibold">
-          The brief is ready to quote. Send it to the client to confirm, then mark it as agreed.
+          The brief is ready to quote. Send it to the client to approve.
         </p>
         <p className="mt-0.5 text-xs text-ink-600">
-          Confirming in writing is what protects you later.
+          They check each line in their own language and tap &ldquo;This is right&rdquo;, or mark what to change. Their approval is what protects you later.
           {openCount > 0 && ` ${openCount} small detail${openCount > 1 ? "s are" : " is"} still open; they can be settled while you work.`}
         </p>
         <div className="mt-2.5 flex flex-wrap gap-2">
-          <Btn variant="whatsapp" onClick={() => onSendBrief("whatsapp")}>
-            <Send className="size-4" /> Send brief on WhatsApp
+          <Btn variant="whatsapp" onClick={onAskApproval}>
+            <Link2 className="size-4" /> Ask client to approve
+          </Btn>
+          <Btn onClick={() => onSendBrief("whatsapp")} title="The brief as a plain WhatsApp message">
+            <Send className="size-4" /> Send as text
           </Btn>
           <Btn onClick={() => onSendBrief("copy")}>
             <Copy className="size-4" /> Copy
@@ -90,7 +100,11 @@ function NextStep({
   return (
     <div className={`${box} bg-ink-900 text-white ring-ink-900`}>
       <p className="text-[11px] font-bold uppercase tracking-wide text-white/60">You&apos;re set</p>
-      <p className="mt-0.5 text-sm font-semibold">The brief is agreed. Go build it.</p>
+      <p className="mt-0.5 text-sm font-semibold">
+        {approvedBy
+          ? `The client approved the brief on ${new Date(approvedBy.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}. Go build it.`
+          : "The brief is agreed. Go build it."}
+      </p>
       <p className="mt-0.5 text-xs text-white/75">
         Come back when the client messages again: paste it below and Scope Shield tells you if it&apos;s already agreed, a change, or new work you can charge for.
       </p>
@@ -196,6 +210,11 @@ function ClientBubble({
               <ShieldCheck className="size-3" /> After agreement
             </span>
           )}
+          {msg.via === "link" && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-wa-100 px-1.5 py-px text-[10px] text-wa-700">
+              <Link2 className="size-3" /> Answer link{msg.lang && msg.lang !== "en-IN" ? ` · ${langName(msg.lang)}` : ""}
+            </span>
+          )}
         </div>
         {msg.voice && (
           <div className="mb-2 flex items-center gap-2">
@@ -243,6 +262,14 @@ function ClientBubble({
               ),
             )}
           </p>
+        )}
+        {msg.english && (
+          <div className="mt-2 border-t border-ink-100 pt-2">
+            <p className="mb-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500">
+              <Languages className="size-3.5" /> In English (translation; quotes are checked against the original)
+            </p>
+            <p className="whitespace-pre-wrap text-sm leading-6 text-ink-700">{msg.english}</p>
+          </div>
         )}
       </div>
 
@@ -315,7 +342,7 @@ function MeBubble({ msg }: { msg: Msg }) {
         {msg.kind === "questions" ? "Questions sent" : "You"} · {timeAgo(msg.at)}
         <Check className="size-3.5" strokeWidth={3} />
       </div>
-      <p className="whitespace-pre-wrap text-sm leading-6 text-ink-900">{msg.text}</p>
+      <p className="whitespace-pre-wrap break-words text-sm leading-6 text-ink-900">{msg.text.replace(/https?:\/\/\S+\/answer#\S+/g, "🔗 answer link")}</p>
     </div>
   );
 }
@@ -360,7 +387,10 @@ export default function Conversation(props: ConversationProps) {
         />
         {agreed ? (
           <span className="inline-flex items-center gap-1 rounded-full bg-ink-900 px-2.5 py-1 text-[11px] font-semibold text-white">
-            <ShieldCheck className="size-3.5" /> Agreed · Scope Shield on
+            <ShieldCheck className="size-3.5" />{" "}
+            {project.approvedBy
+              ? `Approved by client · ${new Date(project.approvedBy.at).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`
+              : "Agreed · Scope Shield on"}
           </span>
         ) : (
           <span className="rounded-full bg-ink-100 px-2.5 py-1 text-[11px] font-semibold text-ink-700">Gathering details</span>
@@ -399,7 +429,9 @@ export default function Conversation(props: ConversationProps) {
             showOptional={showOptional}
             onToggleOptional={() => setShowOptional((v) => !v)}
             onSendBrief={props.onSendBrief}
+            onAskApproval={props.onAskApproval}
             onAgree={props.onAgree}
+            approvedBy={project.approvedBy}
           />
         )}
 
@@ -459,9 +491,18 @@ export default function Conversation(props: ConversationProps) {
                 <Plus className="size-4" />
               </button>
             </form>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Btn variant="whatsapp" onClick={() => props.onSendQuestions("whatsapp")} title={questionsForWhatsApp(project.questions)}>
-                <Send className="size-4" /> Ask on WhatsApp
+            <div className="mt-3 rounded-xl bg-wa-50 p-2.5 ring-1 ring-wa-600/20">
+              <Btn variant="whatsapp" onClick={() => props.onSendQuestions("link")}>
+                <Link2 className="size-4" /> Send answer link
+              </Btn>
+              <p className="mt-1.5 text-xs text-ink-600">
+                The client answers on their phone, one question at a time, in Hindi, Gujarati or 9 other languages. They tap an option or speak. Their answers come straight back into this project.
+              </p>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <span className="text-xs text-ink-500">Or send as text:</span>
+              <Btn onClick={() => props.onSendQuestions("whatsapp")} title={questionsForWhatsApp(project.questions)}>
+                <Send className="size-4" /> WhatsApp
               </Btn>
               <Btn onClick={() => props.onSendQuestions("email")} title={questionsForEmail(project.questions, project.review?.projectTypeLabel ?? "project")}>
                 <Mail className="size-4" /> Email

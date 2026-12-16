@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Check, CheckCircle2, CircleDashed, Copy, Globe, HelpCircle, Loader2, Lock, Plus, RotateCcw, ShieldCheck, X } from "lucide-react";
+import { BookOpen, Check, CheckCircle2, CircleDashed, Copy, Globe, HelpCircle, Link2, Loader2, Lock, Plus, RotateCcw, ShieldCheck, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { buildBrief } from "@/lib/brief";
 import { checklistOf } from "@/lib/checklist";
@@ -28,6 +28,8 @@ export interface BriefPanelProps {
   onAddQuestion: (text: string, options: string[]) => void;
   onAgree: () => void;
   onReopen: () => void;
+  /** send the brief through the answer link for the client to approve */
+  onAskApproval: () => void;
   onCopy: (text: string, what: string) => void;
 }
 
@@ -183,7 +185,10 @@ export default function BriefPanel(props: BriefPanelProps) {
               <span className="ml-2 text-sm font-semibold text-ink-600">decisions confirmed</span>
             </p>
             <p className={`mt-0.5 text-sm font-semibold ${r.ready ? "text-mint-700" : "text-ink-600"}`}>
-              {agreed ? "Agreed with the client · Scope Shield is on" : r.ready ? "Ready to quote · next: send it to the client to confirm" : `Still open: ${r.blockingOpen.slice(0, 3).join(", ")}${r.blockingOpen.length > 3 ? "…" : ""}`}
+              {project.approvedBy
+                ? `Approved by the client on ${new Date(project.approvedBy.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · Scope Shield is on`
+                : agreed
+                  ? "Agreed with the client · Scope Shield is on" : r.ready ? "Ready to quote · next: send it to the client to confirm" : `Still open: ${r.blockingOpen.slice(0, 3).join(", ")}${r.blockingOpen.length > 3 ? "…" : ""}`}
             </p>
           </div>
           {r.ready && !agreed && <CheckCircle2 className="size-8 text-mint-600" aria-hidden />}
@@ -447,9 +452,18 @@ export default function BriefPanel(props: BriefPanelProps) {
             <RotateCcw className="size-4" /> Reopen
           </Btn>
         ) : (
-          <Btn variant={r.ready ? "primary" : "ghost"} onClick={props.onAgree} title="Lock this brief; later messages get checked by Scope Shield">
-            {r.ready ? <ShieldCheck className="size-4" /> : <Lock className="size-4" />} Mark as agreed
-          </Btn>
+          <>
+            <Btn
+              variant={r.ready ? "whatsapp" : "ghost"}
+              onClick={props.onAskApproval}
+              title="The client checks each line in their language and approves it, or marks what to change. Open decisions are listed under 'Still to decide'."
+            >
+              <Link2 className="size-4" /> Ask client to approve
+            </Btn>
+            <Btn onClick={props.onAgree} title="Lock this brief; later messages get checked by Scope Shield">
+              {r.ready ? <ShieldCheck className="size-4" /> : <Lock className="size-4" />} Mark as agreed
+            </Btn>
+          </>
         )}
       </div>
     </section>

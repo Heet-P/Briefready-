@@ -57,14 +57,19 @@ export interface Transcript {
  * Transcribes a voice note of any length: decode in the browser, split into 25 s
  * WAV chunks, send each to /api/transcribe, then stitch text and word timings.
  */
-export async function transcribe(file: Blob, onProgress?: (done: number, total: number) => void): Promise<Transcript> {
+export async function transcribe(
+  file: Blob,
+  onProgress?: (done: number, total: number) => void,
+  /** "transcribe" keeps the speaker's own script (the client answer page); default is Roman-script Hinglish */
+  mode: "translit" | "transcribe" = "translit",
+): Promise<Transcript> {
   let samples: Float32Array;
   try {
     samples = await toMono16k(file);
   } catch {
     // Some browsers (e.g. Safari on older iPhones) can't decode WhatsApp's .opus.
     // Send the file as it is: Sarvam reads OGG/OPUS itself (up to 30 s per request).
-    return transcribeRaw(file, onProgress);
+    return transcribeRaw(file, onProgress, mode);
   }
   const seconds = samples.length / RATE;
   if (seconds > 600) throw new Error("Voice notes up to 10 minutes, please.");
@@ -77,6 +82,7 @@ export async function transcribe(file: Blob, onProgress?: (done: number, total: 
     const chunk = samples.subarray(i * per, Math.min((i + 1) * per, samples.length));
     const form = new FormData();
     form.append("file", encodeWav(chunk, RATE), `chunk-${i}.wav`);
+    form.append("mode", mode);
     const res = await fetch("/api/transcribe", { method: "POST", body: form });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "Couldn't transcribe the voice note.");
@@ -91,11 +97,12 @@ export async function transcribe(file: Blob, onProgress?: (done: number, total: 
   return { text, words, seconds };
 }
 
-async function transcribeRaw(file: Blob, onProgress?: (done: number, total: number) => void): Promise<Transcript> {
+async function transcribeRaw(file: Blob, onProgress: ((done: number, total: number) => void) | undefined, mode: string): Promise<Transcript> {
   if (file.size > 4 * 1024 * 1024) throw new Error("This browser can't split long voice notes. Try one under 30 seconds, or use Chrome.");
   onProgress?.(0, 1);
   const form = new FormData();
   form.append("file", file, (file as File).name || "voice-note.ogg");
+  form.append("mode", mode);
   const res = await fetch("/api/transcribe", { method: "POST", body: form });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error ? `${data.error} On this browser, voice notes must be under 30 seconds.` : "Couldn't transcribe the voice note.");

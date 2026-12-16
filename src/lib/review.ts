@@ -38,6 +38,41 @@ function labelled(maskedMessages: string[]): string {
 
 const AiAnswers = z.object({ points: z.array(AiPoint) });
 
+/** An option the client tapped on the answer link. Its quote ("Client chose (b): 5 pages") is in the reply text. */
+export interface Picked {
+  slot: string;
+  quote: string;
+  statement: string;
+}
+
+/**
+ * A tapped option already says which decision it answers. Any other point that reuses its words
+ * for a different decision is dropped (e.g. the model reading "Client chose (b): Within 1 month" as a budget).
+ */
+export function lockPicked(points: AiReviewT["points"], picked: Picked[] = []): AiReviewT["points"] {
+  if (!picked.length) return points;
+  return points.filter((p) => {
+    const q = p.quote.trim().toLowerCase();
+    if (!q || p.slot === "none") return true;
+    const owner = picked.find((k) => {
+      const kq = k.quote.toLowerCase();
+      return kq.includes(q) || q.includes(kq);
+    });
+    return !owner || owner.slot === p.slot;
+  });
+}
+
+const pickedPoints = (picked: Picked[] = []): AiReviewT["points"] =>
+  picked.map((p) => ({
+    label: "confirmed",
+    category: "other",
+    statement: p.statement,
+    quote: p.quote,
+    slot: p.slot,
+    reason: "",
+    readings: [],
+  }));
+
 /** Second, focused pass: what does the latest reply settle? Failures are ignored. */
 async function answersFromReply(checklist: Checklist, reply: string, asked: string[]): Promise<AiReviewT["points"]> {
   try {
@@ -59,7 +94,14 @@ async function answersFromReply(checklist: Checklist, reply: string, asked: stri
  */
 export async function review(
   input: string | string[],
-  opts: { useAI?: boolean; asked?: string[]; /** chosen by the freelancer; otherwise the AI picks a built-in one */ checklist?: Checklist } = {},
+  opts: {
+    useAI?: boolean;
+    asked?: string[];
+    /** chosen by the freelancer; otherwise the AI picks a built-in one */
+    checklist?: Checklist;
+    /** options the client tapped on the answer link; still quote-checked like any point */
+    picked?: Picked[];
+  } = {},
 ): Promise<Review> {
   const startedAt = Date.now();
   const messages = (Array.isArray(input) ? input : [input]).map((m) => m.trim()).filter(Boolean);
@@ -77,6 +119,7 @@ export async function review(
   const useAI = opts.useAI ?? true;
   const chosen = opts.checklist;
   const base = { text, masked, startedAt, messageCount: kept.length };
+  const withPicked = (o: AiReviewT): AiReviewT => ({ ...o, points: lockPicked([...o.points, ...pickedPoints(opts.picked)], opts.picked) });
 
   if (useAI && aiAvailable()) {
     try {
@@ -105,13 +148,14 @@ export async function review(
       const ruled = rulesExtract(masked, chosen ?? out.projectType).points.filter(
         (p) => p.slot !== "none" && !vagueByAi.some((v) => v.includes(p.quote.toLowerCase()) || p.quote.toLowerCase().includes(v)),
       );
-      out.points.push(...ruled);
+      out.points.push(...ruled, ...pickedPoints(opts.picked));
+      out.points = lockPicked(out.points, opts.picked);
       return { ...assemble({ ...base, out, mode: "ai", checklist: chosen }), model: PROVIDER_LABEL[provider] };
     } catch (e) {
       console.error("[review] AI failed, using rule-based review:", e instanceof Error ? e.message : e);
       return assemble({
         ...base,
-        out: rulesExtract(masked, chosen),
+        out: withPicked(rulesExtract(masked, chosen)),
         checklist: chosen,
         mode: "rules",
         notice: "The AI didn't respond in time, so this is a rule-based review. It's more limited, but every quote is still checked.",
@@ -120,7 +164,7 @@ export async function review(
   }
   return assemble({
     ...base,
-    out: rulesExtract(masked, chosen),
+    out: withPicked(rulesExtract(masked, chosen)),
     checklist: chosen,
     mode: "rules",
     notice: useAI ? "AI is not configured on this server, so this is a rule-based review." : undefined,

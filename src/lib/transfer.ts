@@ -39,6 +39,16 @@ async function pipe(data: Uint8Array, stream: CompressionStream | DecompressionS
   return new Uint8Array(await res.arrayBuffer());
 }
 
+/** Any JSON -> deflate-raw -> base64url, for a link's #fragment. */
+export async function packJson(value: unknown): Promise<string> {
+  return toB64Url(await pipe(new TextEncoder().encode(JSON.stringify(value)), new CompressionStream("deflate-raw")));
+}
+
+export async function unpackJson<T>(code: string): Promise<T> {
+  const bytes = await pipe(fromB64Url(code.trim()), new DecompressionStream("deflate-raw"));
+  return JSON.parse(new TextDecoder().decode(bytes)) as T;
+}
+
 export async function packProject(p: Project): Promise<string> {
   const packed: Packed = {
     v: 1,

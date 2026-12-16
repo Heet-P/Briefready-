@@ -172,6 +172,21 @@ describe("rough times and runaway quotes", () => {
     expect(r.items.find((i) => i.quote === "late January")?.reason).toBe("A rough time, not a date.");
   });
 
+  it("a month alone ('date in Dec', 'next month') is not a date, but 'next Friday' can be", () => {
+    const check = (text: string, quote: string) => {
+      const o: AiReviewT = {
+        projectType: "events",
+        points: [{ label: "confirmed", category: "deadline", statement: quote, quote, slot: "date", reason: "", readings: [] }],
+        conflicts: [],
+        questions: [],
+      };
+      return assemble({ text, masked: text, out: o, mode: "ai" }).items.find((i) => i.quote === quote)?.label;
+    };
+    expect(check("60 guests, date in Dec, budget 20k.", "date in Dec")).toBe("unclear");
+    expect(check("15 guests, date next month, budget 2.5 lakhs.", "date next month")).toBe("unclear");
+    expect(check("We are in decent shape, event on 4 March.", "event on 4 March")).toBe("confirmed");
+  });
+
   it("drops a quote the model repeated into a paragraph", () => {
     expect(r.items.some((i) => (i.statement ?? "").includes("mostly members"))).toBe(false);
   });

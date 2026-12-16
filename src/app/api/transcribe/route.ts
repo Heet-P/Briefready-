@@ -25,7 +25,9 @@ export async function POST(request: Request) {
   const out = new FormData();
   out.append("file", file, (file as File).name || "voice.wav");
   out.append("model", "saaras:v4");
-  out.append("mode", "translit");
+  // "translit": Hinglish in Roman script (freelancer's voice notes). "transcribe": the client's own
+  // script, used by the answer page so the quote stays in the words the client spoke.
+  out.append("mode", form.get("mode") === "transcribe" ? "transcribe" : "translit");
   out.append("timestamp_granularity", "word");
 
   const controller = new AbortController();

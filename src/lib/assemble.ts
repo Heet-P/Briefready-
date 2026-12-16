@@ -10,7 +10,8 @@ const HAS_NUMBER =
   /\d|[०-९]|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|fifty|hundred|thousand|lakh|crore|k|sau|hazaa?r)\b|हज़ार|हजार|लाख|करोड़|सौ/i;
 const HAS_DATE =
   /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|today|next (?:week|month)|end of|diwali|holi|eid|christmas|new year)\b|agle (?:hafte|mahine)|kal\b|जनवरी|फ़?फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितम्?ंबर|सितम्बर|अक्[टत]ूबर|नवम्?ंबर|नवम्बर|दिसम्?ंबर|दिसम्बर|कल|परसों|अगले (?:हफ़?्ते|महीने)|दिवाली|होली/i;
-const ROUGH_TIME = /(?<![\p{L}])(?:sometime|some time|(?:late|early|mid)[- ](?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)(?![\p{L}])/iu;
+const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+const ROUGH_TIME = new RegExp(`(?<![\\p{L}])(?:sometime|some time|next month|this month|next year|(?:late|early|mid|in|around|during)[- ]${MONTH})(?![\\p{L}])`, "iu");
 /** Words that must appear before a point can settle a decision of this kind. */
 const KIND_GUARD: Partial<Record<DecisionKind, { re: RegExp[]; reason: string }>> = {
   date: { re: [HAS_NUMBER, HAS_DATE], reason: "No date given." },
@@ -226,6 +227,18 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
   for (const raw of out.questions) {
     // repair a common model slip: question text placed in options, question left empty
     let q = !raw.question.trim() && raw.options.length === 1 ? { ...raw, question: raw.options[0], options: [] } : raw;
+    // leaked tool-call markup: ">How many pages?</arg_key><arg_value>["3 to 5", "More than 5"]"
+    if (/<\/?arg_(?:key|value)>/.test(q.question)) {
+      const [head, ...rest] = q.question.split(/<\/?arg_(?:key|value)>/);
+      let opts: string[] = [];
+      try {
+        const v = JSON.parse(rest.join("").trim());
+        if (Array.isArray(v)) opts = v.filter((x): x is string => typeof x === "string");
+      } catch {
+        /* no usable options */
+      }
+      q = { ...q, question: head.replace(/^[\s>]+/, "").trim(), options: q.options.length ? q.options : opts };
+    }
     // priority labels and options written into the question text:
     // "When? (blocking) Options: [This week, Next week]" / "When? (Options: This week, Next week)"
     q = { ...q, question: q.question.replace(/\s*[([]\s*(?:blocking|cost|polish|priority[^)\]]*)\s*[)\]]/gi, "") };
@@ -237,7 +250,7 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     }
     q = { ...q, question: q.question.replace(/^[\s:;,.\-–—)]+/, "").replace(/\s*\(\s*\d\s*[-–to]+\s*\d\s*options?\s*\)/gi, "").trim() };
     if (!q.question.trim()) continue;
-    const slot = normaliseSlot(q.slot, "", slots);
+    const slot = normaliseSlot(q.slot, "", slots) ?? slotFromQuestion(q.question, slots);
     // Closed decisions (a date, an amount…) are done once answered. Open ones (features, purpose,
     // style) usually need specific follow-ups even when something is already confirmed.
     const closed = !!slot && isClosed(slotById.get(slot)!);
@@ -422,6 +435,16 @@ function tidyStatement(statement: string, quote: string, request: string): strin
   const copied = s.replace(/[.!]+$/, "").toLowerCase();
   if (copied.length > quote.length && request.toLowerCase().includes(copied)) return quote;
   return s;
+}
+
+/** A question the model left without a slot: "How many pages…?" belongs to "Pages / sections". */
+function slotFromQuestion(question: string, slots: Slot[]): string | undefined {
+  const words = new Set(question.toLowerCase().match(/[\p{L}]+/gu) ?? []);
+  const hits = slots.filter((s) => {
+    const first = s.label.toLowerCase().match(/[\p{L}]+/u)?.[0] ?? "";
+    return first.length >= 4 && words.has(first);
+  });
+  return hits.length === 1 ? hits[0].id : undefined;
 }
 
 /** Maps a slightly-off slot name from the model ("timeline", "pages_sections") to a real checklist slot. */

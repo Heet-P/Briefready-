@@ -29,6 +29,8 @@ import Conversation from "./Conversation";
 import Home from "./Home";
 import SendToDevice from "./SendToDevice";
 import { unpackProject } from "@/lib/transfer";
+import { findReplyCode, packAsk, replyToMessage, unpackReply, type ReplyLink } from "@/lib/answerlink";
+import type { Picked } from "@/lib/review";
 import { Logo, copyText } from "./ui";
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
@@ -54,6 +56,11 @@ export default function App() {
   const [building, setBuilding] = useState<null | "home" | "project">(null);
   const [homeChecklist, setHomeChecklist] = useState<Checklist | undefined>();
   const loaded = useRef(false);
+  /** latest projects, for callbacks that run after an await */
+  const projectsRef = useRef<Project[]>([]);
+  useEffect(() => {
+    projectsRef.current = projects;
+  }, [projects]);
 
   const active = projects.find((p) => p.id === activeId) ?? null;
   const sample = useMemo(() => SAMPLES.find((s) => s.id === active?.sampleId), [active?.sampleId]);
@@ -70,13 +77,14 @@ export default function App() {
   /* ---------- review loop ---------- */
 
   const runReview = useCallback(
-    async (project: Project, replyMsgId?: string, keepQuestions?: Project["questions"]) => {
+    async (project: Project, replyMsgId?: string, keepQuestions?: Project["questions"], link?: { picked: Picked[]; asked: string[] }) => {
       setBusy(replyMsgId ? "Reading the reply and updating the brief…" : "Reading the message…");
       setError(null);
       try {
         const review = await postJson<Review>("/api/review", {
           messages: briefMessages(project).map((m) => m.text),
-          asked: project.questions.map((q) => q.text),
+          asked: link?.asked ?? project.questions.map((q) => q.text),
+          picked: link?.picked,
           ...checklistBody(project.checklist),
         });
         const before = settledSlots(project.items);
@@ -215,9 +223,94 @@ export default function App() {
     [start, transcribeFile],
   );
 
+  /** Scope Shield: checks a message sent after agreement against what was agreed. */
+  const checkScope = useCallback(
+    async (project: Project, msg: Msg) => {
+      setBusy("Scope Shield is checking this against the agreement…");
+      try {
+        const scope = await postJson<ScopeResult>("/api/scope", {
+          agreedText: combinedText(project),
+          brief: project.agreedBrief ?? "",
+          message: msg.english ?? msg.text,
+        });
+        update(project.id, (p) => ({ ...p, messages: p.messages.map((m) => (m.id === msg.id ? { ...m, scope } : m)) }));
+      } catch (e) {
+        flash(e instanceof Error ? e.message : "Couldn't check that message.");
+      } finally {
+        setBusy(null);
+      }
+    },
+    [update],
+  );
+
+  /** The client's answers from the answer link: a tapped return link, or the WhatsApp message pasted in. */
+  const applyReply = useCallback(
+    async (code: string, list?: Project[]) => {
+      let r: ReplyLink;
+      try {
+        r = await unpackReply(code);
+      } catch (e) {
+        flash(e instanceof Error ? e.message : "Couldn't read those answers.");
+        return;
+      }
+      const p = (list ?? projectsRef.current).find((x) => x.id === r.pid);
+      if (!p) {
+        flash("These answers are for a project that isn't saved in this browser. Open the link on the device you sent the questions from.");
+        return;
+      }
+      setActiveId(p.id);
+      setTab("chat");
+      if (p.messages.some((m) => m.replyAt === r.at)) {
+        flash("These answers are already in the project.");
+        return;
+      }
+      const asked = p.linkQuestions ?? p.questions;
+      const { text, english, picked } = replyToMessage(r, asked);
+      const now = Date.now();
+      let next: Project = p;
+      let msg: Msg | null = null;
+      if (text) {
+        msg = {
+          id: uid("m"),
+          from: "client",
+          kind: p.agreedAt ? "later" : "reply",
+          text,
+          at: now,
+          via: "link",
+          lang: r.lang,
+          english: english || undefined,
+          replyAt: r.at,
+        };
+        next = { ...next, messages: [...next.messages, msg] };
+      }
+      const approved = !!r.approval?.ok;
+      if (approved) {
+        next = {
+          ...next,
+          agreedAt: next.agreedAt ?? now,
+          agreedBrief: next.approvalBrief ?? next.agreedBrief,
+          approvedBy: { at: r.at, lang: r.lang },
+          messages: [...next.messages, { id: uid("m"), from: "client", kind: "note", text: "✅ Approved the brief.", at: now, via: "link", lang: r.lang, replyAt: r.at }],
+        };
+      }
+      update(p.id, () => next);
+      if (approved) flash("The client approved the brief. Scope Shield is on.");
+      else if (r.approval) flash("The client asked for changes to the brief.");
+      if (!msg) return;
+      if (p.agreedAt) await checkScope(next, msg);
+      else await runReview(next, msg.id, undefined, { picked, asked: asked.map((q) => q.text) });
+    },
+    [checkScope, runReview, update],
+  );
+
   const addClient = useCallback(
     async (text: string, voice?: Msg["voice"], audioUrl?: string) => {
       if (!active) return;
+      const code = findReplyCode(text);
+      if (code) {
+        await applyReply(code);
+        return;
+      }
       const msg: Msg = { id: uid("m"), from: "client", kind: active.agreedAt ? "later" : "reply", text, at: Date.now(), voice };
       if (audioUrl) setAudioUrls((a) => ({ ...a, [msg.id]: audioUrl }));
       const next: Project = { ...active, messages: [...active.messages, msg] };
@@ -226,21 +319,9 @@ export default function App() {
         void runReview(next, msg.id);
         return;
       }
-      setBusy("Scope Shield is checking this against the agreement…");
-      try {
-        const scope = await postJson<ScopeResult>("/api/scope", {
-          agreedText: combinedText(active),
-          brief: active.agreedBrief ?? "",
-          message: text,
-        });
-        update(active.id, (p) => ({ ...p, messages: p.messages.map((m) => (m.id === msg.id ? { ...m, scope } : m)) }));
-      } catch (e) {
-        flash(e instanceof Error ? e.message : "Couldn't check that message.");
-      } finally {
-        setBusy(null);
-      }
+      await checkScope(active, msg);
     },
-    [active, runReview, update],
+    [active, applyReply, checkScope, runReview, update],
   );
 
   const addVoice = useCallback(
@@ -268,6 +349,46 @@ export default function App() {
     }
     if (channel === "copy") flash((await copyText(wa)) ? "Questions copied" : "Couldn't copy");
     appendMe("questions", wa);
+  };
+
+  /** One WhatsApp message with a link: the client answers on their phone, in their language. */
+  const sendAnswerLink = async () => {
+    if (!active?.review || !active.questions.length) return;
+    const qs = active.questions;
+    const code = await packAsk({
+      v: 1,
+      k: "ask",
+      pid: active.id,
+      t: active.title,
+      l: active.review.projectTypeLabel,
+      q: qs.map((q) => ({ id: q.id, text: q.text, options: q.options })),
+      at: Date.now(),
+    });
+    const n = qs.length;
+    const text = `Hi! I have ${n} quick question${n > 1 ? "s" : ""} about "${active.title}" before I start. Tap to answer in your language. You can tap an option or answer by voice, it takes 2 minutes:\n${window.location.origin}/answer#${code}`;
+    window.open(whatsappLink(text), "_blank", "noopener");
+    update(active.id, (p) => ({ ...p, linkQuestions: qs, messages: [...p.messages, { id: uid("m"), from: "me", kind: "questions", text, at: Date.now() }] }));
+  };
+
+  /** Sends the brief through the answer link: the client checks each line and approves it, or flags a line. */
+  const askApproval = async () => {
+    if (!active?.review || !briefView) return;
+    const lines: [string, string][] = briefView.fields.filter((f) => f.display).map((f) => [f.label, f.display!]);
+    const code = await packAsk({
+      v: 1,
+      k: "ask",
+      pid: active.id,
+      t: active.title,
+      l: active.review.projectTypeLabel,
+      q: [],
+      b: lines,
+      o: briefView.fields.filter((f) => !f.display).map((f) => f.label),
+      // eslint-disable-next-line react-hooks/purity -- runs on click, not during render
+      at: Date.now(),
+    });
+    const text = `Here's the brief for "${active.title}". Please check each line and tap "Yes, this is right", or mark what needs changing:\n${window.location.origin}/answer#${code}`;
+    window.open(whatsappLink(text), "_blank", "noopener");
+    update(active.id, (p) => ({ ...p, approvalBrief: briefView.exportText(false), messages: [...p.messages, { id: uid("m"), from: "me", kind: "note", text, at: Date.now() }] }));
   };
 
   const sendReply = async (msgId: string, text: string, channel: "whatsapp" | "copy") => {
@@ -321,6 +442,10 @@ export default function App() {
       window.history.replaceState(null, "", "/");
       void importPacked(hash.slice(3));
     }
+    if (hash.startsWith("#r=")) {
+      window.history.replaceState(null, "", "/");
+      void applyReply(hash.slice(3), ps);
+    }
     const params = new URLSearchParams(window.location.search);
     const shared = [params.get("title"), params.get("text"), params.get("url")].filter(Boolean).join("\n").trim();
     if (params.has("shared")) {
@@ -354,6 +479,18 @@ export default function App() {
   useEffect(() => {
     if (loaded.current) saveProjects(projects);
   }, [projects]);
+
+  // A return link opened while BriefReady is already open in this tab only changes the hash.
+  useEffect(() => {
+    const onHash = () => {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#r=")) return;
+      window.history.replaceState(null, "", "/");
+      void applyReply(hash.slice(3));
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [applyReply]);
 
   const selectItem = (id: string) => {
     setSelected((cur) => (cur === id ? null : id));
@@ -454,7 +591,8 @@ export default function App() {
               suggestion={suggestion}
               onAddClient={(t) => void addClient(t)}
               onAddVoice={(f) => void addVoice(f)}
-              onSendQuestions={(c) => void sendQuestions(c)}
+              onSendQuestions={(c) => void (c === "link" ? sendAnswerLink() : sendQuestions(c))}
+              onAskApproval={() => void askApproval()}
               onEditQuestion={(id, text) => update(active.id, (p) => ({ ...p, questions: p.questions.map((q) => (q.id === id ? { ...q, text } : q)) }))}
               onRemoveQuestion={(id) => update(active.id, (p) => ({ ...p, questions: p.questions.filter((q) => q.id !== id) }))}
               onAddQuestion={(text) => update(active.id, (p) => ({ ...p, questions: [...p.questions, { id: uid("q"), text, options: [], priority: "cost" }] }))}
@@ -487,7 +625,8 @@ export default function App() {
                   flash("Added to your questions");
                 }}
                 onAgree={agree}
-                onReopen={() => update(active.id, (p) => ({ ...p, agreedAt: undefined, agreedBrief: undefined }))}
+                onReopen={() => update(active.id, (p) => ({ ...p, agreedAt: undefined, agreedBrief: undefined, approvedBy: undefined }))}
+                onAskApproval={() => void askApproval()}
                 onCopy={async (t, what) => flash((await copyText(t)) ? `${what} copied` : "Couldn't copy")}
               />
             ) : (

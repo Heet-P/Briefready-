@@ -19,6 +19,14 @@ export interface Msg {
   scope?: ScopeResult;
   /** slots this reply settled (for the "what changed" note) */
   settled?: string[];
+  /** came back through the client answer link */
+  via?: "link";
+  /** language the client answered in, e.g. "hi-IN" */
+  lang?: string;
+  /** English translation of the client's own words, shown beside the original */
+  english?: string;
+  /** when the client sent it from the answer page; stops the same reply being added twice */
+  replyAt?: number;
 }
 
 export interface Project {
@@ -40,6 +48,12 @@ export interface Project {
   sampleId?: string;
   /** checklist the freelancer chose; unset = picked from the message */
   checklist?: Checklist;
+  /** questions sent in the last answer link, so the client's answers map back to them */
+  linkQuestions?: Question[];
+  /** brief text sent for the client's approval */
+  approvalBrief?: string;
+  /** the client approved the brief through the answer link */
+  approvedBy?: { at: number; lang: string };
 }
 
 export const STORE_KEY = "briefready:projects:v2";
