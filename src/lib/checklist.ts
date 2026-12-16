@@ -106,7 +106,7 @@ export const CHECKLISTS: Record<BuiltinType, Checklist> = {
       S("rights", "Byline and rights", "Whose name goes on the cover, and who owns the rights?", "cost", "choice", ["Only my name (ghostwritten)", "Co-author credit", "Your name in the acknowledgements"]),
       S("deadline", "Deadline", "When do you need the finished manuscript?", "blocking", "date"),
       S("budget", "Budget", "What budget do you have in mind, per word or for the whole book?", "cost", "amount"),
-      S("done", "Definition of done", "What counts as finished? For example: final edited manuscript, number of revision rounds, ready to send to a publisher.", "blocking", "text", [], { once: true }),
+      S("done", "Definition of done", "What counts as finished, and how many rounds of changes are included?", "blocking", "text", ["First full draft", "Edited manuscript", "Edited and typeset, ready to publish"], { once: true }),
     ],
     vague: [
       { phrase: "engaging", slot: "voice", reason: "Every author wants this. A sample page or a book they like says what it means to them." },
@@ -151,6 +151,7 @@ export const CHECKLISTS: Record<BuiltinType, Checklist> = {
       { phrase: "big crowd", slot: "audience", reason: "Quantity without a number." },
       { phrase: "big event", slot: "audience", reason: "Big in guests, budget or days? Needs numbers." },
       { phrase: "fun", slot: "event_type", reason: "A feeling, not a plan. Ask what should happen during the event." },
+      { phrase: "like last year", slot: "event_type", reason: "Which parts of last year's event: the format, the size, the budget, the venue?" },
       { phrase: "a few sponsors", slot: "sponsors", reason: "How many, and are any confirmed?" },
       { phrase: "some sponsors", slot: "sponsors", reason: "How many, and are any confirmed?" },
       { phrase: "अच्छा खाना", slot: "food", reason: "Doesn't say veg or non-veg, snacks or a full meal, or per-plate cost." },

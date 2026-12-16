@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "eval": "vitest run --config vitest.eval.config.mts",
+    "eval": "vitest run --config vitest.eval.config.mts eval/run-eval.test.ts",
+    "eval:packs": "vitest run --config vitest.eval.config.mts eval/packs.test.ts",
     "smoke": "node e2e/smoke.mjs"
   },
   "dependencies": {

@@ -107,6 +107,15 @@ export function bookBlueprint(b: BriefExport & { title: string; date: string }):
   const chapters = words ? Math.min(30, Math.max(6, Math.round(words / 3500))) : null;
   const out: string[] = [];
   out.push(`# Book blueprint: ${b.title}`, "", `_From the client's own words, checked by BriefReady · ${b.date}. Anything marked "To be confirmed" still needs an answer._`, "");
+  const known = (slot: string) => get(slot)?.display;
+  out.push(
+    "## Concept",
+    "",
+    [known("genre") ? `A ${known("genre")}` : "A book (genre to be confirmed)", known("reader") ? `for ${known("reader")}` : "for a reader still to be named", words ? `of about ${words.toLocaleString("en-IN")} words` : ""]
+      .filter(Boolean)
+      .join(" ") + ".",
+    "",
+  );
   out.push("## The book", "", "| | |", "|---|---|");
   for (const f of b.fields) out.push(`| **${f.label}** | ${(f.display ?? "_To be confirmed_").replace(/\|/g, "/")} |`);
   out.push("", "## Chapter plan", "", `Status: ${val("outline")}`);

@@ -248,3 +248,18 @@ describe("taste decisions and references", () => {
     expect(v?.label).toBe("unclear");
   });
 });
+
+describe("the promised hackathon example", () => {
+  it("'a hackathon like last year's, around 200 students, sometime in Feb' becomes a brief with clear questions", () => {
+    const t = "We want a hackathon like last year's, around 200 students, sometime in Feb.";
+    const r = rules(t, "events");
+    const s = settled(r);
+    expect(s.has("event_type")).toBe(true);
+    expect(s.has("audience")).toBe(true);
+    expect(s.has("date")).toBe(false);
+    const unclear = unclearQuotes(r);
+    expect(unclear).toContain("like last year");
+    expect(unclear.some((q) => /sometime/.test(q ?? ""))).toBe(true);
+    expect(r.questions.some((q) => q.slot === "date")).toBe(true);
+  });
+});
