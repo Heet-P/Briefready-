@@ -27,7 +27,7 @@ const handler = createMcpHandler(
       },
       async ({ messages }) => {
         const r = await review(messages);
-        const b = buildBrief(r.items, r.projectType);
+        const b = buildBrief(r.items, r.checklist ?? r.projectType);
         const brief = briefToText(
           {
             projectLabel: r.projectTypeLabel,

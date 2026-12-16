@@ -1,4 +1,4 @@
-import { CHECKLISTS } from "./checklist";
+import { checklistOf } from "./checklist";
 import type { ScopeResult } from "./scope";
 import type { Conflict, Question, Review, ReviewItem } from "./types";
 
@@ -82,7 +82,7 @@ export function settledSlots(items: ReviewItem[]): Set<string> {
 /** Ready to quote = every decision that blocks the start is settled. */
 export function readiness(p: Project) {
   if (!p.review) return { settled: 0, total: 0, ready: false, blockingOpen: [] as string[] };
-  const slots = CHECKLISTS[p.review.projectType].slots;
+  const slots = checklistOf(p.review).slots;
   const done = settledSlots(p.items);
   for (const [slot, v] of Object.entries(p.briefEdits)) if (v.trim()) done.add(slot);
   const blockingOpen = slots.filter((s) => s.priority === "blocking" && !done.has(s.id)).map((s) => s.label);

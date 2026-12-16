@@ -1,5 +1,5 @@
-import { slotsFor } from "./checklist";
-import type { BriefField, ProjectType, ReviewItem } from "./types";
+import { checklistFor } from "./checklist";
+import type { BriefField, Checklist, ProjectType, ReviewItem } from "./types";
 
 export function stripPrefix(s: string): string {
   return s.replace(/^(Deliverable|Feature|Platform|Page|Deadline|Budget):\s*/i, "").replace(/[\s.;,]+$/, "");
@@ -24,8 +24,8 @@ function distinct(hits: ReviewItem[]): ReviewItem[] {
   return kept.sort((a, b) => (a.span?.start ?? 1e9) - (b.span?.start ?? 1e9));
 }
 
-export function buildBrief(items: ReviewItem[], type: ProjectType) {
-  const slots = slotsFor(type);
+export function buildBrief(items: ReviewItem[], checklist: Checklist | ProjectType) {
+  const slots = (typeof checklist === "string" ? checklistFor(checklist) : checklist).slots;
   const confirmed = items.filter((i) => i.label === "confirmed");
   const brief: BriefField[] = slots.map((s) => {
     const hits = distinct(confirmed.filter((i) => i.slot === s.id));

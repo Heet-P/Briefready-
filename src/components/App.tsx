@@ -17,7 +17,7 @@ import {
   type Msg,
   type Project,
 } from "@/lib/project";
-import { CHECKLISTS } from "@/lib/checklist";
+import { checklistOf } from "@/lib/checklist";
 import { SAMPLES, type Sample } from "@/lib/samples";
 import type { ScopeResult } from "@/lib/scope";
 import type { Label, Review } from "@/lib/types";
@@ -71,7 +71,7 @@ export default function App() {
         const review = await postJson<Review>("/api/review", { messages: briefMessages(project).map((m) => m.text), asked: project.questions.map((q) => q.text) });
         const before = settledSlots(project.items);
         const after = settledSlots(review.items);
-        const labels = Object.fromEntries(CHECKLISTS[review.projectType].slots.map((s) => [s.id, s.label]));
+        const labels = Object.fromEntries(checklistOf(review).slots.map((s) => [s.id, s.label]));
         const newly = [...after].filter((s) => !before.has(s)).map((s) => labels[s]).filter(Boolean);
         update(project.id, (p) => ({
           ...p,

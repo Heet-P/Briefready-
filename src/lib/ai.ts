@@ -3,6 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { SYSTEM_PROMPT, userMessage } from "./prompt";
 import { AiReview, type AiReviewT } from "./schema";
+import type { Checklist } from "./types";
 
 /**
  * AI providers. Sarvam (Indian, strong on Hindi/Hinglish) is the default.
@@ -42,8 +43,8 @@ export async function callJson<S extends z.ZodType>(
   throw new AiError("No AI provider configured.");
 }
 
-export async function aiExtract(maskedText: string): Promise<{ out: AiReviewT; provider: Provider }> {
-  return callJson(AiReview, "brief_review", SYSTEM_PROMPT, userMessage(maskedText));
+export async function aiExtract(maskedText: string, checklist?: Checklist): Promise<{ out: AiReviewT; provider: Provider }> {
+  return callJson(AiReview, "brief_review", SYSTEM_PROMPT, userMessage(maskedText, checklist));
 }
 
 /* ---------------- Sarvam ---------------- */

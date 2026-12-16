@@ -3,7 +3,7 @@
 import { Check, CheckCircle2, CircleDashed, Copy, Globe, HelpCircle, Loader2, Lock, Plus, RotateCcw, ShieldCheck, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { buildBrief } from "@/lib/brief";
-import { CHECKLISTS } from "@/lib/checklist";
+import { checklistOf } from "@/lib/checklist";
 import { briefToText } from "@/lib/format";
 import type { LikeXResult } from "@/lib/likex";
 import { looksLikeReference, readiness, type Project } from "@/lib/project";
@@ -29,7 +29,7 @@ export interface BriefPanelProps {
 export function useBriefView(project: Project) {
   return useMemo(() => {
     if (!project.review) return null;
-    const b = buildBrief(project.items, project.review.projectType);
+    const b = buildBrief(project.items, checklistOf(project.review));
     const fields = b.brief.map((f) => {
       const edit = project.briefEdits[f.slot];
       const display = edit !== undefined ? edit.trim() || null : f.value;
@@ -63,7 +63,7 @@ export default function BriefPanel(props: BriefPanelProps) {
   const view = useBriefView(project);
   const r = readiness(project);
   if (!project.review || !view) return null;
-  const slots = CHECKLISTS[project.review.projectType].slots;
+  const slots = checklistOf(project.review).slots;
   const agreed = !!project.agreedAt;
 
   const unclearBySlot = (slot: string) => project.items.find((i) => i.label === "unclear" && i.slot === slot);

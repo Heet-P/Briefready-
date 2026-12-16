@@ -1,4 +1,4 @@
-import type { Category, Span } from "./types";
+import type { Category, Span, VagueWord } from "./types";
 
 export interface VagueTerm {
   pattern: RegExp;
@@ -11,7 +11,7 @@ export interface VagueTerm {
 }
 
 const T = (src: string, category: Category, slot: string, reason: string, readings?: [string, string], weak = false): VagueTerm => ({
-  pattern: new RegExp(`(?<![\\p{L}\\p{N}])(?:${src})(?![\\p{L}\\p{N}])`, "giu"),
+  pattern: new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${src})(?![\\p{L}\\p{M}\\p{N}])`, "giu"),
   reason,
   category,
   slot,
@@ -48,16 +48,30 @@ export const VAGUE_TERMS: VagueTerm[] = [
   T("similar to|something like|kind of like|in the style of", "design", "design", "Points at a reference without saying which parts to copy.", undefined),
   // Hinglish quality words
   T("badhiya|accha sa|achha sa|mast|ekdum (?:mast|badhiya)|simple sa", "design", "design", "Taste word (Hinglish) with no reference.", undefined),
+  // Hindi (Devanagari)
+  T("जल्दी(?: से)?|जल्द से जल्द|फटाफट|तुरंत", "deadline", "deadline", "No date given. Could mean days or weeks.", ["Within this week", "Within a month"]),
+  T("बढ़िया|बढ़िया|अच्छा सा|अच्छी सी|शानदार|मस्त|सुंदर सा|मॉडर्न", "design", "design", "Taste word with no reference.", undefined),
+  T("कम बजट|सस्ता|सस्ते में|किफायती|ज़्यादा महंगा नहीं|ज्यादा महंगा नहीं", "budget", "budget", "No amount. Two people's 'affordable' can differ 10x.", ["Under ₹10k", "₹30k to ₹50k"]),
 ];
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Vague phrases that belong to one checklist ("page-turner" for books, "good food" for events). */
+export function termsFrom(words: VagueWord[] = []): VagueTerm[] {
+  return words
+    .filter((w) => w.phrase.trim())
+    .map((w) => T(escape(w.phrase.trim()).replace(/\s+/g, "\\s+"), "other", w.slot, w.reason));
+}
 
 export interface VagueHit extends Span {
   text: string;
   term: VagueTerm;
 }
 
-export function findVagueTerms(text: string, opts: { includeWeak?: boolean } = {}): VagueHit[] {
+export function findVagueTerms(text: string, opts: { includeWeak?: boolean; extra?: VagueWord[] } = {}): VagueHit[] {
   const hits: VagueHit[] = [];
-  for (const term of VAGUE_TERMS) {
+  // the checklist's own phrases first: on the same words they win ("engaging" is about voice in a book)
+  for (const term of [...termsFrom(opts.extra), ...VAGUE_TERMS]) {
     if (term.weak && !opts.includeWeak) continue;
     term.pattern.lastIndex = 0;
     let m: RegExpExecArray | null;

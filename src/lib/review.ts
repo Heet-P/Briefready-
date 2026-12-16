@@ -1,12 +1,12 @@
 import { PROVIDER_LABEL, aiAvailable, aiExtract, callJson } from "./ai";
-import { CHECKLISTS } from "./checklist";
-import { ANSWERS_PROMPT } from "./prompt";
+import { checklistFor } from "./checklist";
+import { ANSWERS_PROMPT, slotList } from "./prompt";
 import { AiPoint, type AiReviewT } from "./schema";
 import { z } from "zod";
 import { assemble } from "./assemble";
 import { maskContacts } from "./mask";
 import { rulesExtract } from "./rules";
-import type { Review } from "./types";
+import type { Checklist, Review } from "./types";
 
 export const MAX_INPUT = 8000;
 const AI_TIMEOUT_MS = 40_000;
@@ -39,9 +39,9 @@ function labelled(maskedMessages: string[]): string {
 const AiAnswers = z.object({ points: z.array(AiPoint) });
 
 /** Second, focused pass: what does the latest reply settle? Failures are ignored. */
-async function answersFromReply(out: AiReviewT, reply: string, asked: string[]): Promise<AiReviewT["points"]> {
+async function answersFromReply(checklist: Checklist, reply: string, asked: string[]): Promise<AiReviewT["points"]> {
   try {
-    const slots = CHECKLISTS[out.projectType].slots.map((s) => `${s.id} (${s.label})`).join(", ");
+    const slots = slotList(checklist);
     const askedList = asked.length ? asked.map((q, i) => `${i + 1}. ${q}`).join("\n") : "(not given)";
     const user = `Checklist slot ids: ${slots}\n\nQuestions asked:\n${askedList}\n\n<reply>\n${reply}\n</reply>`;
     const { out: a } = await withTimeout(callJson(AiAnswers, "reply_answers", ANSWERS_PROMPT, user, 1800), 25_000);
@@ -57,7 +57,10 @@ async function answersFromReply(out: AiReviewT, reply: string, asked: string[]):
  * AI proposes, code verifies. If the AI fails, the rule-based review still runs.
  * `input` = the client's messages in order (first request, then replies), or one text.
  */
-export async function review(input: string | string[], opts: { useAI?: boolean; asked?: string[] } = {}): Promise<Review> {
+export async function review(
+  input: string | string[],
+  opts: { useAI?: boolean; asked?: string[]; /** chosen by the freelancer; otherwise the AI picks a built-in one */ checklist?: Checklist } = {},
+): Promise<Review> {
   const startedAt = Date.now();
   const messages = (Array.isArray(input) ? input : [input]).map((m) => m.trim()).filter(Boolean);
   // keep the most recent content if the thread is long
@@ -72,23 +75,24 @@ export async function review(input: string | string[], opts: { useAI?: boolean; 
   const maskedMessages = kept.map((m) => maskContacts(m).masked);
   const masked = maskedMessages.join(SEP); // same length as text, so spans line up
   const useAI = opts.useAI ?? true;
+  const chosen = opts.checklist;
   const base = { text, masked, startedAt, messageCount: kept.length };
 
   if (useAI && aiAvailable()) {
     try {
       const words = masked.split(/\s+/).length;
-      let { out, provider } = await withTimeout(aiExtract(labelled(maskedMessages)), AI_TIMEOUT_MS);
+      let { out, provider } = await withTimeout(aiExtract(labelled(maskedMessages), chosen), AI_TIMEOUT_MS);
       // The model occasionally returns an almost empty answer; one retry fixes it.
       if (out.points.length < 2 && words > 12) {
         try {
-          ({ out, provider } = await withTimeout(aiExtract(labelled(maskedMessages)), AI_TIMEOUT_MS));
+          ({ out, provider } = await withTimeout(aiExtract(labelled(maskedMessages), chosen), AI_TIMEOUT_MS));
         } catch {
           /* keep the first answer */
         }
       }
       if (maskedMessages.length > 1) {
         const reply = maskedMessages[maskedMessages.length - 1];
-        out.points.push(...(await answersFromReply(out, reply, opts.asked ?? [])));
+        out.points.push(...(await answersFromReply(chosen ?? checklistFor(out.projectType), reply, opts.asked ?? [])));
       }
       // Deterministic safety net: dates, amounts, page lists, features, "done means"…
       // Added alongside the AI's points (the AI's may still fail the quote check or a guard);
@@ -98,16 +102,17 @@ export async function review(input: string | string[], opts: { useAI?: boolean; 
       const vagueByAi = out.points
         .filter((p) => p.label === "unclear" && p.quote.trim().split(/\s+/).length <= 8)
         .map((p) => p.quote.toLowerCase());
-      const ruled = rulesExtract(masked, out.projectType).points.filter(
+      const ruled = rulesExtract(masked, chosen ?? out.projectType).points.filter(
         (p) => p.slot !== "none" && !vagueByAi.some((v) => v.includes(p.quote.toLowerCase()) || p.quote.toLowerCase().includes(v)),
       );
       out.points.push(...ruled);
-      return { ...assemble({ ...base, out, mode: "ai" }), model: PROVIDER_LABEL[provider] };
+      return { ...assemble({ ...base, out, mode: "ai", checklist: chosen }), model: PROVIDER_LABEL[provider] };
     } catch (e) {
       console.error("[review] AI failed, using rule-based review:", e instanceof Error ? e.message : e);
       return assemble({
         ...base,
-        out: rulesExtract(masked),
+        out: rulesExtract(masked, chosen),
+        checklist: chosen,
         mode: "rules",
         notice: "The AI didn't respond in time, so this is a rule-based review. It's more limited, but every quote is still checked.",
       });
@@ -115,7 +120,8 @@ export async function review(input: string | string[], opts: { useAI?: boolean; 
   }
   return assemble({
     ...base,
-    out: rulesExtract(masked),
+    out: rulesExtract(masked, chosen),
+    checklist: chosen,
     mode: "rules",
     notice: useAI ? "AI is not configured on this server, so this is a rule-based review." : undefined,
   });

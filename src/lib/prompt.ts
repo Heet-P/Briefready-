@@ -1,5 +1,5 @@
 import { CHECKLISTS } from "./checklist";
-import { PROJECT_TYPES } from "./types";
+import { PROJECT_TYPES, type Checklist, type DecisionKind } from "./types";
 
 const slotGuide = PROJECT_TYPES.map(
   (t) => `- ${t}: ${CHECKLISTS[t].slots.map((s) => `${s.id} (${s.label})`).join(", ")}`,
@@ -35,8 +35,29 @@ Output format: compact JSON on one line, with no indentation and no line breaks.
 Project types and their checklist slot ids:
 ${slotGuide}`;
 
-export const userMessage = (masked: string) =>
-  `<request>\n${masked}\n</request>\n\nReview this request. Reply with compact JSON on a single line: no indentation, no line breaks.`;
+const KIND_HINT: Record<DecisionKind, string> = {
+  date: "settled only by a date",
+  amount: "settled only by an amount",
+  number: "settled only by a number",
+  choice: "one of a few options",
+  list: "a list",
+  text: "free text",
+};
+
+/** Slot list with what kind of answer settles each one. */
+export function slotList(cl: Checklist): string {
+  return cl.slots.map((s) => `${s.id} (${s.label}; ${KIND_HINT[s.kind]})`).join(", ");
+}
+
+/** When the freelancer chose the checklist, the AI must use it instead of picking a type. */
+function checklistNote(cl: Checklist): string {
+  const type = cl.id === "custom" ? "other" : cl.id;
+  const vague = cl.vague?.length ? `\nFor this kind of work these phrases settle nothing and are "unclear": ${cl.vague.map((v) => `"${v.phrase}"`).join(", ")}.` : "";
+  return `\n\nThe freelancer chose the checklist "${cl.label}". Set projectType to "${type}" and use ONLY these slot ids: ${slotList(cl)}.${vague}`;
+}
+
+export const userMessage = (masked: string, cl?: Checklist) =>
+  `<request>\n${masked}\n</request>\n\nReview this request.${cl ? checklistNote(cl) : ""} Reply with compact JSON on a single line: no indentation, no line breaks.`;
 
 /** Focused pass over a client's reply: which open decisions does it settle? */
 export const ANSWERS_PROMPT = `A freelancer asked a client some questions about a project. You get the project's checklist of decisions, the questions that were asked, and the client's REPLY.
