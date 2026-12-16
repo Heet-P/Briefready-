@@ -11,6 +11,10 @@ const HAS_NUMBER =
 const HAS_DATE =
   /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|today|next (?:week|month)|end of|diwali|holi|eid|christmas|new year)\b|agle (?:hafte|mahine)|kal\b|जनवरी|फ़?फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितम्?ंबर|सितम्बर|अक्[टत]ूबर|नवम्?ंबर|नवम्बर|दिसम्?ंबर|दिसम्बर|कल|परसों|अगले (?:हफ़?्ते|महीने)|दिवाली|होली/i;
 const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+/** Strong hedges right before a number. "around 40k" is a normal way to give a budget, so it isn't here. */
+const HEDGE_BEFORE = /(?<![\p{L}])(maybe|may be|perhaps|possibly|probably|not sure,?|shayad|शायद)\s*$/iu;
+/** The same hedge inside the quote, right before a number: "maybe 8 pages". */
+const HEDGE_IN = /(?<![\p{L}])(maybe|may be|perhaps|possibly|probably|shayad|शायद)\s+(?:\S+\s+)?[\d०-९]/iu;
 const ROUGH_TIME = new RegExp(`(?<![\\p{L}])(?:sometime|some time|next month|this month|next year|(?:late|early|mid|in|around|during)[- ]${MONTH})(?![\\p{L}])`, "iu");
 /** Words that must appear before a point can settle a decision of this kind. */
 const KIND_GUARD: Partial<Record<DecisionKind, { re: RegExp[]; reason: string }>> = {
@@ -94,6 +98,15 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     if (label === "confirmed" && guard && !guard.re.some((re) => re.test(quote))) {
       label = "unclear";
       reason = guard.reason;
+    }
+    // "maybe 8 pages": the model quoted only "8 pages", but the client hedged right before it
+    const hedge =
+      label === "confirmed" && HAS_NUMBER.test(quote)
+        ? (text.slice(Math.max(0, span.start - 14), span.start).match(HEDGE_BEFORE) ?? quote.match(HEDGE_IN))
+        : null;
+    if (hedge) {
+      label = "unclear";
+      reason = `The client said "${hedge[1]}": a guess, not a decision.`;
     }
     // "late January", "sometime next month": a rough time is not a date
     if (label === "confirmed" && guard === KIND_GUARD.date && ROUGH_TIME.test(quote) && !/\d|[०-९]/.test(quote)) {
@@ -184,23 +197,34 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
 
   // 3. conflicts: both sides must be real text
   const conflicts: Conflict[] = [];
+  // a quote ends where its message ends
+  const inMessage = (s: Span | null) => {
+    if (!s) return s;
+    const cut = text.slice(s.start, s.end).indexOf(SEP);
+    return cut > 0 ? { ...s, end: s.start + cut } : s;
+  };
   for (const c of out.conflicts) {
-    const a = findQuote(masked, c.quoteA);
-    const b = findQuote(masked, c.quoteB);
+    const a = inMessage(findQuote(masked, c.quoteA));
+    const b = inMessage(findQuote(masked, c.quoteB));
     if (!a || !b || overlaps(a, b)) {
       rejectedQuotes++;
       continue;
     }
+    const qa = text.slice(a.start, a.end);
+    const qb = text.slice(b.start, b.end);
+    const short = (q: string) => (q.split(/\s+/).length > 6 ? `${q.split(/\s+/).slice(0, 6).join(" ")}…` : q);
     conflicts.push({
       id: uid("x"),
-      a: { quote: text.slice(a.start, a.end), span: { start: a.start, end: a.end } },
-      b: { quote: text.slice(b.start, b.end), span: { start: b.start, end: b.end } },
+      a: { quote: qa, span: { start: a.start, end: a.end } },
+      b: { quote: qb, span: { start: b.start, end: b.end } },
       explanation: c.explanation,
-      question: c.question,
+      // the model sometimes leaves the question empty: ask which one
+      question: c.question.trim() || `You said "${short(qa)}" and also "${short(qb)}". Which one should I go with?`,
     });
   }
   // deterministic conflict checks only on a single message: a later reply may already resolve them
   if (mode === "rules" || messageCount <= 1) conflicts.push(...ruleConflicts(text, items, conflicts));
+  else conflicts.push(...hedgedLaterCount(text, items, conflicts));
 
   // 4. checklist -> missing, readiness
   const settled = new Set(items.filter((i) => i.label === "confirmed" && i.slot).map((i) => i.slot!));
@@ -366,6 +390,35 @@ function ruleConflicts(text: string, items: ReviewItem[], existing: Conflict[]):
     }
   }
   return out;
+}
+
+/** How review() joins the client's messages. */
+const SEP = "\n\n";
+
+/**
+ * Across messages, a later page count is usually a change ("make it 8 pages"), which the timeline shows.
+ * A hedged later count ("maybe 8 pages?") after a firm one is a real conflict: ask which one.
+ */
+function hedgedLaterCount(text: string, items: ReviewItem[], existing: Conflict[]): Conflict[] {
+  const counts = [...text.matchAll(/(?<![\p{L}\p{N}])(\d{1,2})[ -](?:pages?|screens?)(?![\p{L}])/giu)];
+  const first = counts[0];
+  const later = counts.find((m) => m[1] !== first?.[1] && text.slice(first.index!, m.index!).includes(SEP));
+  if (!first || !later) return [];
+  const b = { start: later.index!, end: later.index! + later[0].length };
+  const hedged =
+    /(?:maybe|may be|around|about|approx\.?|roughly|or|shayad|lagbhag)\s*$/i.test(text.slice(Math.max(0, b.start - 16), b.start)) ||
+    items.some((i) => i.label === "unclear" && i.span && overlaps(i.span, b));
+  const a = { start: first.index!, end: first.index! + first[0].length };
+  if (!hedged || existing.some((c) => overlaps(c.a.span, a) || overlaps(c.b.span, a) || overlaps(c.a.span, b) || overlaps(c.b.span, b))) return [];
+  return [
+    {
+      id: uid("x"),
+      a: { quote: text.slice(a.start, a.end), span: a },
+      b: { quote: text.slice(b.start, b.end), span: b },
+      explanation: `First "${first[0]}", later "maybe ${later[0]}".`,
+      question: `Is it ${first[0]} or ${later[0]}? Which pages are must-haves?`,
+    },
+  ];
 }
 
 const INJECTION =

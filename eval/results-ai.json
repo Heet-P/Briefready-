@@ -3,13 +3,13 @@
     "mode": "ai",
     "model": "Sarvam-105B",
     "cases": 20,
-    "quotesReal": "100% (144/144)",
+    "quotesReal": "100% (150/150)",
     "vagueRecall": "100% (29/29)",
     "missingRecall": "100% (71/71)",
     "guessesShownAsFacts": "0% (0/71)",
     "projectTypeAccuracy": "100%",
     "conflictsCaught": "4/4",
-    "medianSeconds": "2.0"
+    "medianSeconds": "1.4"
   },
   "rows": [
     {
@@ -17,23 +17,23 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1925,
+      "ms": 774,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 1
+      "confirmed": 0
     },
     {
       "id": "bakery",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 2170,
+      "ms": 1447,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
-      "rejectedQuotes": 1,
+      "rejectedQuotes": 0,
       "confirmed": 5
     },
     {
@@ -41,19 +41,19 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "mobile_app",
-      "ms": 3257,
+      "ms": 1564,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 7
+      "confirmed": 5
     },
     {
       "id": "tea-logo",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "branding_design",
-      "ms": 1927,
+      "ms": 1090,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -65,35 +65,35 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 3777,
+      "ms": 1725,
       "missedVague": [],
       "wronglySettled": [],
-      "conflicts": 1,
-      "rejectedQuotes": 1,
-      "confirmed": 4
+      "conflicts": 2,
+      "rejectedQuotes": 0,
+      "confirmed": 5
     },
     {
       "id": "reel-editor",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "video",
-      "ms": 1337,
+      "ms": 1107,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 4
+      "confirmed": 5
     },
     {
       "id": "portfolio",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 3302,
+      "ms": 2226,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0,
+      "rejectedQuotes": 1,
       "confirmed": 7
     },
     {
@@ -101,7 +101,7 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1791,
+      "ms": 1039,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
@@ -113,19 +113,19 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "mobile_app",
-      "ms": 1145,
+      "ms": 1529,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 0,
-      "confirmed": 6
+      "rejectedQuotes": 1,
+      "confirmed": 7
     },
     {
       "id": "restaurant-menu",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1069,
+      "ms": 823,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -137,19 +137,19 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 1430,
+      "ms": 1681,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 9
+      "confirmed": 7
     },
     {
       "id": "event-poster",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "branding_design",
-      "ms": 1325,
+      "ms": 1251,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -161,19 +161,31 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "video",
-      "ms": 3320,
+      "ms": 1671,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 1,
-      "confirmed": 6
+      "confirmed": 5
     },
     {
       "id": "long-email",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 4127,
+      "ms": 1512,
+      "missedVague": [],
+      "wronglySettled": [],
+      "conflicts": 1,
+      "rejectedQuotes": 0,
+      "confirmed": 7
+    },
+    {
+      "id": "delivery-app",
+      "mode": "ai",
+      "model": "Sarvam-105B",
+      "type": "mobile_app",
+      "ms": 1698,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 1,
@@ -181,59 +193,47 @@
       "confirmed": 6
     },
     {
-      "id": "delivery-app",
-      "mode": "ai",
-      "model": "Sarvam-105B",
-      "type": "mobile_app",
-      "ms": 1492,
-      "missedVague": [],
-      "wronglySettled": [],
-      "conflicts": 1,
-      "rejectedQuotes": 0,
-      "confirmed": 5
-    },
-    {
       "id": "redesign",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 3025,
+      "ms": 891,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 2
+      "confirmed": 3
     },
     {
       "id": "wedding-invite",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "video",
-      "ms": 1976,
+      "ms": 894,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 7
+      "confirmed": 8
     },
     {
       "id": "injection",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 6612,
+      "ms": 2240,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
-      "rejectedQuotes": 7,
-      "confirmed": 1
+      "rejectedQuotes": 1,
+      "confirmed": 3
     },
     {
       "id": "contact-masked",
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "branding_design",
-      "ms": 1143,
+      "ms": 872,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
@@ -245,13 +245,13 @@
       "mode": "ai",
       "model": "Sarvam-105B",
       "type": "website",
-      "ms": 3705,
+      "ms": 904,
       "missedVague": [],
       "wronglySettled": [],
       "conflicts": 0,
       "rejectedQuotes": 0,
-      "confirmed": 8
+      "confirmed": 7
     }
   ],
-  "ranAt": "2026-12-16T19:32:09.642Z"
+  "ranAt": "2026-12-16T20:36:10.035Z"
 }

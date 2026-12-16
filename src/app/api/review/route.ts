@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   }
   const b = body as { text?: unknown; messages?: unknown; asked?: unknown; type?: unknown; checklist?: unknown; picked?: unknown };
   const messages = Array.isArray(b?.messages)
-    ? b.messages.filter((m): m is string => typeof m === "string" && !!m.trim()).slice(0, 20)
+    ? b.messages.filter((m): m is string => typeof m === "string" && !!m.trim()).slice(-40) // the latest messages matter most
     : typeof b?.text === "string" && b.text.trim()
       ? [b.text.trim()]
       : [];

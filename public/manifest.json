@@ -1,7 +1,7 @@
 {
   "name": "BriefReady",
   "short_name": "BriefReady",
-  "description": "Turn vague client messages into clear briefs. Share a WhatsApp message or voice note to review it.",
+  "description": "Turn vague client messages into clear briefs. Share a WhatsApp message, a voice note or a whole exported chat to review it.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -37,6 +37,15 @@
       "url": "url",
       "files": [
         {
+          "name": "chat",
+          "accept": [
+            "text/plain",
+            ".txt",
+            "application/zip",
+            ".zip"
+          ]
+        },
+        {
           "name": "audio",
           "accept": [
             "audio/*",
@@ -46,6 +55,13 @@
             ".mp3",
             ".aac",
             ".wav"
+          ]
+        },
+        {
+          "name": "media",
+          "accept": [
+            "image/*",
+            "video/*"
           ]
         }
       ]

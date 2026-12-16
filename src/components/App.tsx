@@ -10,6 +10,7 @@ import {
   mailLink,
   newProject,
   readiness,
+  titleFrom,
   saveProjects,
   settledSlots,
   uid,
@@ -25,6 +26,10 @@ import type { Checklist, Label, Review } from "@/lib/types";
 import { transcribe } from "@/lib/voice";
 import BriefPanel, { useBriefView } from "./BriefPanel";
 import ChecklistBuilder from "./ChecklistBuilder";
+import ChatImport, { type ChatImportChoice } from "./ChatImport";
+import { dayKey, dayLabel, parseChat, readExport, type ParsedChat } from "@/lib/chatimport";
+import { addToTimeline, chatToMessages, dateConflicts, reviewSteps } from "@/lib/chatproject";
+import type { Transcript } from "@/lib/voice";
 import Conversation from "./Conversation";
 import Home from "./Home";
 import SendToDevice from "./SendToDevice";
@@ -54,6 +59,8 @@ export default function App() {
   const [myChecklists, setMyChecklists] = useState<SavedChecklist[]>([]);
   /** where a new checklist goes once saved: the Home picker, or the open project */
   const [building, setBuilding] = useState<null | "home" | "project">(null);
+  /** a WhatsApp export waiting for "who is the client?" */
+  const [importing, setImporting] = useState<{ chat: ParsedChat; files: Record<string, File>; fileName: string } | null>(null);
   const [homeChecklist, setHomeChecklist] = useState<Checklist | undefined>();
   const loaded = useRef(false);
   /** latest projects, for callbacks that run after an await */
@@ -95,8 +102,12 @@ export default function App() {
           ...p,
           review,
           items: review.items,
-          questions: keepQuestions?.length ? keepQuestions : review.questions,
-          conflicts: review.conflicts,
+          // a conflict between messages from different days names the dates
+          ...(() => {
+            const dated = dateConflicts(review, project.messages);
+            return { questions: keepQuestions?.length ? keepQuestions : dated.questions, conflicts: dated.conflicts };
+          })(),
+          ...(project.imported ? { timeline: addToTimeline(project.timeline ?? [], review, project.messages) } : {}),
           messages: replyMsgId ? p.messages.map((m) => (m.id === replyMsgId ? { ...m, settled: newly } : m)) : p.messages,
         }));
         if (replyMsgId && newly.length) {
@@ -221,6 +232,107 @@ export default function App() {
       if (r) start(r.t.text, undefined, { words: r.t.words, seconds: r.t.seconds, fileName: file.name }, r.url);
     },
     [start, transcribeFile],
+  );
+
+  /** Reads a WhatsApp export (.txt, or .zip with voice notes) and asks who the client is. */
+  const openExport = useCallback(async (file: File, extra: Record<string, File> = {}) => {
+    setError(null);
+    try {
+      const read = await readExport(file);
+      const { text } = read;
+      const files = { ...extra, ...read.files };
+      const chat = parseChat(text);
+      if (chat.messages.length < 2) throw new Error("This doesn't look like a WhatsApp chat export. In WhatsApp, open the chat, tap ⋮ › More › Export chat.");
+      setImporting({ chat, files, fileName: file.name });
+    } catch (e) {
+      const m = e instanceof Error ? e.message : "Couldn't read that file.";
+      setError(m);
+      flash(m);
+    }
+  }, []);
+
+  /**
+   * Imports the chat as a project. The whole chat is reviewed first (this fixes the checklist), then
+   * each earlier day on its own, so every decision gets a dated history: "Budget: 15k (1 Dec) → 20k (8 Dec)".
+   */
+  const runImport = useCallback(
+    async ({ client, startKey }: ChatImportChoice) => {
+      if (!importing) return;
+      const { chat, files } = importing;
+      setImporting(null);
+      setError(null);
+
+      // 1. the client's voice notes in the export
+      const notes = chat.messages.filter((m) => m.sender === client && dayKey(m.at) >= startKey && m.media?.kind === "audio" && m.media.file && files[m.media.file]);
+      const transcripts: Record<string, Transcript> = {};
+      const urls: Record<string, string> = {};
+      for (const [i, m] of notes.entries()) {
+        setBusy(`Listening to voice note ${i + 1} of ${notes.length}…`);
+        const f = files[m.media!.file!];
+        try {
+          transcripts[f.name] = await transcribe(f);
+          urls[f.name] = URL.createObjectURL(f);
+        } catch {
+          /* keep going without this one */
+        }
+      }
+
+      // 2. the project
+      const msgs = chatToMessages(chat, client, startKey, transcripts);
+      const first = msgs.find((m) => m.from === "client");
+      if (!first) {
+        setBusy(null);
+        flash(`No messages from ${client} after that date.`);
+        return;
+      }
+      const p: Project = {
+        ...newProject(first),
+        title: `${titleFrom(first.text)} · ${client}`,
+        messages: msgs,
+        checklist: homeChecklist,
+        imported: { client, from: msgs[0].at, to: msgs[msgs.length - 1].at, format: chat.format },
+        timeline: [],
+      };
+      setAudioUrls((a) => ({ ...a, ...Object.fromEntries(msgs.filter((m) => m.voice?.fileName && urls[m.voice.fileName]).map((m) => [m.id, urls[m.voice!.fileName!]])) }));
+      setProjects((ps) => [p, ...ps]);
+      setActiveId(p.id);
+      setTab("chat");
+      setSelected(null);
+
+      // 3. day by day
+      const steps = reviewSteps(msgs);
+      const call = (i: number, body: object) =>
+        postJson<Review>("/api/review", { messages: steps[i].messages.map((m) => m.text), asked: steps[i].asked, ...body });
+      try {
+        setBusy(`Reading the whole chat (${steps.length} day${steps.length > 1 ? "s" : ""})…`);
+        const last = await call(steps.length - 1, checklistBody(p.checklist));
+        const body = p.checklist ? checklistBody(p.checklist) : { type: last.projectType };
+        const results: (Review | null)[] = new Array(steps.length).fill(null);
+        results[steps.length - 1] = last;
+        let done = 0;
+        const queue = steps.slice(0, -1).map((_, i) => i);
+        const worker = async () => {
+          for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+            setBusy(`Building the decision timeline: ${dayLabel(steps[i].at)} (${++done} of ${steps.length - 1})…`);
+            results[i] = await call(i, body).catch(() => null);
+          }
+        };
+        await Promise.all([worker(), worker(), worker()]);
+        let timeline = p.timeline ?? [];
+        for (const [i, r] of results.entries()) if (r) timeline = addToTimeline(timeline, r, msgs.filter((m) => m.from !== "client" || dayKey(m.at) <= steps[i].day));
+        const dated = dateConflicts(last, msgs);
+        update(p.id, (x) => ({ ...x, review: last, items: last.items, questions: dated.questions, conflicts: dated.conflicts, timeline }));
+        const changed = new Set(timeline.map((t) => t.slot)).size < timeline.length;
+        flash(`Chat imported: ${steps.length} day${steps.length > 1 ? "s" : ""} reviewed${changed ? ", with decisions that changed over time" : ""}.`);
+      } catch (e) {
+        const m = e instanceof Error ? e.message : "Couldn't review the chat.";
+        setError(m);
+        flash(m);
+      } finally {
+        setBusy(null);
+      }
+    },
+    [importing, homeChecklist, update],
   );
 
   /** Scope Shield: checks a message sent after agreement against what was agreed. */
@@ -453,6 +565,26 @@ export default function App() {
       void (async () => {
         try {
           const cache = await caches.open("briefready-share");
+          const chatRes = await cache.match("/shared/chat");
+          if (chatRes) {
+            // an exported chat shared from WhatsApp, with its voice notes
+            const n = Number((await (await cache.match("/shared/chat-audio-count"))?.text()) || 0);
+            const extra: Record<string, File> = {};
+            for (let i = 0; i < n; i++) {
+              const r = await cache.match(`/shared/chat-audio/${i}`);
+              if (!r) continue;
+              const name = r.headers.get("x-name") || `voice-${i}.opus`;
+              extra[name] = new File([await r.blob()], name, { type: r.headers.get("content-type") || "audio/ogg" });
+              await cache.delete(`/shared/chat-audio/${i}`);
+            }
+            const name = chatRes.headers.get("x-name") || "WhatsApp Chat.txt";
+            const chatFile = new File([await chatRes.blob()], name, { type: chatRes.headers.get("content-type") || "text/plain" });
+            await cache.delete("/shared/chat");
+            await cache.delete("/shared/chat-audio-count");
+            await cache.delete("/shared/text");
+            void openExport(chatFile, extra);
+            return;
+          }
           const textRes = await cache.match("/shared/text");
           const audioRes = await cache.match("/shared/audio");
           const sharedText = textRes ? await textRes.text() : "";
@@ -560,6 +692,11 @@ export default function App() {
             error={error}
             onStart={(t, s) => start(t, s)}
             onStartVoice={startVoice}
+            onImportChat={(fs) => {
+              const chat = fs.find((f) => /\.(txt|zip)$/i.test(f.name)) ?? fs[0];
+              const voice = Object.fromEntries(fs.filter((f) => f !== chat).map((f) => [f.name, f]));
+              void openExport(chat, voice);
+            }}
             checklist={homeChecklist}
             myChecklists={myChecklists}
             onChecklist={setHomeChecklist}
@@ -657,6 +794,15 @@ export default function App() {
 
       {sending && active && <SendToDevice project={active} onClose={() => setSending(false)} />}
       {building && <ChecklistBuilder onSave={saveChecklist} onClose={() => setBuilding(null)} />}
+      {importing && (
+        <ChatImport
+          chat={importing.chat}
+          fileName={importing.fileName}
+          voiceFiles={Object.keys(importing.files).length}
+          onImport={(c) => void runImport(c)}
+          onClose={() => setImporting(null)}
+        />
+      )}
 
       {toast && (
         <div className="fixed bottom-20 left-1/2 z-30 -translate-x-1/2 rounded-full bg-ink-900 px-4 py-2 text-sm text-white shadow-lg lg:bottom-6" role="status">

@@ -15,6 +15,7 @@ export default function Home({
   error,
   onStart,
   onStartVoice,
+  onImportChat,
   onOpen,
   onDelete,
   checklist,
@@ -31,12 +32,15 @@ export default function Home({
   error: string | null;
   onStart: (text: string, sample?: Sample) => void;
   onStartVoice: (file: File) => void;
+  /** a WhatsApp "Export chat": the .txt (with its voice notes, if picked too), or a .zip */
+  onImportChat: (files: File[]) => void;
   onOpen: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
   const [text, setText] = useState("");
   const [sample, setSample] = useState<Sample | undefined>();
   const fileRef = useRef<HTMLInputElement>(null);
+  const chatRef = useRef<HTMLInputElement>(null);
 
   const start = () => text.trim() && !busy && onStart(text.trim(), sample?.text === text ? sample : undefined);
 
@@ -88,6 +92,27 @@ export default function Home({
               >
                 <Mic className="size-4" /> Voice note
               </button>
+              <input
+                ref={chatRef}
+                type="file"
+                accept=".txt,.zip,text/plain,application/zip,audio/*,.opus"
+                multiple
+                className="hidden"
+                aria-label="WhatsApp chat export"
+                onChange={(e) => {
+                  const f = [...(e.target.files ?? [])];
+                  if (f.length) onImportChat(f);
+                  e.target.value = "";
+                }}
+              />
+              <button
+                onClick={() => chatRef.current?.click()}
+                disabled={!!busy}
+                title="In WhatsApp: open the chat › ⋮ › More › Export chat. Upload the .txt, or the .zip to include voice notes."
+                className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50 disabled:opacity-50"
+              >
+                <MessageSquareText className="size-4" /> Whole chat
+              </button>
               <button
                 onClick={async () => {
                   try {
@@ -135,6 +160,16 @@ export default function Home({
                 {s.label}
               </button>
             ))}
+            <button
+              onClick={async () => {
+                const res = await fetch("/samples/whatsapp-chat.zip");
+                onImportChat([new File([await res.blob()], "WhatsApp Chat - Priya Mehta.zip", { type: "application/zip" })]);
+              }}
+              disabled={!!busy}
+              className="inline-flex items-center gap-1 rounded-full bg-wa-50 px-2.5 py-1 text-xs font-medium text-wa-700 ring-1 ring-wa-600/30 hover:ring-wa-600 disabled:opacity-50"
+            >
+              <MessageSquareText className="size-3.5" /> 2-week WhatsApp chat (2 voice notes)
+            </button>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import { checklistOf } from "./checklist";
 import type { ScopeResult } from "./scope";
 import type { Checklist, Conflict, Question, Review, ReviewItem } from "./types";
+import type { TimelineEntry } from "./chatproject";
 
 export interface Word {
   text: string;
@@ -54,6 +55,10 @@ export interface Project {
   approvalBrief?: string;
   /** the client approved the brief through the answer link */
   approvedBy?: { at: number; lang: string };
+  /** imported from a WhatsApp chat export */
+  imported?: { client: string; from: number; to: number; format: "android" | "iphone" };
+  /** what each decision was, and when it changed */
+  timeline?: TimelineEntry[];
 }
 
 export const STORE_KEY = "briefready:projects:v2";
@@ -93,7 +98,8 @@ export function titleFrom(text: string): string {
   // a match cut mid-word ("late Janua") loses its last partial word
   const cut = m && /[\p{L}\p{M}]/u.test(t.charAt((m.index ?? 0) + m[0].length)) ? m[0].replace(/\s+\S*$/, "") : m?.[0];
   const base = cut ? cut : t.replace(/^(?:hi|hello|hey|hii+|namaste|namaskar|dear \w+|good (?:morning|evening|afternoon))\b[\s!,.]*(?:sir|ma'?am|bhai|ji)?[\s!,.]*/i, "").split(/[.!?।]/)[0] || t.split(/[.!?]/)[0];
-  const s = base.length > 42 ? base.slice(0, 40).trim() + "…" : base;
+  const trimmed = base.replace(/\s+for (?:it|me|us|that|this)$/i, ""); // "website for it" says no more than "website"
+  const s = trimmed.length > 42 ? trimmed.slice(0, 40).trim() + "…" : trimmed;
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
@@ -102,12 +108,21 @@ export function settledSlots(items: ReviewItem[]): Set<string> {
 }
 
 /** Ready to quote = every decision that blocks the start is settled. */
+const clip = (q: string) => {
+  const w = q.split(/\s+/);
+  return w.length > 4 ? `${w.slice(0, 3).join(" ")}…` : q;
+};
+
 export function readiness(p: Project) {
   if (!p.review) return { settled: 0, total: 0, ready: false, blockingOpen: [] as string[] };
   const slots = checklistOf(p.review).slots;
   const done = settledSlots(p.items);
   for (const [slot, v] of Object.entries(p.briefEdits)) if (v.trim()) done.add(slot);
-  const blockingOpen = slots.filter((s) => s.priority === "blocking" && !done.has(s.id)).map((s) => s.label);
+  // an open conflict ("5 pages" or "maybe 8"?) has to be settled before quoting, like a blocking decision
+  const blockingOpen = [
+    ...slots.filter((s) => s.priority === "blocking" && !done.has(s.id)).map((s) => s.label),
+    ...(p.conflicts ?? []).map((c) => `"${clip(c.a.quote)}" or "${clip(c.b.quote)}"`),
+  ];
   const settled = slots.filter((s) => done.has(s.id)).length;
   return { settled, total: slots.length, ready: blockingOpen.length === 0, blockingOpen };
 }

@@ -38,7 +38,7 @@ try {
   await page.screenshot({ path: `${out}/2-review.png` });
 
   // 2. ask on WhatsApp -> question bubble
-  await page.getByRole("button", { name: "Ask on WhatsApp" }).click();
+  await page.getByRole("button", { name: "WhatsApp", exact: true }).click(); // "Or send as text: WhatsApp"
   await page.getByText("Questions sent").waitFor();
 
   // 3. client reply fills the brief

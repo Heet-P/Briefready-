@@ -8,6 +8,7 @@ import type { ScopeAsk, ScopeResult } from "@/lib/scope";
 import type { Conflict, ReviewItem } from "@/lib/types";
 import { timeAtOffset } from "@/lib/voice";
 import { langName } from "@/lib/languages";
+import { dayLabel } from "@/lib/chatimport";
 import { Btn, KIND, timeAgo, type Kind } from "./ui";
 
 export interface ConversationProps {
@@ -398,7 +399,12 @@ export default function Conversation(props: ConversationProps) {
       </header>
 
       <div className="chat-bg flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-4 sm:px-5">
-        {project.messages.map((m) =>
+        {project.messages.map((m, i) => [
+          project.imported && (i === 0 || dayLabel(project.messages[i - 1].at) !== dayLabel(m.at)) && (
+            <div key={`d-${m.id}`} className="self-center rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink-600 shadow-sm ring-1 ring-ink-100">
+              {new Date(m.at).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}
+            </div>
+          ),
           m.from === "client" ? (
             <ClientBubble
               key={m.id}
@@ -413,7 +419,7 @@ export default function Conversation(props: ConversationProps) {
           ) : (
             <MeBubble key={m.id} msg={m} />
           ),
-        )}
+        ])}
 
         {busy && (
           <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-3 py-1.5 text-sm text-ink-600 ring-1 ring-ink-200" role="status">

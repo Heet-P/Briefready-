@@ -20,7 +20,7 @@ try {
   await p.waitForTimeout(400);
   await p.screenshot({ path: `${out}/02-review.png` });
 
-  await p.getByRole("button", { name: "Ask on WhatsApp" }).click();
+  await p.getByRole("button", { name: "WhatsApp", exact: true }).click();
   await p.getByRole("button", { name: "Use the sample client reply" }).click();
   await p.getByRole("button", { name: "Add client reply" }).click();
   await p.getByText("This reply settled").waitFor({ timeout: 90_000 });

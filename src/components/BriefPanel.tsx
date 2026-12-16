@@ -10,6 +10,9 @@ import { looksLikeReference, readiness, type Project } from "@/lib/project";
 import type { SavedChecklist } from "@/lib/mychecklists";
 import type { Checklist, Label, ReviewItem } from "@/lib/types";
 import ChecklistPicker from "./ChecklistPicker";
+import { dayLabel } from "@/lib/chatimport";
+import type { TimelineEntry } from "@/lib/chatproject";
+import { SINGLE } from "@/lib/brief";
 import { Btn, Chip, KIND } from "./ui";
 
 export interface BriefPanelProps {
@@ -276,6 +279,11 @@ export default function BriefPanel(props: BriefPanelProps) {
                             client: <span className="font-mono">&ldquo;{f.quotes.join("”, “")}&rdquo;</span>
                           </button>
                         )}
+                        <History
+                          entries={(project.timeline ?? []).filter((h) => h.slot === f.slot)}
+                          label={f.label}
+                          single={SINGLE.has(checklistOf(project.review!).slots.find((s) => s.id === f.slot)?.kind ?? "")}
+                        />
                         {!f.display && unc && (
                           <button onClick={() => props.onSelect(unc.id)} className="block px-1.5 text-left text-[11px] text-sun-900 hover:underline">
                             Client said &ldquo;{unc.quote ?? unc.statement}&rdquo;. {unc.reason}
@@ -467,5 +475,27 @@ export default function BriefPanel(props: BriefPanelProps) {
         )}
       </div>
     </section>
+  );
+}
+
+/**
+ * What a decision was over time. One value (a budget): "15k 1 Dec → 20k 8 Dec", and the brief uses the latest.
+ * A list (features): what was added on each day.
+ */
+function History({ entries, label, single }: { entries: TimelineEntry[]; label: string; single: boolean }) {
+  if (!entries.length) return null;
+  const cut = (v: string) => (v.length > 48 ? `${v.slice(0, 46)}…` : v);
+  return (
+    <p className="mt-0.5 flex flex-wrap items-center gap-x-1 gap-y-0.5 px-1.5 text-[11px] text-ink-500" aria-label={`${label}: history`}>
+      {single && entries.length > 1 && <span className="rounded-full bg-sun-200 px-1.5 py-px text-[10px] font-bold text-sun-900">Changed</span>}
+      {!single && entries.length > 1 && <span className="rounded-full bg-ink-100 px-1.5 py-px text-[10px] font-bold text-ink-700">Added over time</span>}
+      {entries.map((h, i) => (
+        <span key={i} className="inline-flex items-center gap-1" title={`“${h.quote}”`}>
+          {i > 0 && <span aria-hidden>{single ? "→" : "+"}</span>}
+          <span className={!single || i === entries.length - 1 ? "font-semibold text-ink-800" : "text-ink-500 line-through decoration-ink-300"}>{cut(h.value)}</span>
+          <span className="text-ink-400">{dayLabel(h.at)}</span>
+        </span>
+      ))}
+    </p>
   );
 }

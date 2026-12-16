@@ -24,11 +24,17 @@ function distinct(hits: ReviewItem[]): ReviewItem[] {
   return kept.sort((a, b) => (a.span?.start ?? 1e9) - (b.span?.start ?? 1e9));
 }
 
+/** Decisions with one value: a later answer replaces an earlier one. */
+export const SINGLE = new Set(["date", "amount", "number", "choice"]);
+
 export function buildBrief(items: ReviewItem[], checklist: Checklist | ProjectType) {
   const slots = (typeof checklist === "string" ? checklistFor(checklist) : checklist).slots;
   const confirmed = items.filter((i) => i.label === "confirmed");
   const brief: BriefField[] = slots.map((s) => {
-    const hits = distinct(confirmed.filter((i) => i.slot === s.id));
+    let hits = distinct(confirmed.filter((i) => i.slot === s.id));
+    // A single-value decision (a date, an amount, a number, one choice): the latest statement wins.
+    // Messages are in time order, so the latest is the one furthest into the text. The history is kept in the timeline.
+    if (hits.length > 1 && SINGLE.has(s.kind)) hits = [hits.reduce((a, b) => ((b.span?.start ?? -1) >= (a.span?.start ?? -1) ? b : a))];
     return {
       slot: s.id,
       label: s.label,
