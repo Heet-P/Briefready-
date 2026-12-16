@@ -2,7 +2,7 @@ import { checklistFor } from "./checklist";
 import type { BriefField, Checklist, ProjectType, ReviewItem } from "./types";
 
 export function stripPrefix(s: string): string {
-  return s.replace(/^(Deliverable|Feature|Platform|Pages?|Deadline|Budget|Genre|Length|Guests|Date|Event|Registration|Sponsors|Food|Venue|Byline):\s*/i, "").replace(/[\s.;,]+$/, "");
+  return s.replace(/^(Deliverable|Feature|Platform|Page|Deadline|Budget|Genre|Length|Guests|Date|Event|Registration|Sponsors|Food|Venue|Byline):\s*/i, "").replace(/[\s.;,]+$/, "");
 }
 
 /**
