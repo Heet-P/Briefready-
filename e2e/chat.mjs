@@ -68,6 +68,12 @@ try {
     if (!dated.length) fail(`${tag}: no conflict question with dates`);
     void brief;
     await page.screenshot({ path: `${out}/chat-${tag}-3-brief.png`, fullPage: tag === "desk" });
+    if (tag === "desk") {
+      // close-up of the decision history, for the docs
+      await page.locator('[aria-label="Budget: history"]').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${out}/chat-desk-4-history.png` });
+    }
     await ctx.close();
   }
 } catch (e) {

@@ -119,7 +119,7 @@ try {
 
   // the freelancer taps the return link
   await me.goto(`${base}/#r=${code}`);
-  opened.set(me, 0);
+  opened.set(me, await me.evaluate(() => window.__opened?.length ?? 0)); // a #r= link doesn't reload the page
   await me.getByText("Answer link · Hindi").first().waitFor({ timeout: 30_000 });
   await me.getByText("Reading the reply and updating the brief…").waitFor({ state: "detached", timeout: 120_000 });
   await me.waitForTimeout(600);
@@ -140,14 +140,18 @@ try {
   if (!approve) throw new Error("no approval link");
   await client.goto(approve);
   opened.set(client, 0);
-  await client.getByRole("button", { name: /हिन्दी/ }).click();
+  await client.getByRole("button", { name: /हिन्दी/ }).click().catch(async (e) => {
+    await client.screenshot({ path: `${out}/answer-error-approve.png` });
+    log(`client page: ${(await client.locator("body").innerText()).slice(0, 300).replace(/\n/g, " | ")}`);
+    throw e;
+  });
   await client.getByTestId("approve").waitFor({ timeout: 60_000 });
   await client.screenshot({ path: `${out}/answer-5-approve-hi.png`, fullPage: true });
   await client.getByTestId("approve").click();
   await client.getByRole("link").filter({ hasText: /WhatsApp/ }).waitFor({ timeout: 60_000 });
   const ok = (await lastOpened(client)).match(/#r=([A-Za-z0-9_-]+)/)?.[1];
   await me.goto(`${base}/#r=${ok}`);
-  opened.set(me, 0);
+  opened.set(me, await me.evaluate(() => window.__opened?.length ?? 0)); // a #r= link doesn't reload the page
   await me.getByText(/Approved by client ·/).first().waitFor({ timeout: 20_000 });
   await me.screenshot({ path: `${out}/answer-6-approved.png` });
   log("brief approved by the client");
