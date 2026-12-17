@@ -80,8 +80,6 @@ export interface ReviewItem {
   readings?: string[];
   source: "ai" | "rules" | "checklist" | "user";
   matchMethod?: MatchMethod;
-  /** Unclear item whose quote could not be found in the request. */
-  needsReview?: boolean;
 }
 
 export interface QuoteRef {

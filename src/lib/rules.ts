@@ -81,7 +81,7 @@ const PATTERNS: Pattern[] = [
   // booking-style features
   P("\\bbook(?:ing)?\\s+(?:classes|a class|tables?|slots?|sessions?|rooms?|tickets?)(?:\\s+online)?\\b", "feature", "features", (m) => `Feature: ${m.toLowerCase()}`),
   // budget
-  P("(?:\\bbudget (?:is |of |around |approx\\.? |hai )?)?(?:(?:₹|rs\\.?|inr|\\$|usd)\\s?\\d[\\d,]*(?:\\.\\d+)?\\s?(?:k|lakh|lakhs|l)?\\b|\\b\\d[\\d,]*\\s?(?:k|lakh|lakhs)?\\s?(?:rupees|rs|inr|dollars|usd)\\b|\\b\\d+(?:\\.\\d+)?\\s?(?:k|lakh|lakhs)\\b)", "budget", "budget", (m) => `Budget: ${m.replace(/^budget\s+(is|of|around|approx\.?|hai)?\s*/i, "")}`),
+  P("(?:\\bbudget (?:is |of |around |approx\\.? |hai )?)?(?:(?:₹|rs\\.?|inr|\\$|usd)\\s?\\d[\\d,]*(?:\\.\\d+)?\\s?(?:k|lakh|lakhs|l)?\\b|\\b\\d[\\d,]*\\s?(?:k|lakh|lakhs)?\\s?(?:rupees|rs|inr|dollars|usd)\\b|\\b\\d+(?:\\.\\d+)?\\s?(?:k|lakh|lakhs)\\b(?!\\s*(?:words?|pages?|chapters?|copies|views|followers|subscribers|people|guests|students|log|log[oō]n)\\b))", "budget", "budget", (m) => `Budget: ${m.replace(/^budget\s+(is|of|around|approx\.?|hai)?\s*/i, "")}`),
   // responsibilities
   P("\\b(?:i(?:'ll| will)|we(?:'ll| will)) (?:send|provide|share|give)(?: you)? (?:the )?(?:photos|images|pictures|content|text|logo|footage|videos|copy|details)\\b", "responsibility", "content|research|none", (m) => `Client provides: ${m.split(/send|provide|share|give/i).pop()!.replace(/^\s*(you\s+)?(the\s+)?/i, "")}`),
   P("\\b(?:i|we) (?:already )?have (?:a |the |our )?(?:domain|hosting|logo|content|photos|designs?)\\b", "responsibility", "hosting|content|none", (m) => `Client already has: ${m.split(/have/i).pop()!.trim()}`),

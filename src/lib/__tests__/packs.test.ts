@@ -279,3 +279,42 @@ describe("the promised hackathon example", () => {
     expect(r.questions.some((q) => q.slot === "date")).toBe(true);
   });
 });
+
+describe("hand-check fixes", () => {
+  it("a word or page count is not read as a budget", () => {
+    const r = rules("Memoir, around 45k words, 10k followers on Instagram. Budget 2 lakh.", "books");
+    const budgets = r.items.filter((i) => i.slot === "budget").map((i) => i.quote);
+    expect(budgets.some((q) => /45k|10k/.test(q ?? ""))).toBe(false);
+    expect(budgets.some((q) => /2 lakh/.test(q ?? ""))).toBe(true);
+  });
+
+  it("a number right after 'maybe around' or 'maybe 4-' is not confirmed", () => {
+    const t = "My budget is very tight, maybe around 10k. We need maybe 4-5 pages.";
+    const out: AiReviewT = {
+      projectType: "website",
+      points: [
+        { label: "confirmed", category: "budget", statement: "10k", quote: "10k", slot: "budget", reason: "", readings: [] },
+        { label: "confirmed", category: "deliverable", statement: "5 pages", quote: "5 pages", slot: "pages", reason: "", readings: [] },
+      ],
+      conflicts: [],
+      questions: [],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    expect(r.items.filter((i) => i.label === "confirmed")).toHaveLength(0);
+  });
+
+  it("an unclear point whose quote is not in the request is dropped", () => {
+    const t = "Need an ebook on weight loss.";
+    const out: AiReviewT = {
+      projectType: "books",
+      points: [
+        { label: "unclear", category: "other", statement: "", quote: "", slot: "none", reason: "", readings: [] },
+        { label: "unclear", category: "deadline", statement: "No deadline given", quote: "No deadline mentioned in request.", slot: "deadline", reason: "", readings: [] },
+      ],
+      conflicts: [],
+      questions: [],
+    };
+    const r = assemble({ text: t, masked: t, out, mode: "ai" });
+    expect(r.items.filter((i) => i.label === "unclear")).toHaveLength(0);
+  });
+});

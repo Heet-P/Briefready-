@@ -409,7 +409,6 @@ export default function BriefPanel(props: BriefPanelProps) {
                   </button>
                 </div>
                 {it.quote && <p className="mt-1 font-mono text-[12px] text-ink-500">&ldquo;{it.quote}&rdquo;</p>}
-                {it.needsReview && <p className="mt-1 text-[11px] font-semibold text-sun-900">Quote not found in the messages. Check this one yourself.</p>}
                 {it.reason && <p className="mt-0.5 text-xs text-ink-600">{it.reason}</p>}
                 {it.source === "user" && <p className="mt-0.5 text-[10px] font-bold text-ink-900">ADDED BY YOU</p>}
                 {promote?.id === it.id && (

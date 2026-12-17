@@ -3,7 +3,7 @@ import { checklistFor, isClosed } from "./checklist";
 import { findVagueTerms } from "./lexicon";
 import type { AiReviewT } from "./schema";
 import type { Checklist, Conflict, DecisionKind, Question, Review, ReviewItem, Slot, Span } from "./types";
-import { cleanQuote, findQuote, overlaps } from "./verify";
+import { findQuote, overlaps } from "./verify";
 
 const PRIORITY_ORDER = { blocking: 0, cost: 1, polish: 2 } as const;
 const HAS_NUMBER =
@@ -65,22 +65,8 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     let slot = normaliseSlot(p.slot, p.category, slots);
     const match = findQuote(masked, p.quote);
     if (!match) {
-      // a confirmed point needs its quote; a runaway "quote" (the model repeating itself) is noise
-      if (p.label === "confirmed" || p.quote.split(/\s+/).length > 20) {
-        rejectedQuotes++;
-        continue; // no quote, no claim
-      }
-      items.push({
-        id: uid("u"),
-        label: "unclear",
-        category: p.category,
-        statement: p.statement.trim() || cleanQuote(p.quote) || "Unclear point",
-        slot,
-        reason: p.reason || undefined,
-        readings: p.readings.filter(Boolean).slice(0, 2),
-        source: mode,
-        needsReview: true,
-      });
+      // No quote, no point: an unquoted "unclear" item is the model's own note
+      // (leaked reasoning, "no deadline given"), never the client's words.
       rejectedQuotes++;
       continue;
     }
@@ -102,7 +88,9 @@ export function assemble({ text, masked, out, mode, notice, startedAt, messageCo
     // "maybe 8 pages": the model quoted only "8 pages", but the client hedged right before it
     const hedge =
       label === "confirmed" && HAS_NUMBER.test(quote)
-        ? (text.slice(Math.max(0, span.start - 14), span.start).match(HEDGE_BEFORE) ?? quote.match(HEDGE_IN))
+        ? (text.slice(Math.max(0, span.start - 14), span.start).match(HEDGE_BEFORE) ??
+          // "maybe around 10k", "maybe 4-5 pages": the hedge sits a word before the quoted number
+          (text.slice(Math.max(0, span.start - 14), span.start) + quote).match(HEDGE_IN))
         : null;
     if (hedge) {
       label = "unclear";
