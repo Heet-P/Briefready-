@@ -152,7 +152,7 @@ export default function BriefPanel(props: BriefPanelProps) {
   };
 
   return (
-    <section className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-ink-200">
+    <section data-tour="brief" className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-ink-200">
       {/* progress */}
       <div className="border-b border-ink-100 px-4 pb-3 pt-3">
         <div className="flex items-center justify-between gap-2">
@@ -442,7 +442,7 @@ export default function BriefPanel(props: BriefPanelProps) {
         <Btn onClick={() => props.onCopy(view.exportText(true), "Markdown brief")}>Markdown</Btn>
         {isBook && (
           <Btn
-            title="A Markdown book plan with a chapter scaffold, for manuscript tools like Inkloom"
+            title="A Markdown book plan with a chapter scaffold, for Google Docs, Notion or Scrivener"
             onClick={() => {
               const url = URL.createObjectURL(new Blob([view.blueprint()], { type: "text/markdown;charset=utf-8" }));
               const a = Object.assign(document.createElement("a"), { href: url, download: `${project.title.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 40) || "book"}-blueprint.md` });

@@ -97,7 +97,7 @@ export function wordsFrom(length: string | null): number | null {
 }
 
 /**
- * A book blueprint in Markdown for manuscript tools (Inkloom, Scrivener, Google Docs):
+ * A book blueprint in Markdown for writing tools (Google Docs, Notion, Scrivener):
  * the agreed facts, a chapter scaffold sized to the length, the client's own words and what's still open.
  */
 export function bookBlueprint(b: BriefExport & { title: string; date: string }): string {
