@@ -215,7 +215,8 @@ describe("statements and slot names from the model", () => {
 describe("project titles", () => {
   it("name the book or event, not the greeting", async () => {
     const { titleFrom } = await import("../project");
-    expect(titleFrom("Hi! We are the Rotaract club, planning a fundraiser dinner sometime in late January.")).toBe("Fundraiser dinner sometime in late");
+    expect(titleFrom("Hi! We are the Rotaract club, planning a fundraiser dinner sometime in late January.")).toBe("Fundraiser dinner");
+    expect(titleFrom("I want a website where people can see our cakes and place orders")).toBe("Website");
     expect(titleFrom("Hello sir, need help with my thesis formatting.")).toBe("Need help with my thesis formatting");
     expect(titleFrom("Need a website for my bakery, modern look")).toBe("Website for my bakery");
   });

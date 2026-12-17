@@ -88,6 +88,8 @@ export function messageOffsets(p: Project): Record<string, number> {
   return out;
 }
 
+const DANGLING = /\s+(?:our|the|a|an|to|for|with|in|on|at|of|and|or|my|your|their|late|early|mid|sometime|some|can|will|is|are|be)$/i;
+
 export function titleFrom(text: string): string {
   const t = text.replace(/\s+/g, " ").trim();
   const m =
@@ -98,7 +100,9 @@ export function titleFrom(text: string): string {
   // a match cut mid-word ("late Janua") loses its last partial word
   const cut = m && /[\p{L}\p{M}]/u.test(t.charAt((m.index ?? 0) + m[0].length)) ? m[0].replace(/\s+\S*$/, "") : m?.[0];
   const base = cut ? cut : t.replace(/^(?:hi|hello|hey|hii+|namaste|namaskar|dear \w+|good (?:morning|evening|afternoon))\b[\s!,.]*(?:sir|ma'?am|bhai|ji)?[\s!,.]*/i, "").split(/[.!?।]/)[0] || t.split(/[.!?]/)[0];
-  const trimmed = base.replace(/\s+for (?:it|me|us|that|this)$/i, ""); // "website for it" says no more than "website"
+  // stop before a relative clause ("website where people can see our…"), then drop words left dangling
+  let trimmed = base.split(/\s(?:where|which|that|who|so that)\s/i)[0].replace(/\s+for (?:it|me|us|that|this)$/i, ""); // "website for it" says no more than "website"
+  while (DANGLING.test(trimmed)) trimmed = trimmed.replace(DANGLING, "");
   const s = trimmed.length > 42 ? trimmed.slice(0, 40).trim() + "…" : trimmed;
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
