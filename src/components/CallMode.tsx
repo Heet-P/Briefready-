@@ -6,7 +6,7 @@ import { checklistOf } from "@/lib/checklist";
 import { RATE, startCapture, type Capture } from "@/lib/livecall";
 import { checklistBody } from "@/lib/mychecklists";
 import type { Word } from "@/lib/project";
-import type { Checklist, Review, Slot } from "@/lib/types";
+import type { Checklist, Review, ReviewItem, Slot } from "@/lib/types";
 import { encodeWav } from "@/lib/voice";
 import { Btn } from "./ui";
 
@@ -81,6 +81,9 @@ export default function CallMode({
   const [level, setLevel] = useState(0);
   const [fresh, setFresh] = useState<string[]>([]);
   const [isSample, setIsSample] = useState(false);
+  /** decisions ticked off so far: a tick stays, even if a later live check words it differently */
+  const [ticked, setTicked] = useState<Record<string, ReviewItem>>({});
+  const tickedRef = useRef<Record<string, ReviewItem>>({});
 
   const cap = useRef<Capture | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -125,8 +128,15 @@ export default function CallMode({
       }
       if (!res.ok) return;
       const r = (await res.json()) as Review;
-      const before = new Set((reviewRef.current?.items ?? []).filter((i) => i.label === "confirmed" && i.slot).map((i) => i.slot));
-      const newly = r.items.filter((i) => i.label === "confirmed" && i.slot && !before.has(i.slot)).map((i) => i.slot!);
+      const next = { ...tickedRef.current };
+      const newly: string[] = [];
+      for (const i of r.items) {
+        if (i.label !== "confirmed" || !i.slot) continue;
+        if (!next[i.slot]) newly.push(i.slot);
+        next[i.slot] = i;
+      }
+      tickedRef.current = next;
+      setTicked(next);
       reviewRef.current = r;
       setReview(r);
       if (newly.length) {
@@ -242,7 +252,7 @@ export default function CallMode({
   const slots = [...(cl?.slots ?? [])].sort((a, b) => ORDER[a.priority] - ORDER[b.priority]);
   const items = review?.items ?? [];
   const state = (s: Slot) => {
-    const c = items.find((i) => i.slot === s.id && i.label === "confirmed");
+    const c = items.find((i) => i.slot === s.id && i.label === "confirmed") ?? ticked[s.id];
     if (c) return { kind: "confirmed" as const, quote: c.quote, text: c.statement };
     const u = items.find((i) => i.slot === s.id && i.label === "unclear");
     if (u) return { kind: "unclear" as const, quote: u.quote, text: u.reason ?? u.statement };
@@ -252,7 +262,7 @@ export default function CallMode({
   const conflict = review?.conflicts[0];
   const nextSlot = slots.find((s) => state(s).kind !== "confirmed");
   const nextQ = nextSlot && (review?.questions.find((q) => q.slot === nextSlot.id) ?? { text: nextSlot.question, options: nextSlot.options });
-  const quotes = items.filter((i) => i.label === "confirmed" && i.quote).map((i) => i.quote!);
+  const quotes = [...items.filter((i) => i.label === "confirmed"), ...Object.values(ticked)].filter((i) => i.quote).map((i) => i.quote!);
 
   return (
     <dialog

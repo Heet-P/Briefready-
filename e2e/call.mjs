@@ -52,6 +52,7 @@ async function run(name, mic, viewport) {
     // the sample ends by itself; the board shows the summary, then the call becomes a project
     await page.getByTestId("call-summary").waitFor({ timeout: 90_000 });
     log(`${name}: ${(await page.getByTestId("call-summary").innerText()).split("\n")[0]}`);
+    await page.waitForTimeout(2600); // let the tick animation finish
     await page.screenshot({ path: resolve(out, `call-${name}-ended.png`) });
     await page.getByTestId("call-done").click();
     await page.getByRole("dialog").waitFor({ state: "detached", timeout: 10_000 });
