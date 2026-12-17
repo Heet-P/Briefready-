@@ -357,11 +357,11 @@ export default function CallMode({
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[1fr_26rem]">
-            <section className="chat-bg order-last min-h-0 flex-1 overflow-y-auto p-4 lg:order-none" aria-label="What was said" aria-live="polite">
+            <section className="chat-bg order-last min-h-0 flex-1 overflow-y-auto p-4 lg:order-none" aria-label="What was said" aria-live="polite" tabIndex={0}>
               <div className="mx-auto max-w-2xl space-y-2">
                 {segs.map((s, i) => (
                   <p key={i} className="rounded-2xl bg-white px-3.5 py-2.5 text-[15px] leading-7 shadow-[0_1px_1px_rgba(0,0,0,0.06)]">
-                    <span className="mr-2 text-[11px] font-semibold tabular-nums text-ink-400">{clock(s.start)}</span>
+                    <span className="mr-2 text-[11px] font-semibold tabular-nums text-ink-500">{clock(s.start)}</span>
                     {marks(s.text, quotes).map((m, j) =>
                       m.on ? (
                         <mark key={j} className="rounded bg-mint-200/70 px-0.5 text-inherit">
@@ -381,7 +381,7 @@ export default function CallMode({
               </div>
             </section>
 
-            <aside className="max-h-[55%] shrink-0 overflow-y-auto border-b border-ink-200 bg-white p-4 lg:max-h-none lg:border-b-0 lg:border-l" aria-label="Decisions">
+            <aside className="max-h-[55%] shrink-0 overflow-y-auto border-b border-ink-200 bg-white p-4 lg:max-h-none lg:border-b-0 lg:border-l" aria-label="Decisions" tabIndex={0}>
               {phase === "done" ? (
                 <div className="rounded-2xl bg-ink-900 p-3.5 text-white" data-testid="call-summary">
                   <p className="text-lg font-bold">

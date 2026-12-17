@@ -25,20 +25,25 @@ import type { ScopeResult } from "@/lib/scope";
 import type { Checklist, Label, Review } from "@/lib/types";
 import { transcribe } from "@/lib/voice";
 import BriefPanel, { useBriefView } from "./BriefPanel";
-import ChecklistBuilder from "./ChecklistBuilder";
-import ChatImport, { type ChatImportChoice } from "./ChatImport";
+import type { ChatImportChoice } from "./ChatImport";
 import { dayKey, dayLabel, parseChat, readExport, type ParsedChat } from "@/lib/chatimport";
 import { addToTimeline, chatToMessages, dateConflicts, reviewSteps } from "@/lib/chatproject";
 import type { Transcript } from "@/lib/voice";
 import Conversation from "./Conversation";
 import Home from "./Home";
-import CallMode, { type CallResult } from "./CallMode";
-import SendToDevice from "./SendToDevice";
+import type { CallResult } from "./CallMode";
+import dynamic from "next/dynamic";
+
+// Opened on a click by some visitors only: loaded then, not with the first page
+const ChecklistBuilder = dynamic(() => import("./ChecklistBuilder"));
+const ChatImport = dynamic(() => import("./ChatImport"));
+const CallMode = dynamic(() => import("./CallMode"));
+const SendToDevice = dynamic(() => import("./SendToDevice"));
+const tour = () => import("./tour");
 import { unpackProject } from "@/lib/transfer";
 import { findReplyCode, packAsk, replyToMessage, unpackReply, type ReplyLink } from "@/lib/answerlink";
 import type { Picked } from "@/lib/review";
 import { Logo, copyText } from "./ui";
-import { autoTour, startTour } from "./tour";
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -667,16 +672,17 @@ export default function App() {
   const reviewed = !!active?.review && !busy;
   useEffect(() => {
     if (!reviewed) return;
-    const t = setTimeout(() => autoTour("project", '[data-tour="answer-link"]'), 900);
+    const t = setTimeout(() => void tour().then((m) => m.autoTour("project", '[data-tour="answer-link"]')), 900);
     return () => clearTimeout(t);
   }, [reviewed, active?.id]);
 
   return (
     <div className="flex h-dvh flex-col">
       <header className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-ink-200 bg-white/90 px-4 py-2.5 backdrop-blur">
-        <button onClick={() => setActiveId(null)} className="flex items-baseline gap-2" aria-label="BriefReady home">
+        <button onClick={() => setActiveId(null)} className="flex items-baseline gap-2">
           <Logo className="text-xl" />
           <span className="hidden text-xs text-ink-500 sm:inline">No quote, no claim.</span>
+          <span className="sr-only">, home</span>
         </button>
         <div className="flex items-center gap-2">
           {active && (
@@ -694,7 +700,7 @@ export default function App() {
             </select>
           )}
           <button
-            onClick={() => startTour(active ? "project" : "home")}
+            onClick={() => void tour().then((t) => t.startTour(active ? "project" : "home"))}
             aria-label="Take the 60-second tour"
             title="Take the 60-second tour"
             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-ink-700 hover:bg-ink-100"
@@ -750,12 +756,13 @@ export default function App() {
               setProjects((ps) => ps.filter((p) => p.id !== id));
             }}
           />
-          <footer className="px-4 pb-6 text-center text-[11px] text-ink-400">
+          <footer className="px-4 pb-6 text-center text-xs text-ink-500">
             No account, nothing stored on a server. Projects stay in this browser. Phone numbers and emails are hidden before the AI reads anything.
           </footer>
         </main>
       ) : (
         <main className="flex min-h-0 flex-1 flex-col gap-3 p-3 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-4 lg:p-4">
+          <h1 className="sr-only">{active.title || "Project"}</h1>
           <div className={`min-h-0 flex-1 ${tab === "chat" ? "flex" : "hidden"} flex-col lg:flex`}>
             <Conversation
               project={active}

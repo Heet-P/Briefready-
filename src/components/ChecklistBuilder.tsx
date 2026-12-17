@@ -209,7 +209,7 @@ export default function ChecklistBuilder({ onSave, onClose }: { onSave: (c: Save
                 {rows.map((r, i) => (
                   <li key={r.key} className="rounded-xl bg-ink-50 p-3 ring-1 ring-ink-100">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="w-5 text-xs font-bold text-ink-400">{i + 1}</span>
+                      <span className="w-5 text-xs font-bold text-ink-500">{i + 1}</span>
                       <input aria-label={`Decision ${i + 1} name`} placeholder="Name, e.g. Shoot date" value={r.label} onChange={(e) => set(r.key, { label: e.target.value.slice(0, 60) })} className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-2 py-1.5 text-sm font-semibold" />
                       <select aria-label={`Decision ${i + 1}: what settles it`} value={r.kind} onChange={(e) => set(r.key, { kind: e.target.value as DecisionKind })} className="rounded-lg border border-ink-200 bg-white px-1.5 py-1.5 text-xs">
                         {KINDS.map(([k, l]) => (

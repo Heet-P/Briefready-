@@ -8,7 +8,6 @@ import { SAMPLES, type Sample } from "@/lib/samples";
 import type { Checklist } from "@/lib/types";
 import ChecklistPicker from "./ChecklistPicker";
 import { Logo, timeAgo } from "./ui";
-import { autoTour } from "./tour";
 
 export default function Home({
   projects,
@@ -45,7 +44,7 @@ export default function Home({
   const [sample, setSample] = useState<Sample | undefined>();
   // First visit: the 60-second tour (once per browser, never in automated browsers)
   useEffect(() => {
-    const t = setTimeout(() => autoTour("home", '[data-tour="paste"]'), 700);
+    const t = setTimeout(() => void import("./tour").then((m) => m.autoTour("home", '[data-tour="paste"]')), 700);
     return () => clearTimeout(t);
   }, []);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -246,7 +245,7 @@ export default function Home({
                   </button>
                   <button
                     onClick={() => onDelete(p.id)}
-                    className="absolute right-2 top-2 rounded-lg p-1 text-ink-300 opacity-0 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
+                    className="absolute right-2 top-2 rounded-lg p-1 text-ink-500 opacity-0 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
                     aria-label={`Delete ${p.title}`}
                   >
                     <Trash2 className="size-4" />

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "driver.js/dist/driver.css";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,6 +10,7 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false, // only used for quotes in the brief, not on the first screen
 });
 
 export const metadata: Metadata = {

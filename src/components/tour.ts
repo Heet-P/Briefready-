@@ -1,6 +1,7 @@
 "use client";
 
 import { driver, type DriveStep, type Side } from "driver.js";
+import "driver.js/dist/driver.css";
 
 /** "Try it in 60 seconds": a short guided tour, shown once per browser. */
 export type TourName = "home" | "project";

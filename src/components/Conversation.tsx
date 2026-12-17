@@ -300,7 +300,7 @@ function ScopeCard({ msgId, scope, onSendReply }: { msgId: string; scope: ScopeR
     <div className="w-full rounded-2xl bg-white p-3 ring-1 ring-ink-200">
       <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-ink-600">
         <ShieldCheck className="size-4" /> Scope Shield
-        <span className="font-normal normal-case tracking-normal text-ink-400">· checked against what the client agreed</span>
+        <span className="font-normal normal-case tracking-normal text-ink-500">· checked against what the client agreed</span>
       </div>
       {scope.asks.length === 0 && <p className="text-sm text-ink-600">No new asks found in this message.</p>}
       <ul className="space-y-2">
@@ -451,13 +451,13 @@ export default function Conversation(props: ConversationProps) {
         {showAsk && !busy && (
           <div className="self-end w-full max-w-[92%] rounded-2xl bg-white p-3 ring-2 ring-wa-600/30 sm:max-w-[85%]">
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-sm font-bold">{r.ready ? "Optional questions" : "Ask the client"}</h3>
+              <h2 className="text-sm font-bold">{r.ready ? "Optional questions" : "Ask the client"}</h2>
               <span className="text-[11px] text-ink-500">most important first · edit freely</span>
             </div>
             <ol className="space-y-2">
               {project.questions.map((q, i) => (
                 <li key={q.id} className="group flex items-start gap-2">
-                  <span className="mt-1 w-4 text-right text-xs font-bold text-ink-400">{i + 1}.</span>
+                  <span className="mt-1 w-4 text-right text-xs font-bold text-ink-500">{i + 1}.</span>
                   <div className="min-w-0 flex-1">
                     <textarea
                       value={q.text}
@@ -478,7 +478,7 @@ export default function Conversation(props: ConversationProps) {
                   </div>
                   <button
                     onClick={() => props.onRemoveQuestion(q.id)}
-                    className="rounded p-0.5 text-ink-300 opacity-0 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
+                    className="rounded p-0.5 text-ink-500 opacity-0 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
                     aria-label={`Remove question ${i + 1}`}
                   >
                     <X className="size-4" />

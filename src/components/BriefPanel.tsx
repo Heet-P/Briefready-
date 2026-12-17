@@ -184,7 +184,7 @@ export default function BriefPanel(props: BriefPanelProps) {
           <div>
             <p className="text-2xl font-extrabold tracking-tight">
               {r.settled}
-              <span className="text-ink-400"> / {r.total}</span>
+              <span className="text-ink-500"> / {r.total}</span>
               <span className="ml-2 text-sm font-semibold text-ink-600">decisions confirmed</span>
             </p>
             <p className={`mt-0.5 text-sm font-semibold ${r.ready ? "text-mint-700" : "text-ink-600"}`}>
@@ -222,7 +222,7 @@ export default function BriefPanel(props: BriefPanelProps) {
 
             {project.conflicts.length > 0 && (
               <div className="mb-4 space-y-2">
-                <h3 className="text-[11px] font-bold uppercase tracking-wide text-berry-700">Needs a decision</h3>
+                <h2 className="text-[11px] font-bold uppercase tracking-wide text-berry-700">Needs a decision</h2>
                 {project.conflicts.map((c) => (
                   <button
                     key={c.id}
@@ -241,10 +241,10 @@ export default function BriefPanel(props: BriefPanelProps) {
               </div>
             )}
 
-            <h3 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">The brief</h3>
+            <h2 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">The brief</h2>
             <div className="mb-2 rounded-lg bg-ink-50 px-3 py-2 text-xs text-ink-700">
               <b>What is this?</b> The brief is the scope you&apos;ll quote and build from. A green tick means the client actually said it (their words are shown underneath).{" "}
-              <span className="italic text-rose-600">To be confirmed</span> means it&apos;s still open, so ask before you guess. You can type in any field to add what you agreed on a call.
+              <span className="italic text-rose-700">To be confirmed</span> means it&apos;s still open, so ask before you guess. You can type in any field to add what you agreed on a call.
             </div>
             <ul className="divide-y divide-ink-100">
               {view.fields.map((f) => {
@@ -267,7 +267,7 @@ export default function BriefPanel(props: BriefPanelProps) {
                             placeholder="To be confirmed"
                             disabled={agreed}
                             className={`w-full min-w-0 rounded-md border border-transparent px-1.5 py-1 text-sm outline-none hover:border-ink-200 focus:border-ink-400 disabled:bg-transparent ${
-                              f.display ? "font-medium text-ink-900" : "italic placeholder:text-rose-600"
+                              f.display ? "font-medium text-ink-900" : "italic placeholder:text-rose-700"
                             }`}
                           />
                           {f.addedByUser && f.display && (
@@ -285,7 +285,7 @@ export default function BriefPanel(props: BriefPanelProps) {
                           single={SINGLE.has(checklistOf(project.review!).slots.find((s) => s.id === f.slot)?.kind ?? "")}
                         />
                         {!f.display && unc && (
-                          <button onClick={() => props.onSelect(unc.id)} className="block px-1.5 text-left text-[11px] text-sun-900 hover:underline">
+                          <button onClick={() => props.onSelect(unc.id)} className="-my-1 block px-1.5 py-1 text-left text-[11px] text-sun-900 hover:underline">
                             Client said &ldquo;{unc.quote ?? unc.statement}&rdquo;. {unc.reason}
                           </button>
                         )}
@@ -299,7 +299,7 @@ export default function BriefPanel(props: BriefPanelProps) {
 
             {looseUnclear.length > 0 && (
               <div className="mt-4">
-                <h3 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Vague wording</h3>
+                <h2 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Vague wording</h2>
                 <ul className="mt-1.5 space-y-2">
                   {looseUnclear.map((it) => {
                     return (
@@ -322,7 +322,7 @@ export default function BriefPanel(props: BriefPanelProps) {
             )}
 
             <div className="mt-4">
-              <h3 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Deliverables</h3>
+              <h2 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Deliverables</h2>
               {view.deliverables.length ? (
                 <ul className="mt-1.5 space-y-1">
                   {view.deliverables.map((d) => (
@@ -332,7 +332,7 @@ export default function BriefPanel(props: BriefPanelProps) {
                       {!agreed && (
                         <button
                           onClick={() => props.onHideDeliverable(d.text)}
-                          className="text-ink-300 opacity-0 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
+                          className="text-ink-500 opacity-0 hover:text-rose-600 focus:opacity-100 group-hover:opacity-100"
                           aria-label={`Remove ${d.text}`}
                         >
                           <X className="size-3.5" />
@@ -342,12 +342,12 @@ export default function BriefPanel(props: BriefPanelProps) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-1 text-sm italic text-rose-600">To be confirmed</p>
+                <p className="mt-1 text-sm italic text-rose-700">To be confirmed</p>
               )}
             </div>
 
             <div className="mt-4">
-              <h3 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Notes</h3>
+              <h2 className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Notes</h2>
               <ul className="mt-1.5 space-y-1">
                 {view.notes.map((n, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm">
@@ -404,7 +404,7 @@ export default function BriefPanel(props: BriefPanelProps) {
                     <option value="unclear">Unclear</option>
                     <option value="missing">Missing</option>
                   </select>
-                  <button onClick={() => props.onRemoveItem(it.id)} className="text-ink-300 hover:text-rose-600" aria-label="Remove point">
+                  <button onClick={() => props.onRemoveItem(it.id)} className="text-ink-500 hover:text-rose-600" aria-label="Remove point">
                     <X className="size-4" />
                   </button>
                 </div>
@@ -492,7 +492,7 @@ function History({ entries, label, single }: { entries: TimelineEntry[]; label: 
         <span key={i} className="inline-flex items-center gap-1" title={`“${h.quote}”`}>
           {i > 0 && <span aria-hidden>{single ? "→" : "+"}</span>}
           <span className={!single || i === entries.length - 1 ? "font-semibold text-ink-800" : "text-ink-500 line-through decoration-ink-300"}>{cut(h.value)}</span>
-          <span className="text-ink-400">{dayLabel(h.at)}</span>
+          <span className="text-ink-500">{dayLabel(h.at)}</span>
         </span>
       ))}
     </p>

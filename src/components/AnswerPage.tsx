@@ -355,7 +355,7 @@ export default function AnswerPage() {
                   {i + 1}. {tq[i].text}
                 </p>
                 <div className="mt-1 flex items-start gap-2">
-                  <p className={`flex-1 text-[17px] font-semibold ${a ? "" : "italic text-ink-400"}`}>
+                  <p className={`flex-1 text-[17px] font-semibold ${a ? "" : "italic text-ink-500"}`}>
                     {a ? (a.kind === "option" ? `(${letters[a.opt!]}) ${tq[i].options[a.opt!]}` : a.text) : t.none}
                     {a?.kind === "voice" && <Mic aria-label="voice" className="ml-1 inline size-4 text-ink-400" />}
                   </p>

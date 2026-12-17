@@ -59,7 +59,7 @@ export default function ChatImport({
             </h2>
             <p className="mt-1 text-sm text-ink-600">
               {chat.messages.length} messages{from && to ? `, ${dayLabel(from)} to ${dayLabel(to)}` : ""} · {chat.format === "iphone" ? "iPhone" : "Android"} export
-              <span className="block truncate text-xs text-ink-400">{fileName}</span>
+              <span className="block truncate text-xs text-ink-500">{fileName}</span>
             </p>
           </div>
           <button type="button" onClick={() => ref.current?.close()} className="rounded-lg p-1 text-ink-400 hover:bg-ink-50 hover:text-ink-900" aria-label="Close">
