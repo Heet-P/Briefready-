@@ -5,7 +5,7 @@ import type { Word } from "./project";
 const RATE = 16000;
 const CHUNK_SECONDS = 25; // Sarvam's REST limit is 30 s per request
 
-function encodeWav(samples: Float32Array, rate: number): Blob {
+export function encodeWav(samples: Float32Array, rate: number): Blob {
   const buf = new ArrayBuffer(44 + samples.length * 2);
   const v = new DataView(buf);
   const w = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));

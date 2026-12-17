@@ -5,7 +5,7 @@ export const maxDuration = 60;
 
 // Best-effort per-IP rate limit (per server instance).
 const WINDOW_MS = 10 * 60 * 1000;
-const LIMIT = 30;
+const LIMIT = 60; // a live call checks every 7–20 s
 const hits = new Map<string, number[]>();
 
 function limited(ip: string): boolean {

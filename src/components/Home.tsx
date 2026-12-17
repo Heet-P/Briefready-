@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, ClipboardPaste, Loader2, MessageSquareText, Mic, Send, ShieldCheck, Smartphone, Trash2 } from "lucide-react";
+import { ArrowRight, ClipboardPaste, Loader2, MessageSquareText, Mic, PhoneCall, Send, ShieldCheck, Smartphone, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { readiness, type Project } from "@/lib/project";
 import type { SavedChecklist } from "@/lib/mychecklists";
@@ -16,6 +16,7 @@ export default function Home({
   onStart,
   onStartVoice,
   onImportChat,
+  onCall,
   onOpen,
   onDelete,
   checklist,
@@ -34,6 +35,8 @@ export default function Home({
   onStartVoice: (file: File) => void;
   /** a WhatsApp "Export chat": the .txt (with its voice notes, if picked too), or a .zip */
   onImportChat: (files: File[]) => void;
+  /** open the live call screen */
+  onCall: () => void;
   onOpen: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
@@ -114,6 +117,14 @@ export default function Home({
                 <MessageSquareText className="size-4" /> Whole chat
               </button>
               <button
+                onClick={onCall}
+                disabled={!!busy}
+                title="On a phone call with the client? Put it on speaker and BriefReady ticks off decisions as they're said."
+                className="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 px-3 py-2 text-sm font-semibold text-ink-700 hover:bg-ink-50 disabled:opacity-50"
+              >
+                <PhoneCall className="size-4" /> Live call
+              </button>
+              <button
                 onClick={async () => {
                   try {
                     const t = await navigator.clipboard.readText();
@@ -169,6 +180,13 @@ export default function Home({
               className="inline-flex items-center gap-1 rounded-full bg-wa-50 px-2.5 py-1 text-xs font-medium text-wa-700 ring-1 ring-wa-600/30 hover:ring-wa-600 disabled:opacity-50"
             >
               <MessageSquareText className="size-3.5" /> 2-week WhatsApp chat (2 voice notes)
+            </button>
+            <button
+              onClick={onCall}
+              disabled={!!busy}
+              className="inline-flex items-center gap-1 rounded-full bg-ink-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-ink-800 disabled:opacity-50"
+            >
+              <PhoneCall className="size-3.5" /> Phone call with an author (live)
             </button>
           </div>
         </div>

@@ -20,8 +20,8 @@ export interface Msg {
   scope?: ScopeResult;
   /** slots this reply settled (for the "what changed" note) */
   settled?: string[];
-  /** came back through the client answer link */
-  via?: "link";
+  /** came back through the client answer link, or was said on a live call */
+  via?: "link" | "call";
   /** language the client answered in, e.g. "hi-IN" */
   lang?: string;
   /** English translation of the client's own words, shown beside the original */

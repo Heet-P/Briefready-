@@ -32,6 +32,7 @@ import { addToTimeline, chatToMessages, dateConflicts, reviewSteps } from "@/lib
 import type { Transcript } from "@/lib/voice";
 import Conversation from "./Conversation";
 import Home from "./Home";
+import CallMode, { type CallResult } from "./CallMode";
 import SendToDevice from "./SendToDevice";
 import { unpackProject } from "@/lib/transfer";
 import { findReplyCode, packAsk, replyToMessage, unpackReply, type ReplyLink } from "@/lib/answerlink";
@@ -62,6 +63,8 @@ export default function App() {
   /** a WhatsApp export waiting for "who is the client?" */
   const [importing, setImporting] = useState<{ chat: ParsedChat; files: Record<string, File>; fileName: string } | null>(null);
   const [homeChecklist, setHomeChecklist] = useState<Checklist | undefined>();
+  /** live call screen: for a new project (null) or the open one */
+  const [calling, setCalling] = useState<null | { projectId: string | null }>(null);
   const loaded = useRef(false);
   /** latest projects, for callbacks that run after an await */
   const projectsRef = useRef<Project[]>([]);
@@ -173,9 +176,10 @@ export default function App() {
   );
 
   const start = useCallback(
-    (text: string, s?: Sample, voice?: Msg["voice"], audioUrl?: string) => {
-      const first: Msg = { id: uid("m"), from: "client", kind: "request", text, at: Date.now(), voice };
-      const p = { ...newProject(first), sampleId: s?.id, checklist: homeChecklist };
+    (text: string, s?: Sample, voice?: Msg["voice"], audioUrl?: string, extra?: { via?: Msg["via"]; title?: string; checklist?: Checklist }) => {
+      const first: Msg = { id: uid("m"), from: "client", kind: "request", text, at: Date.now(), voice, ...(extra?.via ? { via: extra.via } : {}) };
+      const base = newProject(first);
+      const p = { ...base, title: extra?.title ?? base.title, sampleId: s?.id, checklist: extra?.checklist ?? homeChecklist };
       setProjects((ps) => [p, ...ps]);
       setActiveId(p.id);
       setTab("chat");
@@ -416,14 +420,14 @@ export default function App() {
   );
 
   const addClient = useCallback(
-    async (text: string, voice?: Msg["voice"], audioUrl?: string) => {
+    async (text: string, voice?: Msg["voice"], audioUrl?: string, via?: Msg["via"]) => {
       if (!active) return;
       const code = findReplyCode(text);
       if (code) {
         await applyReply(code);
         return;
       }
-      const msg: Msg = { id: uid("m"), from: "client", kind: active.agreedAt ? "later" : "reply", text, at: Date.now(), voice };
+      const msg: Msg = { id: uid("m"), from: "client", kind: active.agreedAt ? "later" : "reply", text, at: Date.now(), voice, ...(via ? { via } : {}) };
       if (audioUrl) setAudioUrls((a) => ({ ...a, [msg.id]: audioUrl }));
       const next: Project = { ...active, messages: [...active.messages, msg] };
       update(active.id, () => next);
@@ -442,6 +446,24 @@ export default function App() {
       if (r) void addClient(r.t.text, { words: r.t.words, seconds: r.t.seconds, fileName: file.name }, r.url);
     },
     [addClient, transcribeFile],
+  );
+
+  /** The call becomes a client message: on a new project, or added to the open one. */
+  const endCall = useCallback(
+    (r: CallResult) => {
+      const forProject = calling?.projectId;
+      setCalling(null);
+      const voice = { words: r.words, seconds: r.seconds, fileName: "call.wav" };
+      const url = URL.createObjectURL(r.audio);
+      if (forProject) {
+        void addClient(r.text, voice, url, "call");
+        return;
+      }
+      const day = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      const what = r.typeLabel && r.typeLabel !== "Other" ? r.typeLabel.split(" / ")[0] : "Client";
+      start(r.text, undefined, voice, url, { via: "call", title: `${what} call · ${day}`});
+    },
+    [addClient, calling, start],
   );
 
   /* ---------- sending ---------- */
@@ -692,6 +714,7 @@ export default function App() {
             error={error}
             onStart={(t, s) => start(t, s)}
             onStartVoice={startVoice}
+            onCall={() => setCalling({ projectId: null })}
             onImportChat={(fs) => {
               const chat = fs.find((f) => /\.(txt|zip)$/i.test(f.name)) ?? fs[0];
               const voice = Object.fromEntries(fs.filter((f) => f !== chat).map((f) => [f.name, f]));
@@ -728,6 +751,7 @@ export default function App() {
               suggestion={suggestion}
               onAddClient={(t) => void addClient(t)}
               onAddVoice={(f) => void addVoice(f)}
+              onCall={() => setCalling({ projectId: active.id })}
               onSendQuestions={(c) => void (c === "link" ? sendAnswerLink() : sendQuestions(c))}
               onAskApproval={() => void askApproval()}
               onEditQuestion={(id, text) => update(active.id, (p) => ({ ...p, questions: p.questions.map((q) => (q.id === id ? { ...q, text } : q)) }))}
@@ -794,6 +818,14 @@ export default function App() {
 
       {sending && active && <SendToDevice project={active} onClose={() => setSending(false)} />}
       {building && <ChecklistBuilder onSave={saveChecklist} onClose={() => setBuilding(null)} />}
+      {calling && (
+        <CallMode
+          checklist={calling.projectId ? (active?.checklist ?? (active?.review ? checklistOf(active.review) : undefined)) : homeChecklist}
+          baseMessages={calling.projectId && active ? briefMessages(active).map((m) => m.text) : []}
+          onEnd={endCall}
+          onClose={() => setCalling(null)}
+        />
+      )}
       {importing && (
         <ChatImport
           chat={importing.chat}

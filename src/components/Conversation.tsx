@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, FileAudio, Languages, Link2, Loader2, Mail, Mic, Plus, Send, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Check, Copy, FileAudio, Languages, Link2, Loader2, Mail, Mic, PhoneCall, Plus, Send, ShieldCheck, Sparkles, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { questionsForEmail, questionsForWhatsApp } from "@/lib/format";
 import { messageOffsets, readiness, type Msg, type Project } from "@/lib/project";
@@ -19,6 +19,8 @@ export interface ConversationProps {
   busy: string | null;
   onAddClient: (text: string) => void;
   onAddVoice: (file: File) => void;
+  /** open the live call screen for this project */
+  onCall: () => void;
   onSendQuestions: (channel: "link" | "whatsapp" | "email" | "copy") => void;
   /** send the brief through the answer link for the client to approve */
   onAskApproval: () => void;
@@ -211,6 +213,11 @@ function ClientBubble({
               <ShieldCheck className="size-3" /> After agreement
             </span>
           )}
+          {msg.via === "call" && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-ink-900 px-1.5 py-px text-[10px] text-white">
+              <PhoneCall className="size-3" /> Phone call{msg.voice ? ` · ${Math.floor(msg.voice.seconds / 60)}:${String(Math.round(msg.voice.seconds % 60)).padStart(2, "0")}` : ""} · both voices
+            </span>
+          )}
           {msg.via === "link" && (
             <span className="inline-flex items-center gap-1 rounded-full bg-wa-100 px-1.5 py-px text-[10px] text-wa-700">
               <Link2 className="size-3" /> Answer link{msg.lang && msg.lang !== "en-IN" ? ` · ${langName(msg.lang)}` : ""}
@@ -223,7 +230,7 @@ function ClientBubble({
               <audio ref={audioRef} controls src={audioUrl} className="h-9 w-64 max-w-full" />
             ) : (
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-ink-50 px-2 py-1 text-xs text-ink-600">
-                <FileAudio className="size-3.5" /> Voice note · {Math.round(msg.voice.seconds)} s (audio isn&apos;t saved, transcript is)
+                <FileAudio className="size-3.5" /> {msg.via === "call" ? "Call" : "Voice note"} · {Math.round(msg.voice.seconds)} s (audio isn&apos;t saved, transcript is)
               </span>
             )}
           </div>
@@ -573,6 +580,16 @@ export default function Conversation(props: ConversationProps) {
             title="Add a voice note (WhatsApp .opus, .m4a, .mp3)"
           >
             <Mic className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={props.onCall}
+            disabled={!!busy}
+            className="grid size-11 shrink-0 place-items-center rounded-xl border border-ink-200 text-ink-700 hover:bg-ink-50 disabled:opacity-50"
+            aria-label="Live call with the client"
+            title="On a call with the client? BriefReady listens and ticks off decisions as they're said."
+          >
+            <PhoneCall className="size-5" />
           </button>
           <button
             type="submit"
