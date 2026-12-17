@@ -16,7 +16,18 @@ Built for CodeEncoders Hackathon 2026 by team DuckDuckGo (Heet Parikh).
 4. **Paste the client's reply.** The brief fills in, each answer quoted from the reply, and the chat shows "This reply settled: Deadline, Pages, Budget…". The progress bar turns into **Ready to quote** once every decision that blocks the start is settled.
 5. **Mark as agreed.** From then on, Scope Shield checks every new client message: each ask is *already agreed*, *changes the agreement* or *new work*, with proof quoted, and a polite reply is drafted for you.
 
-Projects are saved in the browser, so you can come back to any client later.
+Projects are saved in the browser, so you can come back to any client later. No sign-up, no login.
+
+## New in Round 3
+
+The three improvements committed to at Round 2, all live, plus one extra.
+
+| Improvement | What it does | Try it |
+|---|---|---|
+| **1. Client answer link, in the client's language** | "Send answer link" opens WhatsApp with one link (`/answer#…`). The client answers one question at a time, by tapping (a)/(b)/(c), typing, or voice, in one of 11 languages (Sarvam Translate; Bulbul reads each question aloud). "Send to my freelancer" returns a link that fills the brief, with every answer quoted in the client's own script beside the English. The same link lets the client approve the brief: the project then shows **Approved by client · date**. The questions travel in the `#` fragment, so there is no database. | Open a sample → **Send answer link** → open the link → answer in Hindi → open the return link |
+| **2. Whole WhatsApp chat import, with a decision timeline** | Android and iPhone exports (.txt, .zip, or the .txt plus voice notes; Android can share an export straight to the installed app). Pick the client and the start day. Voice notes are transcribed and play in the chat. The chat is reviewed day by day, so every decision gets a dated history (Budget: 15k (1 Dec) → 20k (8 Dec)) and conflicts across days get a dated question. | Home → sample **2-week WhatsApp chat (2 voice notes)** |
+| **3. Checklist packs for any kind of client work** | Every decision has a kind (date, amount, number, choice, list, text), so the guards work on any checklist. **Make one for my trade…**: describe your trade, the AI drafts the decisions, you edit and save. Built-in **Books & ghostwriting** pack ("like Atomic Habits" is looked up on Open Library; **Book blueprint** exports a Markdown outline) and **Events** pack. Tested per pack on 557 requests generated with Adaption Invent a Dataset (see Testing). | Checklist picker → **Make one for my trade…**; or paste a book request that says "like Atomic Habits" |
+| **Extra: live call mode** | Put the client on speaker. BriefReady writes down the call, ticks off each decision with the exact words as it is said, and shows an **Ask next** card with the most important open question. At the end: "N of M decisions settled on the call", and the call becomes a message in the project. | Home → **Live call** → **Play a sample call** (48 s, Hinglish) |
 
 ## Features
 
@@ -48,13 +59,16 @@ Everything runs through [src/lib/review.ts](src/lib/review.ts) (web API and MCP 
 
 | File | Job |
 |---|---|
-| [verify.ts](src/lib/verify.ts) | Finds a proposed quote in the messages: exact, then normalised (case, spaces, curly quotes, dashes), then a fuzzy window (≥ 0.85) snapped to whole words. No match: a confirmed point is dropped; an unclear one is flagged "check this yourself". |
+| [verify.ts](src/lib/verify.ts) | Finds a proposed quote in the messages: exact, then normalised (case, spaces, curly quotes, dashes), then a fuzzy window (≥ 0.85) snapped to whole words. No match: the point is dropped, confirmed or unclear ("no quote, no point"). |
 | [assemble.ts](src/lib/assemble.ts) | Verifies quotes, applies the guards, adds vague words the AI missed, keeps only conflicts where both quotes are real, computes Missing, ranks questions. |
 | [review.ts](src/lib/review.ts) | Labels each client message for the AI, runs the main pass, a focused pass on the latest reply, and the rule extractor on replies; falls back to rules if the AI fails. |
 | [scope.ts](src/lib/scope.ts) | Scope Shield: AI classification + verification of both quotes + rule fallback. |
 | [likex.ts](src/lib/likex.ts) | Safe fetch of a reference site (http/https only, private IPs blocked, 3 redirects, 6 s, 1 MB), structure read, question + options. |
 | [voice.ts](src/lib/voice.ts) | Browser-side: decode any voice note, resample to 16 kHz mono, split into 25 s WAV chunks, transcribe each, stitch text and word timings. |
-| [checklist.ts](src/lib/checklist.ts), [lexicon.ts](src/lib/lexicon.ts), [rules.ts](src/lib/rules.ts) | The decisions per project type, the vague-word list (English + Hinglish), the rule extractor. |
+| [checklist.ts](src/lib/checklist.ts), [lexicon.ts](src/lib/lexicon.ts), [rules.ts](src/lib/rules.ts) | The checklists as data (each decision has a kind and a priority), the vague-word list (English + Hinglish), the rule extractor. |
+| [answerlink.ts](src/lib/answerlink.ts), [AnswerPage.tsx](src/components/AnswerPage.tsx) | The client answer link: questions packed into the `#` fragment (deflate + base64url), translated page, voice answers, return link, approval. |
+| [chatimport.ts](src/lib/chatimport.ts), [chatproject.ts](src/lib/chatproject.ts) | WhatsApp export parser (Android + iPhone, .txt/.zip via fflate), runs by sender and day, day-by-day review, decision timeline, dated conflicts. |
+| [livecall.ts](src/lib/livecall.ts), [CallMode.tsx](src/components/CallMode.tsx) | Live call: Web Audio capture at 16 kHz, 8-20 s chunks cut at pauses, transcription, a review every 7-20 s, the decision board. |
 | [src/components/](src/components) | The chat + brief UI (App, Conversation, BriefPanel, Home). |
 
 ### Main technical decisions
@@ -71,23 +85,31 @@ Everything runs through [src/lib/review.ts](src/lib/review.ts) (web API and MCP 
 ## Tech, APIs and libraries
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-react icons, Geist font
-- **Sarvam AI**: chat completions (`sarvam-105b`, `json_schema` response format) and speech-to-text (`saaras:v4`, `translit` mode, word timestamps)
+- **Sarvam AI**: chat completions (`sarvam-105b`, `json_schema` response format), speech-to-text (`saaras:v4`, `translit` and `transcribe` modes, word timestamps), `sarvam-translate:v1` and text-to-speech (`bulbul:v3`) for the answer link
+- Open Library (book lookup for "like [book]"), `fflate` (reading .zip chat exports in the browser)
 - Anthropic API (Claude Opus 5.5): optional alternative provider
 - Zod 4 (AI output schemas, converted to JSON Schema and validated again in code)
 - `mcp-handler` + `@modelcontextprotocol/server` (MCP server), `qrcode` (device link QR)
 - Vitest, playwright-core with local Microsoft Edge (end-to-end)
 - Vercel hosting; PWA manifest with Web Share Target (text + audio)
-- Sample conversations in [src/lib/samples.ts](src/lib/samples.ts) are synthetic. No other datasets.
+- Sample conversations in [src/lib/samples.ts](src/lib/samples.ts), the sample chat and the sample call are synthetic. Evaluation data: 557 requests generated with **Adaption Invent a Dataset** ([eval/datasets/](eval/datasets)).
 
 ## Testing
 
 ```bash
-npm test          # 37 unit tests: quote verifier, lexicon, masking, assembler, guards, reply and voice rules
+npm test          # 81 unit tests (the 37 original ones unchanged): quote verifier, guards, answer link, chat parser, timeline, packs
 npm run eval      # 20 hand-labelled requests (AI mode if SARVAM_API_KEY is set)
+npm run eval:packs   # 557 Adaption-generated requests, per pack; writes eval/results-packs-ai.json and eval/handcheck/
 npm run smoke     # full demo loop in a real browser (npm run build && npx next start -p 3123 first)
 node e2e/voice.mjs <url> e2e/fixtures/voice-synthetic.wav out.png   # voice note: upload, transcribe, review, click-to-play
 node e2e/transfer.mjs <url> <outDir>   # phone builds a project, a separate browser opens the device link
+node e2e/answer.mjs <url> <outDir>     # answer link: Hindi answers, a voice answer, return link, approval
+node e2e/chat.mjs <url> <outDir>       # chat import: iPhone .zip and Android files, voice notes, timeline, dated questions
+node e2e/call.mjs <url> <outDir>       # live call: sample call and a fake microphone
+node e2e/packs.mjs <url> <outDir>      # packs, custom checklist builder, "like [book]", blueprint
 ```
+
+All the browser tests pass against the live site. Manual: a OnePlus Nord 3 5G shared 2 exported WhatsApp chats to the installed app; both imported.
 
 [eval/cases.json](eval/cases.json): websites, apps, logos, videos, Hinglish, a long email, contradictions, a prompt-injection attempt and a message with contact details. Each case lists the vague words that must be flagged and the decisions that must **not** be marked settled.
 
@@ -99,6 +121,18 @@ node e2e/transfer.mjs <url> <outDir>   # phone builds a project, a separate brow
 | Decisions wrongly marked settled | 0-2.8% (latest run 0%; borderline cases vary by run) | 0% |
 | Conflicts caught | 4/4 | 4/4 |
 | Median time | 1.4-1.7 s | < 0.1 s |
+
+**Per pack, on 557 Adaption-generated requests (AI mode, English, Hindi and Hinglish).** All 3,562 quotes shown were real words from the request.
+
+| Pack | Requests | Guesses shown as facts | Confirmed precision | Settled recall | Hand check: row fully right |
+|---|---|---|---|---|---|
+| Books (English, Hinglish, Hindi) | 195 | 5.1% | 87% | 51% | 8/20 |
+| Books (Hindi) | 58 | 5.8% | 80% | 57% | 10/20 |
+| Events (English, Hinglish) | 187 | 10.1% | 89% | 65% | 5/20 |
+| Events (Hindi) | 58 | 7.4% | 81% | 72% | 11/20 |
+| Website (all three) | 59 | 2.2% | 97% | 40% | 7/20 |
+
+Hand check ([eval/handcheck/](eval/handcheck)): 20 rows per pack, first pass by an AI assistant, reviewed by Heet. Strict: a row counts only if every point is right and nothing the client said is missed. BriefReady 41/100; the dataset's own labels 62/100, so many "guesses" are label errors. It found 4 bugs, fixed with tests before the final run: a city not read as the venue, "45k words" read as a budget, "maybe around 10k" confirmed, and AI notes with no quote shown as unclear items.
 
 Reply loop (sample request + its sample reply, 3 runs each, `eval/reply.test.ts`): bakery 3 → 8, 8, 8 of 9 decisions; "build a modern website quickly" 1 → 6, 6, 6; Hinglish gym app 4 → 6, 5, 6.
 
@@ -130,28 +164,28 @@ npm run dev
 
 MCP: add `{ "briefready": { "url": "https://briefready-liart-gamma.vercel.app/api/mcp" } }` to your MCP client. Set `MCP_API_KEY` on the server to require `Authorization: Bearer <key>`.
 
-## Round 3: next improvements
+## Roadmap
 
-The three features originally planned for Round 3 (Scope Shield, voice notes, "like X") shipped in Round 2. Next:
+1. Speaker separation on calls, so only the client's words can confirm a decision.
+2. Optional account with end-to-end encrypted sync between phone and laptop.
+3. WhatsApp Business API: the client answers inside WhatsApp, no return link.
+4. Gmail and Slack import (requested in user testing), with the same timeline.
+5. Quote and invoice from the approved brief.
+6. Partner integrations: book blueprint into Inkloom, event brief into Lufolio, a public library of checklist packs.
 
-1. **Client answer link, in the client's language**: the client taps (a)/(b)/(c), types or answers by voice, in Hindi, Gujarati or another Indian language (Sarvam translation and read-aloud). Answers come back through WhatsApp and fill the brief, quoted in the client's own words; the same link lets the client approve the brief. No database.
-2. **Whole-chat import with a decision timeline**: share or upload a WhatsApp chat export (.txt/.zip, Android and iPhone formats, voice notes included), reviewed day by day, with a dated history for each decision and conflicts across days.
-3. **Checklist packs for any trade**: build your own checklist (AI drafts, you edit), plus built-in Books & ghostwriting ("like [book]" via Open Library, Markdown outline export) and Events packs. Each pack is tested on requests generated with Adaption Invent a Dataset, with accuracy published per pack.
-
-The private Adaption-trained model from the Round 1 plan was replaced by improvement 3: a fine-tuned model needs GPU hosting that can't be promised in 72 hours.
-
-After the event: Slack and Gmail import (requested in user testing), team workspaces with shared checklists.
+The private Adaption-trained model from the Round 1 plan was replaced by Round 3 improvement 3: a fine-tuned model needs GPU hosting that couldn't be promised in 72 hours.
 
 ## Known limitations
 
 - Voice notes: the audio itself isn't saved (the transcript is); max 10 minutes.
 - "Like X" works on sites that serve real HTML; app-style sites give generic options.
 - Sharing straight from WhatsApp's Share menu needs Android (Chrome/Edge): Safari on iPhone doesn't support the Web Share Target standard. Everything else works on iPhone; there, copy the message and tap **Paste**, or pick a voice note with the mic button (if Safari can't decode it, the file goes to Sarvam as-is, up to 30 s).
+- Live call mode writes down both voices; it does not yet tell the freelancer from the client.
 - Model output varies run to run; guards and the quote check keep that from turning into invented facts, but a borderline decision can still be marked settled (see eval).
 - Rate limits are per server instance.
 
 ## Contribution and disclosures
 
-- **Heet Parikh** (full-stack): product design, UI, API, prompts and schemas, quote verifier, checklists, Scope Shield, voice notes, decoder, MCP server, tests and evaluation, deployment, documentation.
-- **AI assistance**: an AI coding assistant (Claude) was used while building this project, including drafting code and tests, which were reviewed, run and adjusted. All code was written during the official build window (from 10 Dec 2026, 10:00 IST); see the commit history.
+- **Heet Parikh** (team leader, full-stack): product design, UI, API, prompts and schemas, quote verifier, checklists and packs, Scope Shield, voice notes, decoder, MCP server, answer link, chat import, live call mode, tests and evaluation, the Adaption datasets, deployment, documentation.
+- **AI assistance**: an AI coding assistant (Claude) was used while building this project, including drafting code and tests, which were reviewed, run and adjusted. All code was written during the official build windows (Round 2 from 10 Dec 2026, 10:00 IST; Round 3 from 16 Dec 2026, 23:59 IST); see the commit history. The hand check of the per-pack evaluation was a first pass by the AI assistant, reviewed by Heet.
 - **Scaffold**: started from `create-next-app`.
