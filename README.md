@@ -108,9 +108,10 @@ node e2e/chat.mjs <url> <outDir>       # chat import: iPhone .zip and Android fi
 node e2e/call.mjs <url> <outDir>       # live call: sample call and a fake microphone
 node e2e/packs.mjs <url> <outDir>      # packs, custom checklist builder, "like [book]", blueprint
 node e2e/tour.mjs <url> <outDir>       # the 60-second tour: first visit, shown once, project tour, phone, never in automated browsers
+node e2e/a11y.mjs <url> <outDir>       # axe-core (WCAG 2.2 AA + best practices) on every screen and dialog, desktop and phone
 ```
 
-All the browser tests pass against the live site. Manual: a OnePlus Nord 3 5G shared 2 exported WhatsApp chats to the installed app; both imported.
+All the browser tests pass against the live site, and axe finds no accessibility problems on any screen. Lighthouse on the live site: Accessibility, Best Practices and SEO 100 on mobile and desktop (the client answer page is kept out of search engines on purpose); Performance 99-100 on desktop and 91-99 on mobile (it varies from run to run). Manual: a OnePlus Nord 3 5G shared 2 exported WhatsApp chats to the installed app; both imported.
 
 [eval/cases.json](eval/cases.json): websites, apps, logos, videos, Hinglish, a long email, contradictions, a prompt-injection attempt and a message with contact details. Each case lists the vague words that must be flagged and the decisions that must **not** be marked settled.
 
