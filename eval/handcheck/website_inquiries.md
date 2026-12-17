@@ -1,5 +1,7 @@
 # Hand check: website_inquiries.csv (Website, ai mode)
 
+**Tally: dataset label right 6/20, BriefReady right 7/20.** First pass by an AI assistant, reviewed by Heet.
+
 For each row, tick whether the dataset label is right and whether BriefReady is right.
 
 ## Row 2 (en)
@@ -11,7 +13,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("a website for my restaurant")
 - **BriefReady unclear:** "let me know the cost", "No date was given for completion.", "No style or reference was provided."
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Facts right; wrong only for two unquoted notes ('No date was given…'). Fixed after this run: unquoted items are dropped.
 
 ## Row 4 (en)
 
@@ -22,7 +24,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("website for my coaching classes"), features ("student login, fee payment, and a blog section"), budget ("1 lakh")
 - **BriefReady unclear:** "No deadline was mentioned in the request"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset: design is not settled ('you just do the design'). BriefReady: 'Domain and hosting I will handle' not recorded; an unquoted note.
 
 ## Row 5 (en)
 
@@ -33,7 +35,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("professional clinic website"), purpose ("for my practice in"), features ("online booking and a patient portal"), features ("booking"), budget ("Budget is 40k"), deadline ("by next Monday"), hosting (".com domain")
 - **BriefReady unclear:** "professional"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 8 (hinglish)
 
@@ -44,7 +46,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** features ("simple website chahiye"), budget ("around 10k hi de sakta hu"), budget ("10k"), pages ("3 ya 4")
 - **BriefReady unclear:** "simple", "premium hona chahiye", "Jaldi bana do please"; conflict: "simple website chahiye" vs "premium hona chahiye"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: 'simple website' filed as a feature; 'shayad 3 ya 4' pages shown as confirmed.
 
 ## Row 12 (en)
 
@@ -55,7 +57,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("website for my boutique"), budget ("10k")
 - **BriefReady unclear:** "modern", "ASAP", "premium and high-end like the Gucci site", "very simple and basic"; conflict: "premium and high-end like the Gucci site" vs "very simple and basic"; "10k" vs "premium and high-end like the Gucci site"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset: design and deadline (ASAP) are not settled. BriefReady caught both conflicts.
 
 ## Row 20 (hinglish)
 
@@ -66,7 +68,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("small bakery in Pune"), purpose ("modern website"), budget ("around 10k"), budget ("10k")
 - **BriefReady unclear:** "modern", "ASAP", "premium", "like the Starbucks site", "jaldi"; conflict: "premium like the Starbucks site" vs "budget is very tight"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: 'maybe around 10k' shown as a confirmed 10k (hedge guard fixed after this run).
 
 ## Row 22 (en)
 
@@ -77,7 +79,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("need a website"), features ("a menu"), features ("table reservation feature"), budget ("pay about 20k"), budget ("20k"), deadline ("need it in 10 days"), deadline ("in 10 days")
 - **BriefReady unclear:** "colorful and vibrant"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset lists every decision as settled.
 
 ## Row 24 (hinglish)
 
@@ -88,7 +90,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("simple website"), pages ("5 pages"), pages ("Home, About, Projects, and Contact"), pages ("Home, About, Projects"), budget ("around 15k only"), budget ("15k"), hosting ("domain and hosting done by you")
 - **BriefReady unclear:** "simple", "jaldi", "maybe 4-5 pages like Home, About, Projects, and Contact", "very premium and modern", "ASAP"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: 'maybe 4-5 pages like…' shown as confirmed pages; budget vs premium conflict missed.
 
 ## Row 26 (en)
 
@@ -99,7 +101,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("a website"), pages ("menu page"), features ("online booking")
 - **BriefReady unclear:** "jaldi", "modern like the Starbucks site", "not too costly, maybe around 15k", "ASAP", "You want the site completed quickly.", "Unclear point"; conflict: "small" vs "online booking"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: false conflict 'small' vs 'online booking'; filler items.
 
 ## Row 30 (en)
 
@@ -110,7 +112,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("a modern website"), budget ("around 25k"), budget ("25k"), features ("old page is down")
 - **BriefReady unclear:** "modern", "like the Starbucks one", "ASAP"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset: design, deadline, budget are hedged, not settled. BriefReady: 'old page is down' filed as a feature; 'maybe around 25k' confirmed.
 
 ## Row 31 (en)
 
@@ -121,7 +123,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("website for my imitation jewellery shop in Jaipur called Sparkle & Glow"), purpose ("for my imitation jewellery"), purpose ("imitation jewellery shop in Jaipur called Sparkle & Glow")
 - **BriefReady unclear:** "modern and premium like the Starbucks site", "not too costly, maybe around 15k", "ASAP"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset lists every decision as settled.
 
 ## Row 34 (en)
 
@@ -132,7 +134,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("small bakery in Jaipur"), budget ("15k rupees"), deadline ("in 2 weeks"), deadline ("2 weeks")
 - **BriefReady unclear:** "modern", "ASAP", "simple", "like the Starbucks site", "jaldi", "very premium with lots of animations"; conflict: "keep the price low" vs "very premium with lots of animations"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: 'maybe in 2 weeks' shown as a confirmed deadline (hedge guard fixed after this run).
 
 ## Row 38 (hinglish)
 
@@ -143,7 +145,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("website chahiye"), features ("online booking ho"), features ("booking"), budget ("around 8-9k"), budget ("9k"), deadline ("kal tak bana sakte ho")
 - **BriefReady unclear:** "design simple hona chahiye"; conflict: "simple" vs "online booking ho"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: weak conflict 'simple' vs 'online booking'.
 
 ## Row 42 (en)
 
@@ -154,7 +156,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** budget ("around 15k"), budget ("15k"), deadline ("by next week")
 - **BriefReady unclear:** "ASAP", "modern and simple, maybe like the Starbucks site but not too costly", "I don't have any photos or text ready yet"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: the bakery purpose not recorded.
 
 ## Row 46 (hi)
 
@@ -165,7 +167,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("एक website चाहिए"), pages ("सिर्फ एक page चाहिए"), features ("बहुत सारे categories और sections"), budget ("₹20,000 है")
 - **BriefReady unclear:** "बहुत सारे categories और sections", "Unclear point"; conflict: "सिर्फ एक page चाहिए" vs "बहुत सारे categories और sections भी चाहिए"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset: content not settled; one page vs many sections conflict not marked. BriefReady: 'बहुत सारे sections' both confirmed and unclear; a filler item.
 
 ## Row 47 (hi)
 
@@ -176,7 +178,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** features ("simple website"), features ("doctor की booking"), budget ("Budget 1 lakh है लेकिन मुझे यह very cheap में चाहिए")
 - **BriefReady unclear:** "simple", "very cheap में चाहिए", "कल तक डेमो भेज सकते हैं", "Wants simple website but no design references or style details provided."; conflict: "simple" vs "doctor की booking"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: 'simple website' filed as a feature; budget quote includes 'very cheap'; weak conflict.
 
 ## Row 48 (hinglish)
 
@@ -187,7 +189,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("ek website chahiye"), content ("Content and photos main dunga"), budget ("Budget is 1 lakh")
 - **BriefReady unclear:** "decent design bana do", "not too costly", "Contact me soon"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 52 (hi)
 
@@ -198,7 +200,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("वेबसाइट चाहिए"), budget ("बजट 1 लाख है"), features ("ऑनलाइन अपॉइंटमेंट")
 - **BriefReady unclear:** "दिखने में modern लगे", "हमें सस्ता चाहिए"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: 'बहुत सिंपल' vs 'बहुत एडवांस' not flagged.
 
 ## Row 57 (en)
 
@@ -209,7 +211,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("small bakery in Pune"), budget ("₹45,000"), deadline ("by next month")
 - **BriefReady unclear:** "modern", "ASAP", "simple like the Starbucks site but not too costly", "very cheap since I am just starting", "jaldi"; conflict: "₹45,000" vs "very cheap since I am just starting"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset lists every decision as settled.
 
 ## Row 58 (hinglish)
 
@@ -220,4 +222,4 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** purpose ("build a booking site"), features ("booking"), budget ("under 20,000 rupees only"), budget ("20,000 rupees"), features ("works on mobile also")
 - **BriefReady unclear:** "quickly jaldi karna hai because we are launching soon", "thoda premium feel"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 

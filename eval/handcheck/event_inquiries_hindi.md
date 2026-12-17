@@ -1,5 +1,7 @@
 # Hand check: event_inquiries_hindi.csv (Event, ai mode)
 
+**Tally: dataset label right 17/20, BriefReady right 11/20.** First pass by an AI assistant, reviewed by Heet.
+
 For each row, tick whether the dataset label is right and whether BriefReady is right.
 
 ## Row 4 (hi)
@@ -8,10 +10,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, venue, audience, budget
 - **Dataset says vague:** "बहुत कम"; conflict: "सब कुछ luxurious हो" vs "खर्च बहुत कम रहे"
-- **BriefReady confirmed:** event_type ("corporate offsite के लिए जयपुर जाना है"), event_type ("corporate offsite"), audience ("50 employees होंगे और budget ₹500 प्रति व्यक्ति है खाने के लिए"), budget ("budget ₹500"), budget ("₹500 प्रति व्यक्ति है खाने के लिए"), food ("खाने के लिए")
-- **BriefReady unclear:** "luxurious हो पर खर्च बहुत कम रहे"
+- **BriefReady confirmed:** event_type ("corporate offsite"), audience ("50 employees होंगे और budget ₹500 प्रति व्यक्ति है खाने के लिए"), budget ("budget ₹500"), budget ("₹500 प्रति व्यक्ति है खाने के लिए")
+- **BriefReady unclear:** "luxurious हो पर खर्च बहुत कम रहे।"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Missed the city (जयपुर) as venue. Luxurious-vs-cheap pull flagged as unclear.
 
 ## Row 6 (hi)
 
@@ -19,10 +21,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, budget
 - **Dataset says vague:** "इंटीमेट", "लोकल टैलेंट", "मेनू प्लानिंग", "थोड़ी दिक्कत", "प्रागमैटिक सॉल्यूशन", "स्मूथ चल सके"
-- **BriefReady confirmed:** budget ("बजट लगभग ₹1,50,000 है"), budget ("₹1,50,000")
-- **BriefReady unclear:** "मेनू प्लानिंग की हेल्प चाहिए", "इवेंट स्मूथ चल सके", "मॉस्को स्टाइल में एक इंटीमेट होम गैदरिंग रखनी है"
+- **BriefReady confirmed:** food ("लोकल टैलेंट और मेनू प्लानिंग की हेल्प चाहिए"), budget ("₹1,50,000 है"), budget ("₹1,50,000")
+- **BriefReady unclear:** "मॉस्को स्टाइल में एक इंटीमेट होम गैदरिंग रखनी है"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Food confirmed from 'मेनू प्लानिंग की हेल्प चाहिए': a request for help, not a food choice.
 
 ## Row 10 (hi)
 
@@ -30,10 +32,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, venue, audience, budget
 - **Dataset says vague:** none
-- **BriefReady confirmed:** event_type ("sangeet"), audience ("200 लोग"), budget ("budget 5 लाख है")
+- **BriefReady confirmed:** event_type ("sangeet function arrange करना है"), event_type ("sangeet"), audience ("200 लोग होंगे"), audience ("200 लोग"), budget ("budget 5 लाख है"), venue ("venue चाहिए जो जयपुर में हो और parking की जगह हो")
 - **BriefReady unclear:** none
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 12 (hi)
 
@@ -41,10 +43,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, audience, budget
 - **Dataset says vague:** "छोटा होना चाहिए", "बहुत बड़ी जगह चाहिए"; conflict: "venue छोटा होना चाहिए" vs "हमें बहुत बड़ी जगह चाहिए"
-- **BriefReady confirmed:** event_type ("workshop"), budget ("budget ₹5,000"), budget ("₹5,000"), audience ("10 लोग")
-- **BriefReady unclear:** none
+- **BriefReady confirmed:** event_type ("workshop"), budget ("budget ₹5,000"), budget ("₹5,000"), audience ("10 लोग आएंगे"), audience ("10 लोग")
+- **BriefReady unclear:** "venue छोटा होना चाहिए, पर हमें बहुत बड़ी जगह चाहिए ताकि सब आराम से घूम सकें"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: Small-vs-big venue flagged as unclear (quote covers both halves), not as a conflict.
 
 ## Row 15 (hi)
 
@@ -52,10 +54,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type
 - **Dataset says vague:** "हाई प्रोफाइल क्लाइंट्स", "एक्सक्लूसिव", "टोक्यो स्टाइल", "बेस्पोक मेनू", "बजट की कोई प्रॉब्लम नहीं है", "सीमलेस"
-- **BriefReady confirmed:** food ("बेस्पोक मेनू बना सकें")
-- **BriefReady unclear:** "टोक्यो स्टाइल में", "बजट की कोई प्रॉब्लम नहीं है"
+- **BriefReady confirmed:** food ("बेस्पोक मेनू बना सकें"), done ("सर्विस लॉजिस्टिक्स सीमलेस होनी चाहिए")
+- **BriefReady unclear:** "टोक्यो स्टाइल में", "कोई प्रॉब्लम नहीं है"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: 'सर्विस लॉजिस्टिक्स सीमलेस' taken as definition of done; food over-claimed; home dining event type missed.
 
 ## Row 18 (hi)
 
@@ -63,10 +65,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, venue, audience, registration, sponsors, done
 - **Dataset says vague:** "budget भी फ्लेक्सिबल है", "शायद दिसंबर के अंत में या जनवरी की शुरुआत में", "कोई अच्छी जगह", "बाकी सब जल्दी बता दो"
-- **BriefReady confirmed:** event_type ("annual offsite प्लान कर रहे हैं"), audience ("लगभग 40-50 लोग होंगे"), audience ("50 लोग")
-- **BriefReady unclear:** "भी फ्लेक्सिबल है बस ज़्यदा महंगा नहीं होना चाहि", "दिसंबर के अंत में या जनवरी की शुरुआत में कर लेंगे", "अच्छी जगह", "जल्दी बता दो", ". venue दिल्ली NCR में कोई अच्छी जगह बताइए।"
+- **BriefReady confirmed:** event_type ("annual offsite प्लान कर रहे हैं"), audience ("लगभग 40-50 लोग होंगे"), audience ("50 लोग"), date ("दिसंबर के अंत में या जनवरी की शुरुआत में कर लेंगे")
+- **BriefReady unclear:** "भी फ्लेक्सिबल है बस ज़्यदा महंगा नहीं होना चाहि", "venue दिल्ली NCR में कोई अच्छी जगह बताइए", "जल्दी"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset: registration, sponsors, done are not in the text. BriefReady: 'Dec end or Jan start' shown as a confirmed date.
 
 ## Row 19 (hi)
 
@@ -74,10 +76,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, venue, audience, food
 - **Dataset says vague:** "मार्च के अंत में कभी", "ज़्यादा महंगा नहीं", "जल्दी बताओ"
-- **BriefReady confirmed:** event_type ("product launch प्लान कर रहे हैं"), event_type ("product launch"), audience ("लगभग 50 लोग आएंगे"), audience ("लगभग 50 लोग"), food ("खाने का इंतज़ाम ज़रूर करवाना है")
-- **BriefReady unclear:** "मार्च के अंत में कभी हो जाएगा", "ज़्यादा महंगा नहीं होना चाहिए", "sponsors के बारे में अभी कुछ तय नहीं किया", "registration कैसे होगा ये भी क्लियर नहीं है", "जल्दी बताओ क्या possible है"
+- **BriefReady confirmed:** event_type ("product launch प्लान कर रहे हैं"), event_type ("product launch"), audience ("लगभग 50 लोग आएंगे"), audience ("लगभग 50 लोग")
+- **BriefReady unclear:** "मार्च के अंत में कभी", "ज़्यादा महंगा नहीं होना चाहिए", "बैंगलोर में", "खाने का इंतज़ाम ज़रूर करवाना है", "sponsors के बारे में अभी कुछ तय नहीं किया", "registration कैसे होगा ये भी क्लियर नहीं है", "जल्दी बताओ क्या possible है"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: City flagged as unclear (venue still to find): acceptable.
 
 ## Row 26 (hi)
 
@@ -85,10 +87,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, venue, audience, budget
 - **Dataset says vague:** "छोटा सा", "कुछ स्पेशल आइडिया"
-- **BriefReady confirmed:** event_type ("बैंगलोर में एक छोटा सा फैमिली फंक्शन"), audience ("करीब 50 लोगों के लिए"), audience ("करीब 50 लोगों")
+- **BriefReady confirmed:** event_type ("एक छोटा सा फैमिली फंक्शन"), audience ("करीब 50 लोगों के लिए"), audience ("करीब 50 लोगों")
 - **BriefReady unclear:** "बजट 30 हज़ार में मैनेज होगा या नहीं", "जल्दी बताओ"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset: budget is 'पता नहीं 30 हज़ार में मैनेज होगा', not settled. BriefReady: missed बैंगलोर as venue.
 
 ## Row 28 (hi)
 
@@ -96,10 +98,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, audience, budget
 - **Dataset says vague:** "फरवरी में कभी", "कोई अच्छी जगह", "अभी तय नहीं हुआ है", "कुछ फाइनल नहीं किया"
-- **BriefReady confirmed:** event_type ("tech fest करवाना है"), event_type ("tech fest"), budget ("1.5 लख रुपये है")
-- **BriefReady unclear:** "फरवरी में कभी", "200-250 छात्र आएंगे", "कोई अच्छी जगह होनी चाहिए", "लगभग 1.5 लख रुपये है", "Registration का_process अभी तय नहीं हुआ है", "sponsors के बारे में भी कुछ फाइनल नहीं किया"
+- **BriefReady confirmed:** event_type ("tech fest"), budget ("1.5 लख रुपये है")
+- **BriefReady unclear:** "फरवरी में कभी", "200-250 छात्र आएंगे", "Venue दिल्ली में कोई अच्छी जगह होनी चाहिए", "date is vague February timing alternative reading 2 of 2 for date question options: [["
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: One junk unclear item (model text 'date is vague February timing…', flagged as quote not found).
 
 ## Row 29 (hi)
 
@@ -107,10 +109,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, audience, budget
 - **Dataset says vague:** "फरवरी में कभी", "ज़्यादा महंगा न हो"
-- **BriefReady confirmed:** event_type ("हैकाथोन"), audience ("लगभग 200 स्टूडेंट्स आएंगे"), budget ("बजट 50 हज़ार के आसपास रखना है")
-- **BriefReady unclear:** "फरवरी में कभी", "venue थोड़ा प्रीमियम चाहिए जो ज़्यादा महंगा न हो"; conflict: "venue थोड़ा प्रीमियम चाहिए जो ज़्यादा महंगा न हो" vs "बजट 50 हज़ार के आसपास रखना है"
+- **BriefReady confirmed:** event_type ("हैकाथोन कराना है"), audience ("लगभग 200 स्टूडेंट्स आएंगे"), budget ("बजट 50 हज़ार के आसपास रखना है")
+- **BriefReady unclear:** "फरवरी में कभी", "थोड़ा प्रीमियम चाहिए जो ज़्यादा महंगा न हो"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 32 (hi)
 
@@ -118,10 +120,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, date, venue, audience, budget
 - **Dataset says vague:** none
-- **BriefReady confirmed:** event_type ("conference organize करनी है"), event_type ("conference"), audience ("100 लोग"), budget ("budget ₹1 लाख है"), budget ("budget ₹1"), budget ("₹1 लाख है"), date ("date 20 जनवरी है"), date ("20 जनवरी"), registration ("रजिस्ट्रेशन process आप संभाल लेंगे")
-- **BriefReady unclear:** none
+- **BriefReady confirmed:** event_type ("conference organize करनी है"), event_type ("conference"), audience ("100 लोग आएंगे"), audience ("100 लोग"), budget ("budget ₹1 लाख है"), budget ("budget ₹1"), venue ("venue दिल्ली में होना चाहिए"), date ("date 20 जनवरी है"), date ("20 जनवरी")
+- **BriefReady unclear:** "रजिस्ट्रेशन process आप संभाल लेंगे"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 33 (hi)
 
@@ -129,10 +131,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** none
 - **Dataset says vague:** "मार्च में कभी", "छोटा सा", "फिलहाल क्लियर नहीं है", "अभी देखना है", "अच्छी जगह", "कुछ आईडिया"
-- **BriefReady confirmed:** event_type ("tech fest")
-- **BriefReady unclear:** "मार्च में कभी", "200 के आसपास स्टूडेंट्स आएंगे", "बजट तो फिलहाल क्लियर नहीं है", "ज़्यादा महंगा नहీं होना चाहिए", "अच्छी जगह", "जाए।registrations के बारे में भी कुछ आईडिया दीजिएगा कि कैसे मैनेज कर", "Unclear point"
+- **BriefReady confirmed:** event_type ("tech fest प्लान कर रहा है"), event_type ("tech fest")
+- **BriefReady unclear:** "मार्च में कभी", "200 के आसपास स्टूडेंट्स आएंगे", "बजट तो फिलहाल क्लियर नहीं है", "ज़्यादा महंगा नहీं होना चाहिए", "venue भी अभी देखना है कि दिल्ली में अच्छी जगह मिल जाए", "registrations के बारे में भी कुछ आईडिया दीजिएगा कि कैसे मैनेज करें"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 34 (hi)
 
@@ -141,9 +143,9 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **Dataset says settled:** event_type, venue, budget
 - **Dataset says vague:** none; conflict: "शनिवार को हो" vs "रविवार को करना बेहतर रहेगा"
 - **BriefReady confirmed:** event_type ("workshop"), budget ("बजट 2 लाख है")
-- **BriefReady unclear:** "रविवार को करना बेहतर रहेगा"
+- **BriefReady unclear:** "बेंगलुरु में होना चाहिए", "शनिवार को हो", "रविवार को करना बेहतर रहेगा"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: Sat-vs-Sun both flagged unclear, not paired as a conflict.
 
 ## Row 35 (hi)
 
@@ -152,9 +154,9 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **Dataset says settled:** event_type, audience
 - **Dataset says vague:** "कुछ ऐसे आइसब्रेकर गेम्स", "पिछले साल जैसा अच्छा इंतजाम"
 - **BriefReady confirmed:** audience ("लगभग 200 लड़के-लड़कियां हैं")
-- **BriefReady unclear:** "बजट फिक्स्ड नहीं है बस पिछले साल जैसा अच्छा इंतजाम होना चाहिए"
+- **BriefReady unclear:** "पिछले साल जैसा अच्छा इंतजाम होना चाहिए"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Farewell party (event type) not recorded.
 
 ## Row 37 (hi)
 
@@ -162,10 +164,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, venue, audience
 - **Dataset says vague:** "जल्दी से जल्दी", "कोई बड़ा venue"
-- **BriefReady confirmed:** event_type ("प्रोडक्ट लॉन्च इवेंट का कोटेशन"), venue ("लगभग 300 गेस्ट्स हैं और हमें दिल्ली में कोई बड़ा venue चाहिए"), venue ("इनडोर होगा पर अब लग रहा है आउटडोर बेहतर रहेगा।")
-- **BriefReady unclear:** "जल्दी से जल्दी"
+- **BriefReady confirmed:** event_type ("एक प्रोडक्ट लॉन्च इवेंट का कोटेशन"), audience ("300 गेस्ट्स हैं"), venue ("दिल्ली में कोई बड़ा venue चाहिए")
+- **BriefReady unclear:** "जल्दी से", "जल्दी"; conflict: "इनडोर होगा" vs "आउटडोर बेहतर रहेगा"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: Indoor-vs-outdoor conflict caught.
 
 ## Row 41 (hi)
 
@@ -173,10 +175,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, date, venue, audience, budget
 - **Dataset says vague:** none
-- **BriefReady confirmed:** event_type ("एक workshop"), event_type ("workshop"), audience ("100 लोगों"), budget ("₹20,000 का budget"), budget ("₹20,000"), date ("12 मार्च को"), date ("12 मार्च")
+- **BriefReady confirmed:** event_type ("एक workshop रखनी है"), event_type ("workshop"), audience ("100 लोगों के लिए ₹20,000 का budget है"), audience ("100 लोगों"), budget ("₹20,000 का budget है"), budget ("₹20,000"), date ("12 मार्च को दिल्ली में होगा"), date ("12 मार्च"), registration ("registration process आप संभाल लेंगे")
 - **BriefReady unclear:** none
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Registration confirmed from a question ('आप संभाल लेंगे?'); दिल्ली not recorded as venue.
 
 ## Row 43 (hi)
 
@@ -187,7 +189,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **BriefReady confirmed:** event_type ("घर में एक छोटा फंक्शन करना है")
 - **BriefReady unclear:** "तारीख अभी तय नहीं है"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset: 'घर में छोटा फंक्शन' does settle the event type.
 
 ## Row 53 (hi)
 
@@ -195,10 +197,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type, date, venue, budget
 - **Dataset says vague:** none
-- **BriefReady confirmed:** event_type ("बच्चों के लिए sports day organize करना है"), event_type ("sports day"), venue ("जगह स्कूल ग्राउंड होगी"), budget ("budget ₹50 हज़ार है"), budget ("budget ₹50"), date ("तारीख 10 जनवरी है"), date ("10 जनवरी")
+- **BriefReady confirmed:** event_type ("sports day organize"), event_type ("sports day"), venue ("जगह स्कूल ग्राउंड होगी"), budget ("budget ₹50 हज़ार है"), budget ("budget ₹50"), date ("तारीख 10 जनवरी है"), date ("10 जनवरी")
 - **BriefReady unclear:** none
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 55 (hi)
 
@@ -207,9 +209,9 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **Dataset says settled:** event_type, date, audience
 - **Dataset says vague:** "ज़्यादा महंगा नहीं होना चाहिए", "एकदम royal हो"
 - **BriefReady confirmed:** event_type ("अपनी बेटी के लिए एक birthday party"), event_type ("birthday party"), date ("15 तारीख को शाम 6 बजे"), audience ("लगभग 40 बच्चे आएंगे")
-- **BriefReady unclear:** "ज़्यादा महंगा नहीं", "decoration एकदम royal हो"
+- **BriefReady unclear:** "budget ज़्यादा महंगा नहीं होना चाहिए", "decoration एकदम royal हो"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 57 (hi)
 
@@ -217,7 +219,7 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** event_type
 - **Dataset says vague:** "साओ पाउलो स्टाइल में", "थोड़ी इंटिमेट हो", "लोकल वाइब्स के साथ", "उसकी पर्सनालिटी को रिफ्लेक्ट करे", "ज़्यादा महंगा न पड़े"
-- **BriefReady confirmed:** event_type ("सरप्राइज बर्थडे पार्टी ऑर्गनाइज")
+- **BriefReady confirmed:** event_type ("सरप्राइज बर्थडे पार्टी ऑर्गनाइज करनी है"), venue ("वेन्यू ऐसी होनी चाहिए जो उसकी पर्सनालिटी को रिफ्लेक्ट करे")
 - **BriefReady unclear:** "ज़्यादा महंगा न पड़े"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Venue confirmed from a vague wish ('पर्सनालिटी को रिफ्लेक्ट करे').

@@ -1,5 +1,7 @@
 # Hand check: ghostwriting_brief_eval.csv (Book / ghostwriting, ai mode)
 
+**Tally: dataset label right 13/20, BriefReady right 8/20.** First pass by an AI assistant, reviewed by Heet.
+
 For each row, tick whether the dataset label is right and whether BriefReady is right.
 
 ## Row 2 (hinglish)
@@ -8,10 +10,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader
 - **Dataset says vague:** "lots of research", "written simply", "common people", "thoda time lagega", "quality acchi honi chahiye"
-- **BriefReady confirmed:** genre ("a book on the history of Indian fabrics"), reader ("needs lots of research but written simply for common people")
-- **BriefReady unclear:** "thoda time lagega koi issue nahi", "quality acchi honi chahiye"
+- **BriefReady confirmed:** genre ("a book on the history of Indian fabrics"), research ("needs lots of research but written simply for common people"), reader ("written simply for common people")
+- **BriefReady unclear:** ", bas quality acchi honi chahiye"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: 'needs lots of research' taken as source material the client provides.
 
 ## Row 14 (hi)
 
@@ -19,10 +21,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre
 - **Dataset says vague:** "thoda"
-- **BriefReady confirmed:** genre ("अपनी poetry book publish करनी है"), research ("thoda editing and structuring chahiye")
-- **BriefReady unclear:** "Budget discuss karenge", "no date provided for completion or publishing deadline", "the exact nature of editing and structuring is vague without specifics on chapters or outline format"
+- **BriefReady confirmed:** done ("poetry book publish")
+- **BriefReady unclear:** "Budget discuss karenge"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: 'poetry book publish' filed as definition of done; poetry genre not recorded.
 
 ## Row 16 (en)
 
@@ -30,10 +32,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** reader, length, budget
 - **Dataset says vague:** "Something like Rich Dad Poor Dad jaisa", "very soon", "maybe less if you are new"
-- **BriefReady confirmed:** genre ("self-help book for young women"), genre ("self-help"), length ("Around 45k words"), budget ("45k"), budget ("up to 2 lakh, but maybe less if you are new"), budget ("2 lakh")
-- **BriefReady unclear:** "Something like", "very soon", "maybe less if you are new"
+- **BriefReady confirmed:** genre ("self-help book"), genre ("self-help"), reader ("young women"), length ("Around 45k words"), length ("45k words"), budget ("2 lakh")
+- **BriefReady unclear:** "Something like", "very soon"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset: genre (self-help) is settled but not listed. BriefReady read 45k words as length (word-count bug fixed).
 
 ## Row 20 (hinglish)
 
@@ -41,10 +43,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader, length, voice, outline, research, rights, deadline, budget, done
 - **Dataset says vague:** "something like 'Do No Harm'", "thoda tight", "jaldi"; conflict: "by march" vs "take 6 months"
-- **BriefReady confirmed:** genre ("memoir"), length ("around 40k words"), budget ("40k"), budget ("around 1.5 lakh total"), budget ("1.5 lakh")
+- **BriefReady confirmed:** genre ("memoir"), length ("around 40k words"), budget ("1.5 lakh")
 - **BriefReady unclear:** "something like", "150 pages", "jaldi", "like by march, but no rush actually, take 6 months if needed"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady flagged the March vs 6 months pull and the hedged 150 pages.
 
 ## Row 26 (en)
 
@@ -52,10 +54,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, deadline, budget
 - **Dataset says vague:** "something like 'Do No Harm'", "shorter", "jaldi", "lots of case studies"; conflict: "in 2 months" vs "very detailed"
-- **BriefReady confirmed:** genre ("write a memoir"), genre ("memoir"), deadline ("like in 2 months"), deadline ("in 2 months"), budget ("1.5 lakh")
-- **BriefReady unclear:** "something like", "150 pages", "jaldi", "very detailed with lots of case studies"
+- **BriefReady confirmed:** genre ("memoir about my 30 years in government hospitals"), genre ("memoir"), genre ("something like 'Do No Harm' but shorter"), deadline ("like in 2 months"), deadline ("in 2 months"), budget ("My budget is around 1.5 lakh"), budget ("1.5 lakh")
+- **BriefReady unclear:** "something like", "150 pages", "jaldi"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: A reference book ('like Do No Harm') filed as genre; 2 months vs very detailed conflict missed.
 
 ## Row 34 (en)
 
@@ -63,10 +65,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader, length, voice, outline, research, rights, deadline, budget, done
 - **Dataset says vague:** "something like 'When Breath Becomes Air'", "shorter", "professional tone"; conflict: "jaldi done by March end" vs "no rush take 6 months"
-- **BriefReady confirmed:** genre ("memoir about my 40 years in medicine"), genre ("memoir"), genre ("like 'When Breath Becomes Air' but shorter"), budget ("Budget around 1.5 lakh"), research ("You handle research from my old case notes")
-- **BriefReady unclear:** "something like", "150 pages", "professional tone", "jaldi"; conflict: "by March end" vs "no rush take 6 months"
+- **BriefReady confirmed:** genre ("memoir about my 40 years in medicine"), genre ("memoir"), deadline ("by March end"), budget ("1.5 lakh"), research ("You handle research from my old case notes")
+- **BriefReady unclear:** "something like", "150 pages", "professional", "jaldi done by March end, but also told my son no rush take 6 months", "Budget around 1.5 lakh"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: 'by March end' confirmed while also flagged against 'no rush take 6 months'.
 
 ## Row 37 (en)
 
@@ -74,10 +76,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, length
 - **Dataset says vague:** "let's discuss"
-- **BriefReady confirmed:** done ("help to finish my novel"), genre ("novel"), done ("half done but need someone to complete it"), done ("need someone to complete it"), genre ("genre is mystery, total length around 70k words"), length ("around 70k words"), budget ("70k")
+- **BriefReady confirmed:** genre ("novel"), done ("half done but need someone to complete it"), done ("need someone to complete it"), length ("around 70k words")
 - **BriefReady unclear:** "let's discuss"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 50 (en)
 
@@ -86,9 +88,9 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **Dataset says settled:** none
 - **Dataset says vague:** "a project"
 - **BriefReady confirmed:** none
-- **BriefReady unclear:** none
+- **BriefReady unclear:** "I am looking for a writer for a project"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
 
 ## Row 52 (en)
 
@@ -96,10 +98,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, length
 - **Dataset says vague:** "look very premium"
-- **BriefReady confirmed:** genre ("company history book for our 25th anniversary"), length ("around 100 pages")
-- **BriefReady unclear:** "very premium"
+- **BriefReady confirmed:** genre ("company history book"), length ("around 100 pages")
+- **BriefReady unclear:** "very premium", "no date given for delivery or anniversary event."
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Facts right; wrong only for an unquoted note ('no date given…'), dropped after this run.
 
 ## Row 69 (en)
 
@@ -107,10 +109,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** reader, outline, research, budget
 - **Dataset says vague:** "end of year"
-- **BriefReady confirmed:** genre ("textbook-style guide on micro-finance in rural India"), research ("you just write"), deadline ("end of year"), budget ("budget is 4 rupees"), budget ("4 rupees per word")
-- **BriefReady unclear:** "textbook-style guide on micro-finance in rural India", "language must be simple"
+- **BriefReady confirmed:** genre ("textbook-style guide on micro-finance in rural India"), reader ("The reader is specifically rural women, so language must be simple"), research ("We have the research data, you just write"), deadline ("end of year"), budget ("budget is 4 rupees")
+- **BriefReady unclear:** "simple"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset: genre not listed although stated.
 
 ## Row 75 (en)
 
@@ -119,9 +121,9 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **Dataset says settled:** genre, reader, length, voice, outline, research, rights, deadline, budget, done
 - **Dataset says vague:** "Not too long", "just the important stuff"
 - **BriefReady confirmed:** genre ("how-to guide for students on cracking engineering entrance exams"), outline ("you need to make one")
-- **BriefReady unclear:** "Not too long, just the important stuff", "written in a professional tone", "25k"
+- **BriefReady unclear:** "Not too long", "professional", "25k"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [x] BriefReady right  - notes: Dataset lists every decision as settled.
 
 ## Row 87 (en)
 
@@ -129,10 +131,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader, length, voice, outline, research, rights, deadline, budget, done
 - **Dataset says vague:** "Not sure about length", "Deadline is flexible"; conflict: "Deadline is flexible, take 6 months" vs "I need it by March"
-- **BriefReady confirmed:** genre ("cookbook with family recipes"), genre ("cookbook"), deadline ("by March for a launch"), budget ("Budget is 2 rupees"), budget ("2 rupees per word")
-- **BriefReady unclear:** "warm and personal, like a grandmother telling stories", "150 pages"
+- **BriefReady confirmed:** genre ("cookbook with family recipes"), genre ("cookbook"), voice ("like a grandmother telling stories")
+- **BriefReady unclear:** "150 pages", "take 6 months", "by March for a launch", "2 rupees per word"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset lists every decision as settled. BriefReady: '2 rupees per word' left unclear although it is an exact rate.
 
 ## Row 96 (hi)
 
@@ -140,10 +142,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, length, deadline, budget
 - **Dataset says vague:** "big book"
-- **BriefReady confirmed:** genre ("cookbook लिखवानी है"), genre ("cookbook"), genre ("for traditional Rajasthani food"), length ("approx 300 pages"), budget ("Budget is ₹40,000"), budget ("₹40,000")
-- **BriefReady unclear:** "by next month"
+- **BriefReady confirmed:** genre ("cookbook लिखवानी है"), genre ("traditional Rajasthani food"), length ("approx 300 pages"), budget ("₹40,000")
+- **BriefReady unclear:** "by next month", "The style of the book is not specified beyond being a cookbook for traditional food, lacking voice/sample details or chapter plan specifics. However no explicit vague word given. Actually no unclear point needed if nothing vague? Wait 'big book' is vague but length is settled by number. No other vague words. So only confirmed points."
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Facts right; wrong only for leaked model reasoning, dropped after this run.
 
 ## Row 124 (en)
 
@@ -151,10 +153,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader, length
 - **Dataset says vague:** "not too long each"
-- **BriefReady confirmed:** genre ("simple moral stories")
-- **BriefReady unclear:** "simple", "10 stories total", "not too long each", "can you write this", "no budget given"
+- **BriefReady confirmed:** none
+- **BriefReady unclear:** "simple", "10 stories total", "not too long", "no deadline given", "no budget given", "no delivery date given for the stories", "no payment amount mentioned", "no source material provided by client yet, but client is asking if freelancer can write it from scratch or needs inputs? Wait, rule says do not list missing info as points, instead write questions for checklist slots. So questions only."
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Moral stories for grandchildren (genre, reader) not recorded; unquoted notes.
 
 ## Row 141 (hinglish)
 
@@ -162,10 +164,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** reader, length, deadline
 - **Dataset says vague:** "thoda kam"
-- **BriefReady confirmed:** length ("around 60 chapters"), length ("60 chapters honi chahiye"), deadline ("within 3 weeks")
-- **BriefReady unclear:** "jaldi", "maybe 10k"
+- **BriefReady confirmed:** length ("Length around 60 chapters honi chahiye")
+- **BriefReady unclear:** "jaldi", "within 3 weeks", "maybe 10k", "thoda kam budget means vague amount even though maybe 10k is mentioned as a guess; also no currency confirmed and no confirmation it is final or max/min. The phrase thoda kam itself is vague. However maybe 10k is a number but hedged with maybe. Need to treat the amount as unclear because of hedging. But the instruction says quantities without numbers are unclear; here we have a number but hedged. Let's mark the budget quote as unclear because of", "thoda kam budget is vague and maybe 10k is uncertain; need to clarify if this is max or expected and currency. Since maybe 10k has a number but is hedged, treat as unclear per rules on hedged statements. Actually rule says quantities without numbers are unclear, but here there is a number with maybe. Let's output unclear for the budget phrase due to hedging and vagueness. But we already have a confirmed point for maybe 10k? The instruction says label confirmed only for things explicitly stated: amount, number of people, etc."
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [ ] dataset label right  - [ ] BriefReady right  - notes: Dataset: genre not listed although stated. BriefReady: 'within 3 weeks' left unclear; leaked model reasoning.
 
 ## Row 151 (hinglish)
 
@@ -173,10 +175,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader, length, outline, research, deadline
 - **Dataset says vague:** "thodi kam", "story telling jaisi", "baat kar lenge baad mein"
-- **BriefReady confirmed:** research ("purane notes hain jo main dunga research ke liye"), deadline ("March end tak chahiye")
-- **BriefReady unclear:** "maybe 200 pages se zyada nahi", "professional honi chahiye par story telling jaisi", "baad mein"
+- **BriefReady confirmed:** genre ("book likhwani hai"), reader ("entrepreneurs ke liye ho"), research ("purane notes hain jo main dunga research ke liye")
+- **BriefReady unclear:** "maybe 200 pages se zyada nahi", "professional", "March end tak chahiye", "Budget ke bare mein baat kar lenge baad mein"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 'March end tak' left unclear: cautious, acceptable.
 
 ## Row 153 (hinglish)
 
@@ -184,10 +186,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre
 - **Dataset says vague:** "thoda Indian flavor ho"
-- **BriefReady confirmed:** research ("main ek chef hu Goa se aur mera cookbook ready hai"), done ("cookbook ready hai bas likhne wala chahiye"), voice ("English me hona chahiye par thoda Indian flavor ho")
-- **BriefReady unclear:** "kya aapne pehle cookbook likha hai", "no budget amount provided for ghostwriting services"
+- **BriefReady confirmed:** none
+- **BriefReady unclear:** "kya aapne pehle cookbook likha hai"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Cookbook genre and 'English me' voice not recorded.
 
 ## Row 170 (en)
 
@@ -195,10 +197,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader, length
 - **Dataset says vague:** "very basic explanation", "ASAP"
-- **BriefReady confirmed:** genre ("guide on AI for small business"), length ("around 80 pages")
-- **BriefReady unclear:** "very basic explanation, no code, just concepts", "ASAP", "Unclear point", "Unclear point"
+- **BriefReady confirmed:** genre ("guide on AI for small business"), done ("no code, just concepts"), length ("around 80 pages")
+- **BriefReady unclear:** "very basic explanation, no code, just concepts", "ASAP", "no budget mentioned"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: 'no code, just concepts' filed as definition of done; an unquoted note.
 
 ## Row 177 (hi)
 
@@ -206,10 +208,10 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 
 - **Dataset says settled:** genre, reader, deadline, budget
 - **Dataset says vague:** none
-- **BriefReady confirmed:** genre ("अपनी कंपनी की history पर एक book लिखवानी है"), reader ("formal guide for new employees"), budget ("₹50,000 तक है"), deadline ("finished by December"), done ("Please share your portfolio")
-- **BriefReady unclear:** "The style of the book is not specified beyond being formal.", "The desired voice or tone of the book is not specified.", "The outline or chapter plan is not specified.", "Unclear point"
+- **BriefReady confirmed:** genre ("अपनी कंपनी की history पर एक book लिखवानी है"), reader ("formal guide for new employees"), budget ("Budget ₹50,000 तक है"), deadline ("finished by December")
+- **BriefReady unclear:** "The style and tone of the book are not fully defined beyond being formal."
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [ ] BriefReady right  - notes: Facts right; wrong only for an unquoted note, dropped after this run.
 
 ## Row 191 (en)
 
@@ -218,6 +220,6 @@ For each row, tick whether the dataset label is right and whether BriefReady is 
 - **Dataset says settled:** genre, voice
 - **Dataset says vague:** "professional tone", "soon"
 - **BriefReady confirmed:** genre ("ebook on weight loss")
-- **BriefReady unclear:** "professional tone", "soon", "Unclear point", "Unclear point"
+- **BriefReady unclear:** "professional tone", "soon"
 
-- [ ] dataset label right  - [ ] BriefReady right  - notes:
+- [x] dataset label right  - [x] BriefReady right  - notes: 
