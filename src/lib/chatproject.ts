@@ -121,13 +121,21 @@ export function quoteDate(quote: string, msgs: Msg[], spanStart?: number, review
  * Adds the values a review settled to the timeline. A decision gets a new entry only when a
  * later day's message says something different, so the same answer read twice isn't a change.
  */
+const AMOUNT = /(?:₹|rs\.?\s?|inr\s?)?\d[\d,]*(?:\.\d+)?\s?(?:k\b|lakhs?\b|lacs?\b|thousand\b|crores?\b|cr\b)?/gi;
+/** "Budget is 15k. We can increase it to 20k" → "20k": the history of an amount shows the amount. */
+function lastAmount(v: string): string {
+  const m = v.match(AMOUNT);
+  return m?.length ? m[m.length - 1].trim() : v;
+}
+
 export function addToTimeline(timeline: TimelineEntry[], review: Review, msgs: Msg[]): TimelineEntry[] {
   const out = [...timeline];
   const checklist = checklistOf(review);
   const { brief } = buildBrief(review.items, checklist);
   for (const f of brief) {
     if (!f.value || !f.quotes.length) continue;
-    const single = SINGLE.has(checklist.slots.find((s) => s.id === f.slot)?.kind ?? "");
+    const kind = checklist.slots.find((s) => s.id === f.slot)?.kind ?? "";
+    const single = SINGLE.has(kind);
     // the newest thing said about this decision, and when
     const dated = review.items
       .filter((i) => i.slot === f.slot && i.label === "confirmed" && i.quote && f.quotes.includes(i.quote))
@@ -138,7 +146,7 @@ export function addToTimeline(timeline: TimelineEntry[], review: Review, msgs: M
     if (!newest) continue;
     const quote = newest.i.quote!;
     // one value (a budget): the value itself; a list (features): the newest addition
-    const value = single ? f.value : stripPrefix(newest.i.statement) || quote;
+    const value = single ? (kind === "amount" ? lastAmount(f.value) : f.value) : stripPrefix(newest.i.statement) || quote;
     const history = out.filter((e) => e.slot === f.slot);
     const last = history[history.length - 1];
     if (last && (last.quote === quote || last.value === value)) continue;

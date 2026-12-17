@@ -118,6 +118,7 @@ describe("importing the demo chat", () => {
       [expect.stringContaining("15k"), 1],
       [expect.stringContaining("20k"), 8],
     ]);
+    expect(budget.map((b) => b.value)).toEqual(["15k", "20k"]);
     // "5 pages" on 1 Dec and "8 pages" on 8 Dec: the question names the dates
     expect(dateConflicts(last!, msgs).conflicts[0].question).toBe('On 1 Dec you said "5 pages", and on 8 Dec "8 pages". Which one should I go with?');
   });
