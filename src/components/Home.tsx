@@ -57,6 +57,7 @@ export default function Home({
           <p className="mt-4 max-w-xl text-lg text-ink-600">
             BriefReady highlights what the client actually said, flags what&apos;s vague, and writes the questions to send back on WhatsApp. Every fact in the brief points to the client&apos;s own words.
           </p>
+          <p className="mt-2 text-sm font-semibold text-ink-500">No sign-up and no login. Paste a message or try a sample below. Projects stay in this browser.</p>
 
           <div className="mt-6 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-ink-200">
             <label htmlFor="start" className="sr-only">
