@@ -1,13 +1,14 @@
 "use client";
 
 import { ArrowRight, ClipboardPaste, Loader2, MessageSquareText, Mic, PhoneCall, Send, ShieldCheck, Smartphone, Trash2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { readiness, type Project } from "@/lib/project";
 import type { SavedChecklist } from "@/lib/mychecklists";
 import { SAMPLES, type Sample } from "@/lib/samples";
 import type { Checklist } from "@/lib/types";
 import ChecklistPicker from "./ChecklistPicker";
 import { Logo, timeAgo } from "./ui";
+import { autoTour } from "./tour";
 
 export default function Home({
   projects,
@@ -42,6 +43,11 @@ export default function Home({
 }) {
   const [text, setText] = useState("");
   const [sample, setSample] = useState<Sample | undefined>();
+  // First visit: the 60-second tour (once per browser, never in automated browsers)
+  useEffect(() => {
+    const t = setTimeout(() => autoTour("home", '[data-tour="paste"]'), 700);
+    return () => clearTimeout(t);
+  }, []);
   const fileRef = useRef<HTMLInputElement>(null);
   const chatRef = useRef<HTMLInputElement>(null);
 
@@ -59,7 +65,7 @@ export default function Home({
           </p>
           <p className="mt-2 text-sm font-semibold text-ink-500">No sign-up and no login. Paste a message or try a sample below. Projects stay in this browser.</p>
 
-          <div className="mt-6 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-ink-200">
+          <div data-tour="paste" className="mt-6 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-ink-200">
             <label htmlFor="start" className="sr-only">
               Client message
             </label>
@@ -158,7 +164,7 @@ export default function Home({
               </p>
             )}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <div data-tour="samples" className="mt-3 flex flex-wrap items-center gap-1.5">
             <span className="text-xs text-ink-500">Try a sample:</span>
             {SAMPLES.map((s) => (
               <button
@@ -178,6 +184,7 @@ export default function Home({
                 onImportChat([new File([await res.blob()], "WhatsApp Chat - Priya Mehta.zip", { type: "application/zip" })]);
               }}
               disabled={!!busy}
+              data-tour="chat-sample"
               className="inline-flex items-center gap-1 rounded-full bg-wa-50 px-2.5 py-1 text-xs font-medium text-wa-700 ring-1 ring-wa-600/30 hover:ring-wa-600 disabled:opacity-50"
             >
               <MessageSquareText className="size-3.5" /> 2-week WhatsApp chat (2 voice notes)
@@ -185,6 +192,7 @@ export default function Home({
             <button
               onClick={onCall}
               disabled={!!busy}
+              data-tour="call-sample"
               className="inline-flex items-center gap-1 rounded-full bg-ink-900 px-2.5 py-1 text-xs font-medium text-white hover:bg-ink-800 disabled:opacity-50"
             >
               <PhoneCall className="size-3.5" /> Phone call with an author (live)

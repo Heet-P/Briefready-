@@ -203,7 +203,7 @@ function ClientBubble({
 
   return (
     <div className="flex max-w-[88%] flex-col items-start gap-1.5 self-start">
-      <div className="rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-[0_1px_1px_rgba(0,0,0,0.06)] ring-1 ring-ink-100">
+      <div data-tour="message" className="rounded-2xl rounded-tl-md bg-white px-4 py-3 shadow-[0_1px_1px_rgba(0,0,0,0.06)] ring-1 ring-ink-100">
         <div className="mb-1 flex items-center gap-2 text-[11px] font-semibold text-ink-500">
           <span>Client</span>
           <span aria-hidden>·</span>
@@ -504,7 +504,7 @@ export default function Conversation(props: ConversationProps) {
                 <Plus className="size-4" />
               </button>
             </form>
-            <div className="mt-3 rounded-xl bg-wa-50 p-2.5 ring-1 ring-wa-600/20">
+            <div data-tour="answer-link" className="mt-3 rounded-xl bg-wa-50 p-2.5 ring-1 ring-wa-600/20">
               <Btn variant="whatsapp" onClick={() => props.onSendQuestions("link")}>
                 <Link2 className="size-4" /> Send answer link
               </Btn>

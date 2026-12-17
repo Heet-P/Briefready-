@@ -16,7 +16,7 @@ Built for CodeEncoders Hackathon 2026 by team DuckDuckGo (Heet Parikh).
 4. **Paste the client's reply.** The brief fills in, each answer quoted from the reply, and the chat shows "This reply settled: Deadline, Pages, Budget…". The progress bar turns into **Ready to quote** once every decision that blocks the start is settled.
 5. **Mark as agreed.** From then on, Scope Shield checks every new client message: each ask is *already agreed*, *changes the agreement* or *new work*, with proof quoted, and a polite reply is drafted for you.
 
-Projects are saved in the browser, so you can come back to any client later. No sign-up, no login.
+Projects are saved in the browser, so you can come back to any client later. No sign-up, no login. First visit: a 60-second guided tour (driver.js); the **Tour** button in the header replays it.
 
 ## New in Round 3
 
@@ -107,6 +107,7 @@ node e2e/answer.mjs <url> <outDir>     # answer link: Hindi answers, a voice ans
 node e2e/chat.mjs <url> <outDir>       # chat import: iPhone .zip and Android files, voice notes, timeline, dated questions
 node e2e/call.mjs <url> <outDir>       # live call: sample call and a fake microphone
 node e2e/packs.mjs <url> <outDir>      # packs, custom checklist builder, "like [book]", blueprint
+node e2e/tour.mjs <url> <outDir>       # the 60-second tour: first visit, shown once, project tour, phone, never in automated browsers
 ```
 
 All the browser tests pass against the live site. Manual: a OnePlus Nord 3 5G shared 2 exported WhatsApp chats to the installed app; both imported.
@@ -171,7 +172,7 @@ MCP: add `{ "briefready": { "url": "https://briefready-liart-gamma.vercel.app/ap
 3. WhatsApp Business API: the client answers inside WhatsApp, no return link.
 4. Gmail and Slack import (requested in user testing), with the same timeline.
 5. Quote and invoice from the approved brief.
-6. Partner integrations: book blueprint into Inkloom, event brief into Lufolio, a public library of checklist packs.
+6. Partner integrations: a quote-checked logo brief into Inkloom's "describe the business" step once its models open, event brief into Lufolio, a public library of checklist packs.
 
 The private Adaption-trained model from the Round 1 plan was replaced by Round 3 improvement 3: a fine-tuned model needs GPU hosting that couldn't be promised in 72 hours.
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, MessagesSquare, MonitorSmartphone, Plus } from "lucide-react";
+import { Compass, FileText, MessagesSquare, MonitorSmartphone, Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { briefForClient, questionsForEmail, questionsForWhatsApp } from "@/lib/format";
 import {
@@ -38,6 +38,7 @@ import { unpackProject } from "@/lib/transfer";
 import { findReplyCode, packAsk, replyToMessage, unpackReply, type ReplyLink } from "@/lib/answerlink";
 import type { Picked } from "@/lib/review";
 import { Logo, copyText } from "./ui";
+import { autoTour, startTour } from "./tour";
 
 async function postJson<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -662,6 +663,14 @@ export default function App() {
           : undefined
       : undefined;
 
+  // The first review this browser opens: a 3-stop tour of the marks, the brief and the answer link
+  const reviewed = !!active?.review && !busy;
+  useEffect(() => {
+    if (!reviewed) return;
+    const t = setTimeout(() => autoTour("project", '[data-tour="answer-link"]'), 900);
+    return () => clearTimeout(t);
+  }, [reviewed, active?.id]);
+
   return (
     <div className="flex h-dvh flex-col">
       <header className="z-10 flex shrink-0 items-center justify-between gap-3 border-b border-ink-200 bg-white/90 px-4 py-2.5 backdrop-blur">
@@ -684,6 +693,14 @@ export default function App() {
               ))}
             </select>
           )}
+          <button
+            onClick={() => startTour(active ? "project" : "home")}
+            aria-label="Take the 60-second tour"
+            title="Take the 60-second tour"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-ink-700 hover:bg-ink-100"
+          >
+            <Compass className="size-4" /> <span className="hidden sm:inline">Tour</span>
+          </button>
           {active && (
             <button
               onClick={() => setSending(true)}
