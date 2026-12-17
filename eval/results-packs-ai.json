@@ -5238,7 +5238,4223 @@
           "mode": "ai"
         }
       ]
+    },
+    "event_inquiries_hindi.csv": {
+      "summary": {
+        "pack": "Event",
+        "mode": "ai",
+        "rowsInFile": 60,
+        "rowsUsed": 58,
+        "dropped": {
+          "decision ids not exactly once": 2
+        },
+        "fixed": {
+          "vague": 16
+        },
+        "aiAnswered": "58/58",
+        "errors": 0,
+        "quotesReal": "100% (324/324)",
+        "guessesShownAsFacts": "7.1% (26/365)",
+        "settledRecall": "73.2% (115/157)",
+        "confirmedPrecision": "81.6% (115/141)",
+        "vagueRecall": "55.5% (81/146)",
+        "conflictsCaught": "1/6",
+        "conflictFalseAlarms": "1/52",
+        "byLanguage": {
+          "hi": {
+            "rows": 58,
+            "settledRecall": "73.2%",
+            "guesses": "7.1%"
+          }
+        },
+        "medianSeconds": "1.4",
+        "minutes": "0.7"
+      },
+      "rows": [
+        {
+          "i": 0,
+          "language": "hi",
+          "missedSettled": [
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "तारीख कन्फ्यूजन में है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 1,
+          "language": "hi",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बहुत जनरेशनल गैप",
+            "तनाव रहता है",
+            "कहीं बुजुर्ग और बच्चे आपस में न लड़ें"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 2,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type",
+            "audience"
+          ],
+          "missedVague": [
+            "ज़्यादा नहीं",
+            "ऐसी होनी चाहिए जो अच्छी लगे लेकिन सस्ती हो"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 3,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [
+            "food"
+          ],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 4,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 5,
+          "language": "hi",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "इंटीमेट",
+            "लोकल टैलेंट",
+            "थोड़ी दिक्कत",
+            "प्रागमैटिक सॉल्यूशन"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 6,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "audience"
+          ],
+          "missedVague": [
+            "छोटा सा"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 7,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [
+            "खास ध्यान रखा जाए",
+            "इमोशनल नुआंस को समझने वाला",
+            "सीमलेस कम्युनिकेशन"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 8,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "date"
+          ],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 9,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 10,
+          "language": "hi",
+          "missedSettled": [
+            "event_type",
+            "date"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ पुराने रिवाज़ों",
+            "बुरा न लगे"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 11,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "छोटा होना चाहिए",
+            "बहुत बड़ी जगह चाहिए"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 12,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कोई अच्छा होटल"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 13,
+          "language": "hi",
+          "missedSettled": [
+            "event_type",
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "जगह अच्छी होनी चाहिए"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 14,
+          "language": "hi",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [
+            "food"
+          ],
+          "missedVague": [
+            "हाई प्रोफाइल क्लाइंट्स",
+            "एक्सक्लूसिव",
+            "बेस्पोक मेनू",
+            "सीमलेस"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 15,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "पहाड़ों में कोई रिसॉर्ट"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 16,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 17,
+          "language": "hi",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "budget भी फ्लेक्सिबल है",
+            "शायद दिसंबर के अंत में या जनवरी की शुरुआत में"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 18,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 19,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "venue"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 20,
+          "language": "hi",
+          "missedSettled": [
+            "venue",
+            "audience",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [
+            "थोड़ा टाइट है"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 21,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "कॉर्पोरेट प्लानिंग",
+            "वेन्यू कंस्ट्रेंट्स",
+            "क्लियर और एक्शनेबल डायरेक्टिव्स",
+            "प्रिसाइस"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 22,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type",
+            "audience"
+          ],
+          "missedVague": [
+            "छोटा सा"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 23,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "फरवरी में कभी भी"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 24,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "audience"
+          ],
+          "missedVague": [
+            "अभी कुछ तय नही है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 25,
+          "language": "hi",
+          "missedSettled": [
+            "venue",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "छोटा सा",
+            "कुछ स्पेशल आइडिया"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 26,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 27,
+          "language": "hi",
+          "missedSettled": [
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 28,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 29,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "venue"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 30,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "बाकी सब"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 31,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [
+            "registration"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 32,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "छोटा सा",
+            "अभी देखना है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 33,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 34,
+          "language": "hi",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ ऐसे आइसब्रेकर गेम्स"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 35,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 36,
+          "language": "hi",
+          "missedSettled": [
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कोई बड़ा venue"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 37,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "वेन्यू अभी फाइनल नहीं की है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 38,
+          "language": "hi",
+          "missedSettled": [
+            "venue",
+            "registration",
+            "sponsors",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "बजट तो फिक्स नहीं है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 39,
+          "language": "hi",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 40,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 41,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "food"
+          ],
+          "missedVague": [
+            "खाना भी ठीक हो"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 42,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "अपनी services"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 43,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "venue"
+          ],
+          "missedVague": [
+            "एक जगह",
+            "शहर के बीच में"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 44,
+          "language": "hi",
+          "missedSettled": [
+            "event_type"
+          ],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [
+            "पूरी तरह बदल दे",
+            "खास ध्यान देना",
+            "आर्टिस्टिक फ्लेयर होना जरूरी है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 45,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type",
+            "audience"
+          ],
+          "missedVague": [
+            "छोटा सा"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 46,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 47,
+          "language": "hi",
+          "missedSettled": [
+            "venue",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "कुछ",
+            "बहुत टाइट",
+            "शायद"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 48,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "छोटी"
+          ],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 49,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 50,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "event_type"
+          ],
+          "missedVague": [
+            "एक event",
+            "क्या options हैं"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 51,
+          "language": "hi",
+          "missedSettled": [
+            "venue",
+            "audience"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 52,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 53,
+          "language": "hi",
+          "missedSettled": [
+            "venue"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 54,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 55,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [
+            "अभी फाइनल नहीं की",
+            "सोचना है",
+            "कुछ पक्का नहीं है"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 56,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "साओ पाउलो स्टाइल में",
+            "थोड़ी इंटिमेट हो",
+            "लोकल वाइब्स के साथ",
+            "उसकी पर्सनालिटी को रिफ्लेक्ट करे"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 57,
+          "language": "hi",
+          "missedSettled": [
+            "event_type",
+            "food"
+          ],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        }
+      ]
+    },
+    "ghostwriting_brief_eval.csv": {
+      "summary": {
+        "pack": "Book / ghostwriting",
+        "mode": "ai",
+        "rowsInFile": 200,
+        "rowsUsed": 195,
+        "dropped": {
+          "settled/notSettled not lists": 3,
+          "decision ids not exactly once": 2
+        },
+        "fixed": {
+          "language": 18,
+          "vague": 19
+        },
+        "aiAnswered": "195/195",
+        "errors": 0,
+        "quotesReal": "100% (1142/1142)",
+        "guessesShownAsFacts": "6% (70/1170)",
+        "settledRecall": "51% (398/780)",
+        "confirmedPrecision": "85% (398/468)",
+        "vagueRecall": "63.6% (236/371)",
+        "conflictsCaught": "11/30",
+        "conflictFalseAlarms": "1/165",
+        "byLanguage": {
+          "en": {
+            "rows": 134,
+            "settledRecall": "50.2%",
+            "guesses": "6.4%"
+          },
+          "hinglish": {
+            "rows": 48,
+            "settledRecall": "51.1%",
+            "guesses": "5.5%"
+          },
+          "hi": {
+            "rows": 13,
+            "settledRecall": "66.7%",
+            "guesses": "4%"
+          }
+        },
+        "medianSeconds": "1.3",
+        "minutes": "5.2"
+      },
+      "rows": [
+        {
+          "i": 0,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 1,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "lots of research",
+            "written simply",
+            "common people"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 2,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 3,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 4,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [
+            "something scholarly but readable"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 5,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 6,
+          "language": "en",
+          "missedSettled": [
+            "voice",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 7,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 8,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 9,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 10,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "No rush"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 11,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "kind of like Atomic Habits"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 12,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [
+            "not sure about the length"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 13,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [
+            "thoda"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 14,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "research",
+            "budget"
+          ],
+          "missedVague": [
+            "sound like me"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 15,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 16,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 17,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "like a step-by-step plan"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 18,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 19,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "thoda tight"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 20,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "maybe a bit more"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 21,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 22,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "epic"
+          ],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 23,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 24,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 25,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "shorter"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 26,
+          "language": "en",
+          "missedSettled": [
+            "length",
+            "voice"
+          ],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [
+            "not sure about the length yet"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 27,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 28,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 29,
+          "language": "en",
+          "missedSettled": [
+            "voice"
+          ],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 30,
+          "language": "hinglish",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 31,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Kuch case studies"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 32,
+          "language": "en",
+          "missedSettled": [
+            "research",
+            "deadline",
+            "done"
+          ],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [
+            "like a lifestyle blog but in book form"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 33,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "shorter"
+          ],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 34,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [
+            "voice",
+            "research"
+          ],
+          "missedVague": [
+            "very calm and spiritual",
+            "some notes",
+            "no proper chapter list"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 35,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "some"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 36,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "budget",
+            "done"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 37,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length"
+          ],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [
+            "very practical steps"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 38,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 39,
+          "language": "hi",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 40,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [
+            "research",
+            "done"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 41,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 42,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 43,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 44,
+          "language": "hi",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "काफी detailed"
+          ],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 45,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [
+            "something inspirational like The Power of Now"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 46,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "small kids",
+            "you decide",
+            "No budget fixed yet"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 47,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 48,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 49,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "a project"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 50,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "length"
+          ],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 51,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 52,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 53,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [
+            "deadline"
+          ],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 54,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "not too complicated recipes"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 55,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 56,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 57,
+          "language": "hi",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 58,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too sad though"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 59,
+          "language": "hi",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "काफी short"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 60,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 61,
+          "language": "en",
+          "missedSettled": [
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 62,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 63,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [
+            "very detailed"
+          ],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 64,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [
+            "not too many ingredients"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 65,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "research",
+            "done"
+          ],
+          "missedVague": [
+            "some rough notes",
+            "into a book"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 66,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like Atomic Habits",
+            "for mindfulness",
+            "calm, soothing voice"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 67,
+          "language": "en",
+          "missedSettled": [
+            "outline"
+          ],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 68,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "outline"
+          ],
+          "guessed": [
+            "genre",
+            "deadline"
+          ],
+          "missedVague": [
+            "end of year"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 69,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "thoda funny aur casual tone",
+            "Kuch jaisa 'Atomic Habits' hota hai"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 70,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [
+            "thoda casual tone"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 71,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 72,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 73,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "voice",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "shorter"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 74,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "research",
+            "rights",
+            "deadline",
+            "budget",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 75,
+          "language": "en",
+          "missedSettled": [
+            "length",
+            "outline"
+          ],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 76,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "long guide",
+            "very detailed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 77,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 78,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not an issue",
+            "just make it good"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 79,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 80,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 81,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not too high"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 82,
+          "language": "en",
+          "missedSettled": [
+            "voice",
+            "outline",
+            "rights",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very short"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 83,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 84,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like a FAQ book"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 85,
+          "language": "en",
+          "missedSettled": [
+            "budget"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [
+            "Not sure about the genre exactly",
+            "maybe mix of Hindi and English poems",
+            "low"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 86,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Not sure about length",
+            "Deadline is flexible"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 87,
+          "language": "en",
+          "missedSettled": [
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "something inspiring"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 88,
+          "language": "hinglish",
+          "missedSettled": [
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 89,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "thoda business guide jaisi"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 90,
+          "language": "hi",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 91,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 92,
+          "language": "en",
+          "missedSettled": [
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "long"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 93,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 94,
+          "language": "en",
+          "missedSettled": [
+            "voice",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "tight"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 95,
+          "language": "hi",
+          "missedSettled": [
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "big book"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 96,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 97,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 98,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [
+            "मुझे नहीं पता कितना लंबा होगा"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 99,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "shorter"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 100,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "maybe",
+            "around",
+            "not too high"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 101,
+          "language": "en",
+          "missedSettled": [
+            "length",
+            "research"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very informal tone like a friend talking"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 102,
+          "language": "en",
+          "missedSettled": [
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "short ebook",
+            "deep content"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 103,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "detailed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 104,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 105,
+          "language": "hi",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 106,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 107,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [
+            "Nothing too theoretical",
+            "just practical stuff"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 108,
+          "language": "en",
+          "missedSettled": [
+            "voice",
+            "outline",
+            "research",
+            "deadline"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [
+            "no idea about the length",
+            "you decide",
+            "No strict deadline"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 109,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 110,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "research",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "no hurry actually"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 111,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 112,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "length",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "not sure how many poems yet"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 113,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "outline",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 114,
+          "language": "en",
+          "missedSettled": [
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very structured",
+            "work something out"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 115,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length"
+          ],
+          "guessed": [
+            "rights"
+          ],
+          "missedVague": [
+            "short"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 116,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 117,
+          "language": "hinglish",
+          "missedSettled": [
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 118,
+          "language": "en",
+          "missedSettled": [
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 119,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "outline",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 120,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "short"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 121,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 122,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "outline",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "like 'Shoe Dog' but for India",
+            "deep research",
+            "take your time"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 123,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 124,
+          "language": "en",
+          "missedSettled": [
+            "voice"
+          ],
+          "guessed": [
+            "deadline"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 125,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            true
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 126,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 127,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "outline",
+            "deadline"
+          ],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [
+            "tight"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 128,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 129,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [
+            "maybe you can help with that",
+            "negotiable"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 130,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 131,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [
+            "outline"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 132,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 133,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "outline"
+          ],
+          "guessed": [
+            "research",
+            "done"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 134,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "length",
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "others"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 135,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "very detailed",
+            "common people"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 136,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "outline",
+            "research",
+            "rights"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 137,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 138,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "adventurous and detailed",
+            "like a Lonely Planet but more personal"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 139,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [
+            "budget"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 140,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "thoda kam"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 141,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "done"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 142,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very detailed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 143,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "length",
+            "outline",
+            "rights",
+            "deadline",
+            "budget",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Budget is negotiable"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 144,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "rights"
+          ],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [
+            "something like Rupi Kaur",
+            "Length is not decided",
+            "Let's chat"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 145,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "short and crisp"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 146,
+          "language": "en",
+          "missedSettled": [
+            "length",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 147,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 148,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 149,
+          "language": "en",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [
+            "not too heavy on the tech jargon"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 150,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "length",
+            "outline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "thodi kam"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 151,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "outline",
+            "research",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 152,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [
+            "voice",
+            "research",
+            "done"
+          ],
+          "missedVague": [
+            "thoda Indian flavor ho"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 153,
+          "language": "en",
+          "missedSettled": [
+            "deadline"
+          ],
+          "guessed": [
+            "voice",
+            "budget"
+          ],
+          "missedVague": [
+            "accurate but easy to read"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 154,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 155,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very practical with examples"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 156,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 157,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 158,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "voice"
+          ],
+          "missedVague": [
+            "very formal"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 159,
+          "language": "en",
+          "missedSettled": [
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "short"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 160,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "Thoda help",
+            "Budget is low"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 161,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 162,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "a bit like"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 163,
+          "language": "hinglish",
+          "missedSettled": [
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very powerful language",
+            "like 'Rich Dad Poor Dad' jaisa feel"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 164,
+          "language": "en",
+          "missedSettled": [
+            "outline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "no rush, take your time"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 165,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "Thoda funny and engaging"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 166,
+          "language": "hinglish",
+          "missedSettled": [
+            "reader",
+            "voice",
+            "outline",
+            "rights",
+            "deadline",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 167,
+          "language": "en",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 168,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 169,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 170,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "outline",
+            "rights",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very detailed"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 171,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "I don't know how many pages"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 172,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "length"
+          ],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 173,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "deadline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "very strict syllabus alignment"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 174,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "outline"
+          ],
+          "missedVague": [
+            "maybe add some intro text"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 175,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "research"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "small traders",
+            "leadership development"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 176,
+          "language": "hi",
+          "missedSettled": [],
+          "guessed": [
+            "done"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 177,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 178,
+          "language": "hinglish",
+          "missedSettled": [
+            "voice",
+            "outline",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "report jaisi book",
+            "story mein badalna hai"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 179,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [
+            "Maybe a memoir style"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 180,
+          "language": "hinglish",
+          "missedSettled": [
+            "budget"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [
+            "ek idea hai",
+            "social issues par based ho",
+            "research kar sake"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 181,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [
+            "genre",
+            "done"
+          ],
+          "missedVague": [
+            "something new and original"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 182,
+          "language": "hinglish",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [
+            "genre",
+            "research"
+          ],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 183,
+          "language": "hinglish",
+          "missedSettled": [
+            "genre",
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "small ebook"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 184,
+          "language": "hinglish",
+          "missedSettled": [
+            "length"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 185,
+          "language": "en",
+          "missedSettled": [
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 186,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 187,
+          "language": "en",
+          "missedSettled": [
+            "genre",
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "deadline",
+            "budget"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 188,
+          "language": "hinglish",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 189,
+          "language": "en",
+          "missedSettled": [
+            "deadline"
+          ],
+          "guessed": [
+            "research"
+          ],
+          "missedVague": [
+            "kind of like Atomic Habits",
+            "Not sure about the length yet",
+            "some notes",
+            "do most of the research"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 190,
+          "language": "en",
+          "missedSettled": [
+            "voice"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 191,
+          "language": "en",
+          "missedSettled": [
+            "reader"
+          ],
+          "guessed": [
+            "genre"
+          ],
+          "missedVague": [
+            "short"
+          ],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 192,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "outline"
+          ],
+          "guessed": [],
+          "missedVague": [
+            "take your time",
+            "no rush really",
+            "flexible"
+          ],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 193,
+          "language": "en",
+          "missedSettled": [
+            "reader",
+            "length",
+            "voice",
+            "outline",
+            "research",
+            "rights",
+            "done"
+          ],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            true,
+            false
+          ],
+          "mode": "ai"
+        },
+        {
+          "i": 194,
+          "language": "en",
+          "missedSettled": [],
+          "guessed": [],
+          "missedVague": [],
+          "conflict": [
+            false,
+            false
+          ],
+          "mode": "ai"
+        }
+      ]
     }
   },
-  "ranAt": "2026-12-16T20:03:02.632Z"
+  "ranAt": "2026-12-17T02:10:14.716Z"
 }

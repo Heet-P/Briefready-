@@ -28,7 +28,7 @@ const DIR = "eval/datasets";
 const useAI = process.env.EVAL_MODE !== "rules";
 const LIMIT = Number(process.env.LIMIT) || Infinity;
 const ONLY = process.env.FILES?.split(",").map((s) => s.trim().toLowerCase());
-const CONCURRENCY = 3;
+const CONCURRENCY = Number(process.env.CONCURRENCY) || 3;
 
 /** RFC 4180 CSV: quoted fields, "" escapes, newlines inside quotes. */
 export function parseCsv(text: string): string[][] {
@@ -69,7 +69,7 @@ interface Gold {
   conflictQuotes: string[];
 }
 
-const packFor = (file: string): BuiltinType | null => (/book/i.test(file) ? "books" : /event/i.test(file) ? "events" : /website|site/i.test(file) ? "website" : null);
+const packFor = (file: string): BuiltinType | null => (/book|ghostwrit/i.test(file) ? "books" : /event/i.test(file) ? "events" : /website|site/i.test(file) ? "website" : null);
 const HEDGED_NUMBER = /\d|[०-९]|lakh|लाख|hazaa?r|हज़ार|हजार|thousand|hundred|सौ/i;
 
 /** The import fixes: drop broken rows, relabel language by script, hedged numbers are not vague. */
@@ -247,9 +247,14 @@ test(
         }
         md.push("", "- [ ] dataset label right  - [ ] BriefReady right  - notes:", "");
       }
-      writeFileSync(`eval/handcheck/${file.replace(/\.csv$/, "")}.md`, md.join("\n"));
+      // keep a sheet someone has started ticking
+      const sheet = `eval/handcheck/${file.replace(/\.csv$/, "")}.md`;
+      if (!existsSync(sheet) || !readFileSync(sheet, "utf8").includes("[x]")) writeFileSync(sheet, md.join("\n"));
     }
-    writeFileSync(`eval/results-packs-${useAI ? "ai" : "rules"}.json`, JSON.stringify({ results, ranAt: new Date().toISOString() }, null, 2));
+    // merge, so a run on some files keeps the others' results
+    const out = `eval/results-packs-${useAI ? "ai" : "rules"}.json`;
+    const before = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")).results : {};
+    writeFileSync(out, JSON.stringify({ results: { ...before, ...results }, ranAt: new Date().toISOString() }, null, 2));
   },
   60 * 60 * 1000,
 );

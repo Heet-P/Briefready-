@@ -1,0 +1,537 @@
+enhanced_prompt,enhanced_completion
+"हमारे सोसाइटी का स्पोर्ट्स डे अगले हफ्ते करवाना है पर तारीख कन्फ्यूजन में है, कोई 15 तारीख कह रहा है कोई 20, बता दें कि उस दिन ground मिल जाएगा या नहीं और ₹20,000 में सब हो जाएगा?","{
+""language"": ""hi"",
+""vague"": [
+""अगले हफ्ते"",
+""तारीख कन्फ्यूजन में है"",
+""कोई 15 तारीख कह रहा है कोई 20"",
+""ground मिल जाएगा या नहीं"",
+""₹20,000 में सब हो जाएगा""
+],
+""settled"": [
+""event_type"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""audience"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"नमस्ते, हमारे फैमिली रीयूनियन में बहुत जनरेशनल गैप की वजह से तनाव रहता है, क्या आप ऐसे न्यूट्रल कॉन्वर्सेशन स्टार्टर्स या एक्टिविटीज बता सकते हैं जिससे सबकी बातचीत सुलझ जाए? हमें डर है कि कहीं बुजुर्ग और बच्चे आपस में न लड़ें, इसलिए एक्सपर्ट गाइडेंस चाहिए।","{""language"": ""hi"", ""vague"": [""बहुत जनरेशनल गैप"", ""तनाव रहता है"", ""कहीं बुजुर्ग और बच्चे आपस में न लड़ें""], ""settled"": [""event_type""], ""notSettled"": [""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"हमारी स्टार्टअप टीम को अगले महीने somewhere in Bangalore एक छोटा सा product launch करना है, maybe around 15 तारीख के आसपास। हमें लगभग 50 लोग आने वाले हैं और budget भी ज़्यादा नहीं रखना चाहते, शायद 1 लाख के अंदर। venue ऐसी होनी चाहिए जो अच्छी लगे लेकिन सस्ती हो, और खाने का इंतज़ाम भी होना चाहिए। क्या आप बता सकते हैं कि यह possible है?","{""language"": ""hi"", ""vague"": [""अगले महीने"", ""somewhere in Bangalore"", ""maybe around 15 तारीख के आसपास"", ""लगभग 50 लोग"", ""ज़्यादा नहीं"", ""शायद 1 लाख के अंदर"", ""ऐसी होनी चाहिए जो अच्छी लगे लेकिन सस्ती हो""], ""settled"": [], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"नमस्ते, हमें corporate offsite के लिए जयपुर जाना है। 50 employees होंगे और budget ₹500 प्रति व्यक्ति है खाने के लिए। हम चाहते हैं कि सब कुछ luxurious हो पर खर्च बहुत कम रहे।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""बहुत कम""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": true,
+  ""conflictQuotes"": [
+    ""सब कुछ luxurious हो"",
+    ""खर्च बहुत कम रहे""
+  ]
+}"
+"सुनिए, ऑफिस के लिए corporate offsite प्लान करना है। ₹5000 प्रति व्यक्ति का budget है और जगह लोनावला होनी चाहिए। अगले महीने के पहले हफ्ते में 50 लोग जाएंगे। बस एक अच्छा resort देख लीजिए।","{
+""language"": ""hi"",
+""vague"": [""एक अच्छा resort""],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""],
+""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"हमारी स्टार्टअप टीम को अगले महीने किसी भी वीकडे पर एक छोटा सा corporate offsite प्लान करना है, शायद पुणे के आसपास कोई अच्छी जगह हो तो बताइए। हमारी काउंट लगभग 45 लोग है और बजट भी फिक्स नही है, बस ज़््यादा महंगा नहों होना चाहिए। कुछ लोगो को veg खाना चाहिए तो वो भी देख लीजियेगा।","{""language"": ""hi"", ""vague"": [""अगले महीने किसी भी वीकडे पर"", ""शायद पुणे के आसपास कोई अच्छी जगह"", ""लगभग 45 लोग"", ""बजट भी फिक्स नही है"", ""ज़््यादा महंगा नहों होना चाहिए""], ""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"हाय, मॉस्को स्टाइल में एक इंटीमेट होम गैदरिंग रखनी है जिसके लिए लोकल टैलेंट और मेनू प्लानिंग की हेल्प चाहिए। कांट्रैक्ट नेगोशिएशन में थोड़ी दिक्कत आ रही है, क्या आप कोई प्रागमैटिक सॉल्यूशन दे सकते हैं ताकि इवेंट स्मूथ चल सके? बजट लगभग ₹1,50,000 है।","{""language"":""hi"",""vague"":[""इंटीमेट"",""लोकल टैलेंट"",""मेनू प्लानिंग"",""थोड़ी दिक्कत"",""प्रागमैटिक सॉल्यूशन"",""स्मूथ चल सके""],""settled"":[""event_type"",""budget""],""notSettled"":[""date"",""venue"",""audience"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"हमारी स्टार्टअप टीम को दिसंबर में कहीं अच्छी जगह पर एक छोटा सा product launch करना है, लगभग 50 लोग आयेंगे और budget ज़्यदा महंगा नहीं होना चाहिए।","{""language"": ""hi"", ""vague"": [""दिसंबर में कहीं"", ""अच्छी जगह"", ""छोटा सा"", ""लगभग 50 लोग"", ""ज़्यदा महंगा नहीं""], ""settled"": [""event_type""], ""notSettled"": [""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"नमस्ते, हमें एक जापानी पर्सनल सेरेमनी के लिए इंटरप्रेशन सर्विसेज चाहिए जहाँ एटिकेट और टाइमिंग का खास ध्यान रखा जाए। इमोशनल नुआंस को समझने वाला कोई एक्सपर्ट बताओ जो प्राइवेट मोमेंट्स में सीमलेस कम्युनिकेशन करा सके, तारीख अभी कन्फर्म नहीं है।","{""language"":""hi"",""vague"":[""खास ध्यान रखा जाए"",""इमोशनल नुआंस को समझने वाला"",""सीमलेस कम्युनिकेशन""],""settled"":[""event_type""],""notSettled"":[""date"",""venue"",""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"देखिए हमें कॉन्फ्रेंस के लिए बुक करना है हॉल, 500 सीट्स चाहिए और प्रोजेक्टर भी, कीमत ₹1.5 लाख बताई गई थी पर हमें 1 लाख में ही चाहिए, वैसे तारीख 25 तारीख ही फाइनल है पर शायद बदल भी सकती है।","{
+""language"": ""hi"",
+""vague"": [""शायद बदल भी सकती है""],
+""settled"": [""event_type"", ""audience"", ""budget""],
+""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": true,
+""conflictQuotes"": [""तारीख 25 तारीख ही फाइनल है"", ""शायद बदल भी सकती है""]
+}"
+"भाई, एक sangeet function arrange करना है। 200 लोग होंगे और budget 5 लाख है। बस ऐसा venue चाहिए जो जयपुर में हो और parking की जगह हो।","{""language"":""hi"",""vague"":[],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"नमस्ते, हमारी फैमिली में दीदी की शादी है और माँ को कुछ पुराने रिवाज़ों से दिक्कत हो रही है, क्या आप ऐसे वेन्यू का सुझाव दे सकते हैं जहाँ थोड़ा मॉडर्न टच हो लेकिन बुजुर्गों को भी बुरा न लगे? बजट लगभग 2 लख रुपये है और तारीख फरवरी में कभी भी हो सकती है।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""कुछ पुराने रिवाज़ों"",
+    ""थोड़ा मॉडर्न टच"",
+    ""बुरा न लगे"",
+    ""कभी भी""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""audience"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"नमस्ते, हमें एक workshop करनी है। budget ₹5,000 है और 10 लोग आएंगे। venue छोटा होना चाहिए, पर हमें बहुत बड़ी जगह चाहिए ताकि सब आराम से घूम सकें।","{""language"":""hi"",""vague"":[""छोटा होना चाहिए"",""बहुत बड़ी जगह चाहिए""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":true,""conflictQuotes"":[""venue छोटा होना चाहिए"",""हमें बहुत बड़ी जगह चाहिए""]}"
+"Hi, हमें एक sangeet function arrange करना है। 200 लोग आएंगे और budget ₹3 लाख है। venue बेंगलुरु में कोई अच्छा होटल होना चाहिए, बस जल्दी बता दीजियेगा।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""कोई अच्छा होटल"",
+    ""जल्दी""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget"",
+    ""venue""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"भैया सेंगर में एक वर्कशॉप रखनी है टीम के लिए, जगह अच्छी होनी चाहिए और सस्ता भी, वैसे तो हम चाहते हैं कि सब कुछ फिक्स हो जाए पर बजट अभी क्लियर नहीं हुआ है शायद 1 लाख से ऊपर चला जाए।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""जगह अच्छी होनी चाहिए"",
+    ""सस्ता भी"",
+    ""बजट अभी क्लियर नहीं हुआ है"",
+    ""शायद 1 लाख से ऊपर चला जाए""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"हेलो, हम हाई प्रोफाइल क्लाइंट्स के लिए एक एक्सक्लूसिव होम डाइनिंग इवेंट प्लान कर रहे हैं टोक्यो स्टाइल में, क्या आप प्राइवेट शेफ्स की लिस्ट दे सकते हैं जो बेस्पोक मेनू बना सकें? बजट की कोई प्रॉब्लम नहीं है बस सर्विस लॉजिस्टिक्स सीमलेस होनी चाहिए।","{""language"":""hi"",""vague"":[""हाई प्रोफाइल क्लाइंट्स"",""एक्सक्लूसिव"",""टोक्यो स्टाइल"",""बेस्पोक मेनू"",""बजट की कोई प्रॉब्लम नहीं है"",""सीमलेस""],""settled"":[""event_type""],""notSettled"":[""date"",""venue"",""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"हमें स्टार्टअप की तरफ से टीम बिल्डिंग इवेंट करानी है, 60 लोग हैं और हमें पहाड़ों में कोई रिसॉर्ट चाहिए, बजट 3 लाख है पर हमें लगता है इससे कम में भी हो जाएगा, तारीख अगले महीने कभी भी हो सकती है।","{
+""language"": ""hi"",
+""vague"": [
+""पहाड़ों में कोई रिसॉर्ट"",
+""अगले महीने कभी भी""
+],
+""settled"": [
+""event_type"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"सर हमारे स्कूल का एनुअल डे है और हमें स्टेज और साउंड सिस्टम चाहिए, तारीख फिक्स है 10 मार्च को पर समय सुबह 9 बजे होगा या शाम 5 बजे यह अभी तय नहीं हुआ है, कृपया बता दें।","{""language"":""hi"",""vague"":[""अभी तय नहीं हुआ है""],""settled"":[""event_type"",""date""],""notSettled"":[""venue"",""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"हमारी कंपनी का annual offsite प्लान कर रहे हैं, लगभग 40-50 लोग होंगे और budget भी फ्लेक्सिबल है बस ज़्यदा महंगा नहीं होना चाहिए। तारीख अभी फाइनल नहీं है शायद दिसंबर के अंत में या जनवरी की शुरुआत में कर लेंगे, venue दिल्ली NCR में कोई अच्छी जगह बताइए। खाने का इंतज़ाम कैटरिंग वाला करेगा या इन-हाउस होगा ये भी कन्फर्म नहीं है, बाकी सब जल्दी बता दो।","{""language"": ""hi"", ""vague"": [""लगभग 40-50 लोग"", ""budget भी फ्लेक्सिबल है"", ""ज़्यादा महंगा नहीं होना चाहिए"", ""शायद दिसंबर के अंत में या जनवरी की शुरुआत में"", ""कोई अच्छी जगह"", ""बाकी सब जल्दी बता दो""], ""settled"": [""event_type"", ""venue"", ""audience"", ""registration"", ""sponsors"", ""done""], ""notSettled"": [""date"", ""budget"", ""food""], ""conflict"": false, ""conflictQuotes"": []}"
+"हमारी स्टार्टअप टीम के लिए एक छोटा सा product launch प्लान कर रहे हैं, शायद मार्च के अंत में कभी हो जाएगा। बजट तो अभी फाइनल नहीं हुआ है, लेकिन ज़्यादा महंगा नहीं होना चाहिए। venue की तलाश है बैंगलोर में, लगभग 50 लोग आएंगे। खाने का इंतज़ाम ज़रूर करवाना है, पर sponsors के बारे में अभी कुछ तय नहीं किया। registration कैसे होगा ये भी क्लियर नहीं है, बस जल्दी बताओ क्या possible है।","{""language"": ""hi"", ""vague"": [""मार्च के अंत में कभी"", ""ज़्यादा महंगा नहीं"", ""लगभग 50 लोग"", ""जल्दी बताओ""], ""settled"": [""event_type"", ""venue"", ""audience"", ""food""], ""notSettled"": [""date"", ""budget"", ""registration"", ""sponsors"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, मुझे अपनी बेटी के birthday party के लिए एक venue चाहिए। 15 नवंबर को करना है और guest list में 50 लोग होंगे। budget ज़्यादा महंगा नहीं होना चाहिए, ₹15,000 के आसपास।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""ज़्यादा महंगा नहीं होना चाहिए""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"हमारी कंपनी का annual offsite प्लान कर रहा हूँ, शायद दिसंबर के अंत में या जनवरी की शुरुआत में, गोवा में कोई अच्छी जगह चाहिए। बजट थोड़ा टाइट है, लगभग 1.5 लाख रुपये, और हमें veg और non-veg दोनों ऑप्शन चाहिए हालाँकि कुछ लोग pure veg भी हैं। registration का तरीका अभी फाइनल नहें हुआ है, जल्दी बताएं क्या possible है?","{""language"": ""hi"", ""vague"": [""शायद दिसंबर के अंत में या जनवरी की शुरुआत में"", ""कोई अच्छी जगह"", ""थोड़ा टाइट है"", ""लगभग 1.5 लाख रुपये"", ""अभी फाइनल नहें हुआ है"", ""जल्दी बताएं""], ""settled"": [""event_type"", ""venue"", ""audience"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""date"", ""budget"", ""registration""], ""conflict"": true, ""conflictQuotes"": [""हमें veg और non-veg दोनों ऑप्शन चाहिए"", ""कुछ लोग pure veg भी हैं""]}"
+"डच स्टाइल की कॉर्पोरेट प्लानिंग चाहिए जहाँ वेन्यू कंस्ट्रेंट्स और स्ट्रिक्ट बजट को मैनेज करना हो, हमें क्लियर और एक्शनेबल डायरेक्टिव्स चाहिए। टीम के अंदर कम्युनिकेशन प्रिसाइस होना चाहिए, वरना प्रोजेक्ट फेल हो जाएगा, प्लीज जल्दी हेल्प करो।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""कॉर्पोरेट प्लानिंग"",
+    ""वेन्यू कंस्ट्रेंट्स"",
+    ""स्ट्रिक्ट बजट"",
+    ""क्लियर और एक्शनेबल डायरेक्टिव्स"",
+    ""प्रिसाइस"",
+    ""जल्दी""
+  ],
+  ""settled"": [],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"हमारी स्टार्टअप टीम को दिसंबर में कहीं अच्छी जगह पर एक छोटा सा product launch करना है, लगभग 50 लोग आयेंगे और बजट भी फिक्स नहीं है अभी।","{""language"": ""hi"", ""vague"": [""दिसंबर में कहीं"", ""अच्छी जगह"", ""छोटा सा"", ""लगभग 50 लोग"", ""बजट भी फिक्स नहीं है अभी""], ""settled"": [], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"नमस्ते, हमें कॉलेज के लिए एक hackathon organize करना है। फरवरी में कभी भी रख सकते हैं, बस venue अच्छी जगह होनी चाहिए। बजट लगभग 2 लाख है, पर हमें बहुत कम खर्च करना है।","{""language"": ""hi"", ""vague"": [""फरवरी में कभी भी"", ""अच्छी जगह"", ""बहुत कम खर्च""], ""settled"": [""event_type"", ""budget""], ""notSettled"": [""date"", ""venue"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"हमारे कॉलेज क्लब की तरफ से एक छोटा सा tech fest प्लान कर रहे है फरवरी में कभी, लगभग 200 छात्र आएंगे। budget अभी फाइनल नही हुआ पर ज़्यदा महंगा नहੀं होना चाहिए, शायद 50 हज़ार के आसपास। venue के लिए दिल्ली में कोई अच्छी जगह बताइयेगा? खाने का इंतज़ाम भी चाहिए पर स्पॉन्सर्स के बारे में अभी कुछ तय नही है।","{""language"": ""hi"", ""vague"": [""फरवरी में कभी"", ""लगभग 200 छात्र"", ""ज़्यादा महंगा नहīं"", ""50 हज़ार के आसपास"", ""कोई अच्छी जगह"", ""अभी कुछ तय नही है""], ""settled"": [""event_type""], ""notSettled"": [""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"अरे यार, बैंगलोर में एक छोटा सा फैमिली फंक्शन रखना है करीब 50 लोगों के लिए, गिफ्टिंग के लिए कुछ स्पेशल आइडिया चाहिए जो साउथ इंडियन कल्चर के हिसाब से हो। पता नहीं बजट 30 हज़ार में मैनेज होगा या नहीं, जल्दी बताओ।","{
+""language"": ""hi"",
+""vague"": [""छोटा सा"", ""कुछ स्पेशल आइडिया""],
+""settled"": [""event_type"", ""venue"", ""audience"", ""budget""],
+""notSettled"": [""date"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"नमस्ते, हमें कॉलेज के लिए एक hackathon organize करना है। लगभग 300 students आएंगे और budget के लिए 2 लाख तक सोच रहे हैं। venue अच्छी जगह होनी चाहिए, बस ये बता दें कि क्या आप manage कर लेंगे?","{
+""language"": ""hi"",
+""vague"": [
+""अच्छी जगह""
+],
+""settled"": [
+""event_type"",
+""audience"",
+""budget""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"हमारे कॉलेज की तरफ से एक tech fest करवाना है फरवरी में कभी, शायद 200-250 छात्र आएंगे। Venue दिल्ली में कोई अच्छी जगह होनी चाहिए और budget लगभग 1.5 लख रुपये है। Registration का_process अभी तय नहीं हुआ है और sponsors के बारे में भी कुछ फाइनल नहीं किया।","{""language"": ""hi"", ""vague"": [""फरवरी में कभी"", ""शायद 200-250 छात्र"", ""कोई अच्छी जगह"", ""लगभग 1.5 लख रुपये"", ""अभी तय नहीं हुआ है"", ""कुछ फाइनल नहीं किया""], ""settled"": [""event_type"", ""audience"", ""budget""], ""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"हमारे कॉलेज क्लब को फरवरी में कभी एक हैकाथोन कराना है, लगभग 200 स्टूडेंट्स आएंगे और बजट 50 हज़ार के आसपास रखना है, पर venue थोड़ा प्रीमियम चाहिए जो ज़्यादा महंगा न हो।","{""language"":""hi"",""vague"":[""फरवरी में कभी"",""थोडा प्रीमियम"",""ज़्यादा महंगा न हो""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"नमस्ते, कॉलेज क्लब की तरफ से एक tech fest करना है। तारीख 12 मार्च है और budget 50 हज़ार है। हमें venue और sound system दोनों चाहिए, पर budget एकदम tight है।","{
+""language"": ""hi"",
+""vague"": [""एकदम tight""],
+""settled"": [""event_type"", ""date"", ""budget""],
+""notSettled"": [""venue"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"Hi, sports day के लिए ground book करना है। 200 बच्चे होंगे और budget ₹20,000 है। हमें बस एक अच्छा ground चाहिए, बाकी सब हम देख लेंगे।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""अच्छा"",
+    ""बाकी सब""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"सुनिए, हमें एक conference organize करनी है। 100 लोग आएंगे और budget ₹1 लाख है। venue दिल्ली में होना चाहिए और date 20 जनवरी है। रजिस्ट्रेशन process आप संभाल लेंगे?","{
+""language"": ""hi"",
+""vague"": [],
+""settled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget""],
+""notSettled"": [""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"हमारा कॉलेज क्लब मार्च में कभी एक छोटा सा tech fest प्लान कर रहा है, शायद 200 के आसपास स्टूडेंट्स आएंगे। बजट तो फिलहाल क्लियर नहीं है बस ज़्यादा महंगा नहీं होना चाहिए, और venue भी अभी देखना है कि दिल्ली में अच्छी जगह मिल जाए।registrations के बारे में भी कुछ आईडिया दीजिएगा कि कैसे मैनेज करें।","{""language"": ""hi"", ""vague"": [""मार्च में कभी"", ""छोटा सा"", ""शायद 200 के आसपास"", ""फिलहाल क्लियर नहीं है"", ""ज़्यादा महंगा नहीं"", ""अभी देखना है"", ""अच्छी जगह"", ""कुछ आईडिया""], ""settled"": [], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, एक workshop करनी है। बजट 2 लाख है और venue बेंगलुरु में होना चाहिए। हम चाहते हैं कि यह शनिवार को हो, पर रविवार को करना बेहतर रहेगा।","{""language"": ""hi"", ""vague"": [], ""settled"": [""event_type"", ""venue"", ""budget""], ""notSettled"": [""date"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": true, ""conflictQuotes"": [""शनिवार को हो"", ""रविवार को करना बेहतर रहेगा""]}"
+"नमस्ते, हमारे कॉलेज का फेयरवेल पार्टी है और हमें कुछ ऐसे आइसब्रेकर गेम्स चाहिए जो स्टूडेंट्स के बीच नॉस्टल्जिया और हाई एनर्जी दोनों ले आएँ। लगभग 200 लड़के-लड़कियां हैं, बजट फिक्स्ड नहीं है बस पिछले साल जैसा अच्छा इंतजाम होना चाहिए।","{
+""language"": ""hi"",
+""vague"": [
+""कुछ ऐसे आइसब्रेकर गेम्स"",
+""पिछले साल जैसा अच्छा इंतजाम""
+],
+""settled"": [
+""event_type"",
+""audience""
+],
+""notSettled"": [
+""date"",
+""venue"",
+""budget"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"सुनिए, हमारी NGO के लिए एक workshop रखनी है दिल्ली में। हमें एक छोटा room चाहिए जिसमें 20 लोग आ सकें। तारीख अभी fix नहीं है, शायद अगले महीने कभी।","{
+""language"": ""hi"",
+""vague"": [
+""तारीख अभी fix नहीं है"",
+""शायद अगले महीने कभी""
+],
+""settled"": [
+""event_type"",
+""venue"",
+""audience""
+],
+""notSettled"": [
+""date"",
+""budget"",
+""registration"",
+""sponsors"",
+""food"",
+""done""
+],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"दीदी हमें जल्दी से जल्दी एक प्रोडक्ट लॉन्च इवेंट का कोटेशन चाहिए, लगभग 300 गेस्ट्स हैं और हमें दिल्ली में कोई बड़ा venue चाहिए, वैसे हमने सोचा था कि इनडोर होगा पर अब लग रहा है आउटडोर बेहतर रहेगा।","{
+""language"": ""hi"",
+""vague"": [""जल्दी से जल्दी"", ""कोई बड़ा venue""],
+""settled"": [""event_type"", ""venue"", ""audience""],
+""notSettled"": [""date"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"अरे भाई, 29 फरवरी को जन्मे बच्चों के लिए एक यूनिक सेलिब्रेशन रखना है जो बजट फ्रेंडली हो लेकिन इमोशनल भी लगे। कैलेंडर की इस ख़ासियत को ट्रेडिशन में बदलने के लिए कुछ क्रिएटिव आइडिया दो, वेन्यू अभी फाइनल नहीं की है।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""यूनिक सेलिब्रेशन"",
+    ""बजट फ्रेंडली"",
+    ""इमोशनल भी लगे"",
+    ""वेन्यू अभी फाइनल नहीं की है""
+  ],
+  ""settled"": [
+    ""date""
+  ],
+  ""notSettled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"हमारी NGO की तरफ से मुंबई में एक community meetup कराना है, शायद दिसंबर के आसपास। बजट तो फिक्स नहीं है पर ज़्यादा महंगा नहों होना चाहिए, और लगभग 150 लोग आएंगे। अच्छी जगह सुझा दो जहाँ खाना भी मिल सके।","{""language"": ""hi"", ""vague"": [""शायद दिसंबर के आसपास"", ""बजट तो फिक्स नहीं है"", ""ज़्यादा महंगा नहों होना चाहिए"", ""लगभग 150 लोग"", ""अच्छी जगह""], ""settled"": [""event_type"", ""venue"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""], ""notSettled"": [""date"", ""budget""], ""conflict"": false, ""conflictQuotes"": []}"
+"हैलो, हमारी फैमिली का सेंगर समारोह है और हमें 150 लोगों के लिए जगह चाहिए, बजट 2 लाख है लेकिन हमें बहुत लग्जरी डेकोरेशन भी चाहिए जो इसमें फिट हो जाए, क्या ऐसा possible है?","{""language"":""hi"",""vague"":[""बहुत लग्जरी डेकोरेशन""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"नमस्ते, हमारे NGO के लिए एक workshop रखनी है। 100 लोगों के लिए ₹20,000 का budget है। यह इवेंट 12 मार्च को दिल्ली में होगा। registration process आप संभाल लेंगे?","{""language"":""hi"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget""],""notSettled"":[""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"अरे यार बर्थडे पार्टी के लिए जगह देख रहे हैं, 40 दोस्त हैं और बजट बहुत टाइट है बस 15000 रुपये, कोई अच्छी जगह बता दें जहाँ म्यूजिक की सुविधा हो और खाना भी ठीक हो।","{
+""language"": ""hi"",
+""vague"": [""बजट बहुत टाइट है"", ""कोई अच्छी जगह"", ""खाना भी ठीक हो""],
+""settled"": [""event_type"", ""audience"", ""budget""],
+""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"नमस्ते जी, घर में एक छोटा फंक्शन करना है। बजट और तारीख अभी तय नहीं है, बस आप अपनी services बता दीजिये।","{""language"":""hi"",""vague"":[""छोटो फंक्शन"",""अपनी services""],""settled"":[],""notSettled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"Hello, कम्युनिटी meetup के लिए एक जगह देख रहे हैं। लगभग 40 लोग होंगे। venue शहर के बीच में होना चाहिए और budget ₹10,000 से ज़्यादा नहीं।","{""language"":""hi"",""vague"":[""एक जगह"",""शहर के बीच में""],""settled"":[""event_type"",""audience"",""budget""],""notSettled"":[""date"",""venue"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"हेलो, न्यूयॉर्क स्टाइल में एक इमर्सिव पार्टी थीम चाहिए जो ऑर्डिनरी स्पेस को पूरी तरह बदल दे, लाइटिंग और स्पेशल अरेंजमेंट पर खास ध्यान देना। क्लाइंट हाई प्रोफाइल है इसलिए डेकोरेशन में आर्टिस्टिक फ्लेयर होना जरूरी है, बजट फ्लेक्सिबल है।","{""language"":""hi"",""vague"":[""पूरी तरह बदल दे"",""खास ध्यान देना"",""आर्टिस्टिक फ्लेयर होना जरूरी है"",""बजट फ्लेक्सिबल है""],""settled"":[""event_type""],""notSettled"":[""date"",""venue"",""audience"",""budget"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"हमारी स्टार्टअप टीम को अगले महीने कहीं अच्छी जगह पर एक छोटा सा product launch करना है, लगभग 50 लोग आएंगे और बजट ज़्यादा महंगा नहीं होना चahiए।","{""language"": ""hi"", ""vague"": [""अगले महीने"", ""कहीं अच्छी जग पर"", ""छोटा सा"", ""ज़्यादा महंगा नहీं""], ""settled"": [], ""notSettled"": [""event_type"", ""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"नमस्ते, कॉलेज के tech fest के लिए vendors ढूंढ रहे हैं। बजट 3 लाख है और 5000 students आ सकते हैं। बस जल्दी बताइये कि आप क्या कर सकते हैं।","{
+""language"": ""hi"",
+""vague"": [],
+""settled"": [""event_type"", ""audience"", ""budget""],
+""notSettled"": [""date"", ""venue"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": false,
+""conflictQuotes"": []
+}"
+"नमस्ते, हमारे सोसाइटी के ग्राउंड में एक कम्युनिटी मीटअप है और हमें तुरंत कुछ कुर्सियां और टेबल्स उधार चाहिए, क्या आप पड़ोसियों या लोकल इंस्टिट्यूशन से रेफरेंस दे सकते हैं? बजट बहुत टाइट है, शायद 5 हज़ार से ऊपर नहीं जा सकते, जल्दी जवाब दो।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""तुरंत"",
+    ""कुछ"",
+    ""बहुत टाइट"",
+    ""शायद"",
+    ""जल्दी""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""budget""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""audience"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hey, startup के लिए एक छोटी conference प्लान करनी है। हम चाहते हैं कि यह 20 जून को हो, लेकिन हमें इसे जुलाई के अंत में करना है। budget 1 लाख के आसपास है।","{
+""language"": ""hi"",
+""vague"": [""छोटी""],
+""settled"": [""event_type"", ""budget""],
+""notSettled"": [""date"", ""venue"", ""audience"", ""registration"", ""sponsors"", ""food"", ""done""],
+""conflict"": true,
+""conflictQuotes"": [""20 जून को हो"", ""जुलाई के अंत में करना है""]
+}"
+"हमें एक कम्युनिटी मीटअप कराना है पुणे में, लगभग 80-90 लोग आएंगे और हम चाहते हैं कि खाना वेज हो पर नॉन-वेज ऑप्शन भी रखना पड़ेगा क्योंकि कुछ लोग मांग रहे हैं, बजट 30 हज़ार है।","{
+  ""language"": ""hi"",
+  ""vague"": [],
+  ""settled"": [
+    ""event_type"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+Hello! हमें एक event करना है। जल्दी बताइये क्या options हैं और क्या cost आएगी?,"{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""एक event"",
+    ""क्या options हैं"",
+    ""क्या cost आएगी""
+  ],
+  ""settled"": [],
+  ""notSettled"": [
+    ""event_type"",
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"Hello, मैं एक startup founder हूँ और मुझे product launch के लिए एक event planner चाहिए। हमें 100 VIPs को बुलाना है और budget ₹5 लाख है। venue मुंबई में होना चाहिए, पर हमें कोई शोर-शराबा नहीं चाहिए, एकदम शांत जगह हो।","{""language"":""hi"",""vague"":[""एकदम शांत जगह""],""settled"":[""event_type"",""venue"",""audience"",""budget""],""notSettled"":[""date"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"हेलो, हमें बच्चों के लिए sports day organize करना है। जगह स्कूल ग्राउंड होगी और budget ₹50 हज़ार है। तारीख 10 जनवरी है।","{""language"":""hi"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""budget""],""notSettled"":[""audience"",""registration"",""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"नमस्ते, हमें एक product launch करना है। यह इवेंट अगले शुक्रवार को दोपहर 2 बजे होगा। budget 10 लाख है और venue ताज होटल होना चाहिए। guest list 150 लोगों की है। registration online होगा।","{""language"":""hi"",""vague"":[],""settled"":[""event_type"",""date"",""venue"",""audience"",""budget"",""registration""],""notSettled"":[""sponsors"",""food"",""done""],""conflict"":false,""conflictQuotes"":[]}"
+"हेलो, मुझे अपनी बेटी के लिए एक birthday party करनी है। 15 तारीख को शाम 6 बजे, लगभग 40 बच्चे आएंगे। budget ज़्यादा महंगा नहीं होना चाहिए, पर decoration एकदम royal हो।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""ज़्यादा महंगा नहीं होना चाहिए"",
+    ""एकदम royal हो""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""date"",
+    ""audience""
+  ],
+  ""notSettled"": [
+    ""venue"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"हमारा college club अगले महीने एक बड़ा hackathon प्लान कर रहा है, शायद 150-200 students आएंगे। venue दिल्ली में कहीं अच्छी जगह चाहिए जो ज़्यादा महंगी न हो, बजट लगभग 1 लाख रुपये है। तारीख फरवरी में कभी रखनी है, अभी फाइनल नहीं की। registration process और sponsors के बारे में भी सोचना है, पर कुछ पक्का नहीं है। जल्दी बताइएगा कि क्या हो सकता है?","{""language"": ""hi"", ""vague"": [""अगले महीने"", ""शायद 150-200 students"", ""कहीं अच्छी जगह"", ""ज़्यादा महंगी न हो"", ""लगभग 1 लाख रुपये"", ""फरवरी में कभी"", ""अभी फाइनल नहीं की"", ""सोचना है"", ""कुछ पक्का नहीं है"", ""जल्दी""], ""settled"": [""event_type""], ""notSettled"": [""date"", ""venue"", ""audience"", ""budget"", ""registration"", ""sponsors"", ""food"", ""done""], ""conflict"": false, ""conflictQuotes"": []}"
+"Hi, हम एक community meetup करना चाहते हैं। जगह और तारीख अभी decide नहीं हुई है, बस आप बताइये कि क्या options हैं।","{""language"":""hi"",""vague"":[""जगह और तारीख अभी decide नहीं हुई है"",""क्या options हैं""],""settled"":[{""id"":""event_type"",""value"":""community meetup""}],""notSettled"":[{""id"":""date"",""value"":""तय नहीं हुआ""},{""id"":""venue"",""value"":""तय नहीं हुआ""},{""id"":""audience"",""value"":""तय नहीं हुआ""},{""id"":""budget"",""value"":""तय नहीं हुआ""},{""id"":""registration"",""value"":""तय नहीं हुआ""},{""id"":""sponsors"",""value"":""तय नहीं हुआ""},{""id"":""food"",""value"":""तय नहीं हुआ""},{""id"":""done"",""value"":""तय नहीं हुआ""}],""conflict"":false,""conflictQuotes"":[]}"
+"हाय, हमें साओ पाउलो स्टाइल में एक सरप्राइज बर्थडे पार्टी ऑर्गनाइज करनी है अपने दोस्त के लिए जो थोड़ी इंटिमेट हो लेकिन लोकल वाइब्स के साथ। वेन्यू ऐसी होनी चाहिए जो उसकी पर्सनालिटी को रिफ्लेक्ट करे, बस इतना ध्यान रखना कि ज़्यादा महंगा न पड़े।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""साओ पाउलो स्टाइल में"",
+    ""थोड़ी इंटिमेट हो"",
+    ""लोकल वाइब्स के साथ"",
+    ""उसकी पर्सनालिटी को रिफ्लेक्ट करे"",
+    ""ज़्यादा महंगा न पड़े""
+  ],
+  ""settled"": [
+    ""event_type""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""audience"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""food"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
+"नमस्ते, हमारी कंपनी का अगला महीने ऑफसाइट प्लान कर रहे हैं जहाँ 40-50 लोग जाएंगे, तारीख अभी फाइनल नहीं है बस यह बता दें कि ₹500 प्रति व्यक्ति के खाने का इंतजाम possibles है या नहीं।","{
+  ""language"": ""hi"",
+  ""vague"": [
+    ""अगला महीने""
+  ],
+  ""settled"": [
+    ""event_type"",
+    ""audience"",
+    ""food""
+  ],
+  ""notSettled"": [
+    ""date"",
+    ""venue"",
+    ""budget"",
+    ""registration"",
+    ""sponsors"",
+    ""done""
+  ],
+  ""conflict"": false,
+  ""conflictQuotes"": []
+}"
